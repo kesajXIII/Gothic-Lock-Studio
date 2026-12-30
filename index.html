@@ -2704,6 +2704,15 @@
     const item = hubLocksData.find(x => x.id === id);
     if (!item) return;
 
+    // Sprawdzamy, czy ten zamek z Hubu jest już na liście "MOJE ZAMKI"
+    const existingIdx = locks.findIndex(l => l.hubId === id || (l.isCommunityLock && l.name === item.name && l.pinCount === item.pin_count));
+    if (existingIdx !== -1) {
+      loadLock(existingIdx);
+      closeCommunityHub();
+      setStatus(`📜 Przełączono na zapisany już zamek: ${item.name}`);
+      return;
+    }
+
     const newLock = new LockData(
       item.name,
       item.description || '',
@@ -2712,6 +2721,7 @@
       (item.rules || []).map(r => new Rule(r.fromPin, r.toPin, r.direction))
     );
     newLock.isCommunityLock = true;
+    newLock.hubId = id;
     const autoSol = solver.solve(newLock);
     if (autoSol && autoSol.length > 0) {
       newLock.solution = autoSol;
