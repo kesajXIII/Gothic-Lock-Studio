@@ -1759,12 +1759,15 @@
     renderAll(); enableControls(true); setStatus(`📜 Załadowano: ${lock.name}`);
   }
   function enableControls(enabled) {
-    document.querySelector('.btn-solve').disabled = !enabled;
-    const btnSaveInit = document.getElementById('btnSaveInitial'); if (btnSaveInit) btnSaveInit.disabled = !enabled;
-    document.querySelector('.btn-add-rule').disabled = !enabled;
-    document.getElementById('lockName').disabled = !enabled;
-    document.getElementById('lockDesc').disabled = !enabled;
-    document.getElementById('pinCount').disabled = !enabled;
+    const lock = locks[currentLockIndex];
+    const isReadOnly = enabled && lock && lock.isCommunityLock === true;
+    document.querySelector('.btn-solve').disabled = !enabled || isReadOnly;
+    const btnSaveInit = document.getElementById('btnSaveInitial');
+    if (btnSaveInit) btnSaveInit.disabled = !enabled || isReadOnly;
+    document.querySelector('.btn-add-rule').disabled = !enabled || isReadOnly;
+    document.getElementById('lockName').disabled = !enabled || isReadOnly;
+    document.getElementById('lockDesc').disabled = !enabled || isReadOnly;
+    document.getElementById('pinCount').disabled = !enabled || isReadOnly;
   }
   function addNewLock() {
     const newLock = new LockData(`Nowy zamek ${locks.length+1}`, "Nowy zamek do edycji", 3, [4,4,4], []);
@@ -2574,21 +2577,29 @@
     const item = hubLocksData.find(x => x.id === id);
     if (!item) return;
 
-    const newLock = {
-      id: Date.now(),
-      name: item.name,
-      pinCount: item.pin_count,
-      targetValue: 4,
-      initialPins: [...item.initial_pins],
-      rules: JSON.parse(JSON.stringify(item.rules || [])),
-      solution: [],
-      isSolved: false
-    };
+    const newLock = new LockData(
+      item.name,
+      item.description || '',
+      item.pin_count,
+      [...item.initial_pins],
+      (item.rules || []).map(r => new Rule(r.fromPin, r.toPin, r.direction))
+    );
+    newLock.isCommunityLock = true;
+    const autoSol = solver.solve(newLock);
+    if (autoSol && autoSol.length > 0) {
+      newLock.solution = autoSol;
+      newLock.isSolved = true;
+    }
 
     locks.push(newLock);
-    saveLocksToStorage(); loadLock(locks.length - 1);
+    saveLocksToStorage();
+    loadLock(locks.length - 1);
     closeCommunityHub();
-    setStatus(`📥 Załadowano zamek społeczności: ${item.name}`);
+    if (newLock.solution.length > 0) {
+      setStatus(`🔒 Załadowano rozwiązany zamek społeczności: ${item.name} (${newLock.solution.length} ruchów)`);
+    } else {
+      setStatus(`📥 Załadowano zamek społeczności: ${item.name}`);
+    }
   }
 
   async function upvoteHubLock(id) {
@@ -2606,6 +2617,28 @@
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
   }
+</script>
+<!-- PODGLĄD ZRZUTU EKRANU (LIGHTBOX) -->
+<div id="screenLightbox" onclick="closeScreenLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:10000; align-items:center; justify-content:center; padding:20px; cursor:zoom-out;">
+  <img id="screenLightboxImg" src="" alt="Powiększony zrzut ekranu" style="max-width:95vw; max-height:92vh; border:2px solid var(--color-gold); border-radius:10px; box-shadow:0 0 40px rgba(0,0,0,0.9);">
+  <button onclick="closeScreenLightbox()" style="position:fixed; top:18px; right:24px; background:#3a1a1a; color:#ffaaaa; border:1px solid #8a3a3a; padding:8px 14px; border-radius:8px; font-weight:bold; cursor:pointer; font-size:14px;">✕ Zamknij</button>
+</div>
+<script>
+  function openScreenLightbox(src) {
+    const lb = document.getElementById('screenLightbox');
+    const img = document.getElementById('screenLightboxImg');
+    if (lb && img) {
+      img.src = src;
+      lb.style.display = 'flex';
+    }
+  }
+  function closeScreenLightbox() {
+    const lb = document.getElementById('screenLightbox');
+    if (lb) lb.style.display = 'none';
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeScreenLightbox();
+  });
 </script>
 </body>
 </html>
