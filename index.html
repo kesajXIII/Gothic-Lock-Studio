@@ -1368,7 +1368,7 @@
         initialPins: lock.initialPins,
         rules: lock.rules.map(r => ({ fromPin: r.fromPin, toPin: r.toPin, direction: r.direction })),
         solution: lock.solution || [],
-        isSolved: lock.isSolved || false
+        isSolved: lock.isSolved || false, isCommunityLock: lock.isCommunityLock || false
       }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch(e) { console.warn(e); }
@@ -1383,7 +1383,7 @@
         const lock = new LockData(lockData.name, lockData.description || '', lockData.pinCount || 3, lockData.initialPins || [], []);
         if (lockData.rules) lock.rules = lockData.rules.map(r => new Rule(r.fromPin, r.toPin, r.direction));
         if (lockData.solution) lock.solution = lockData.solution;
-        lock.isSolved = lockData.isSolved || false;
+        lock.isSolved = lockData.isSolved || false; lock.isCommunityLock = lockData.isCommunityLock || false;
         return lock;
       });
       return true;
@@ -1416,7 +1416,7 @@
             const lock = new LockData(lockData.name, lockData.description || '', lockData.pinCount || 3, lockData.initialPins || [], []);
             if (lockData.rules) lock.rules = lockData.rules.map(r => new Rule(r.fromPin, r.toPin, r.direction));
             if (lockData.solution) lock.solution = lockData.solution;
-            lock.isSolved = lockData.isSolved || false;
+            lock.isSolved = lockData.isSolved || false; lock.isCommunityLock = lockData.isCommunityLock || false;
             return lock;
           });
           autoSave();
@@ -1543,7 +1543,7 @@
       const minusOpt = document.createElement('option'); minusOpt.value = '-1'; minusOpt.textContent = '-';
       dirSelect.appendChild(plusOpt); dirSelect.appendChild(minusOpt);
       dirSelect.value = rule.direction; dirSelect.onchange = () => updateRule(index, 2, parseInt(dirSelect.value)); row.appendChild(dirSelect);
-      const removeBtn = document.createElement('button'); removeBtn.className = 'btn-remove'; removeBtn.textContent = '✕'; removeBtn.onclick = () => removeRule(index); row.appendChild(removeBtn);
+      if (lock.isCommunityLock) { fromInput.disabled = true; toInput.disabled = true; dirSelect.disabled = true; } else { const removeBtn = document.createElement('button'); removeBtn.className = 'btn-remove'; removeBtn.textContent = '✕'; removeBtn.onclick = () => removeRule(index); row.appendChild(removeBtn); }
       container.appendChild(row);
     });
   }
