@@ -918,6 +918,7 @@
         <div class="legend-important">💡 <strong data-i18n="legend_important">Ważne:</strong> <span data-i18n="legend_important_desc">Jeśli nie chcesz, aby zapadka wpływała na inne – nie dodawaj dla niej reguły.</span></div>
       </div>
 
+      <button class="btn" id="btnSaveInitial" onclick="saveInitialStateManual()" disabled data-i18n="save_initial" style="background:#2d3d4a; border-color:#4a6a8a; margin-top:10px;">📌 Zapamiętaj układ startowy</button>
       <button class="btn btn-solve" onclick="solveLock()" disabled data-i18n="solve">🔓 Rozwiąż zamek</button>
       <div class="status" id="statusMessage" data-i18n="status">Stan: Dodaj nowy zamek aby rozpocząć</div>
     </div>
@@ -1759,6 +1760,7 @@
   }
   function enableControls(enabled) {
     document.querySelector('.btn-solve').disabled = !enabled;
+    const btnSaveInit = document.getElementById('btnSaveInitial'); if (btnSaveInit) btnSaveInit.disabled = !enabled;
     document.querySelector('.btn-add-rule').disabled = !enabled;
     document.getElementById('lockName').disabled = !enabled;
     document.getElementById('lockDesc').disabled = !enabled;
@@ -1815,6 +1817,27 @@
     lock.solution = []; solutionSteps = []; currentStepIndex = -1; mainPinIndex = -1; mainPinDirection = null; stopPlayback();
     renderSolution(); updateStats(); updateSimulationControls(false); updateStepInfo();
     autoSave();
+  }
+
+    function saveInitialStateManual() {
+    const lock = locks[currentLockIndex];
+    if (!lock) return;
+    lock.initialPins = [...currentPins];
+    lock.solution = [];
+    solutionSteps = [];
+    currentStepIndex = -1;
+    lock.isSolved = false;
+    mainPinIndex = -1;
+    mainPinDirection = null;
+    stopPlayback();
+    renderLockVisualization();
+    renderSolution();
+    updateStats();
+    updateSimulationControls(false);
+    updateStepInfo();
+    autoSave();
+    const t = translations[currentLanguage] || translations['pl'];
+    setStatus(t.initial_saved || `📌 Zapamiętano układ startowy: [${lock.initialPins.join(', ')}]`);
   }
 
   function solveLock() {
@@ -1907,7 +1930,7 @@
       'editor_title':'⚙️ EDYTOR ZAMKA','name':'Nazwa:','name_placeholder':'np. Zamek Królewski',
       'description':'Opis:','description_placeholder':'opis...','pin_count':'Zapadki:',
       'rules':'📜 Reguły','no_rules':'Brak reguł','add_rule':'+ Dodaj regułę',
-      'solve':'🔓 Rozwiąż zamek','status':'Stan: Dodaj nowy zamek aby rozpocząć',
+      'save_initial':'📌 Zapamiętaj układ startowy','initial_saved':'📌 Zapamiętano układ startowy zamka!','solve':'🔓 Rozwiąż zamek','status':'Stan: Dodaj nowy zamek aby rozpocząć',
       'legend_title':'Co oznaczają symbole?','legend_same':'ten sam kierunek',
       'legend_same_desc':'– zapadka przesuwa się w tę samą stronę',
       'legend_opposite':'przeciwny kierunek','legend_opposite_desc':'– zapadka przesuwa się w przeciwną stronę',
@@ -1965,7 +1988,7 @@
       'editor_title':'⚙️ LOCK EDITOR','name':'Name:','name_placeholder':'e.g. Royal Lock',
       'description':'Description:','description_placeholder':'description...','pin_count':'Pins:',
       'rules':'📜 Rules','no_rules':'No rules','add_rule':'+ Add rule',
-      'solve':'🔓 Solve lock','status':'Status: Add a new lock to start',
+      'save_initial':'📌 Save initial state','initial_saved':'📌 Initial lock state saved!','solve':'🔓 Solve lock','status':'Status: Add a new lock to start',
       'legend_title':'What do symbols mean?','legend_same':'same direction',
       'legend_same_desc':'– pin moves same direction','legend_opposite':'opposite direction',
       'legend_opposite_desc':'– pin moves opposite direction','legend_no_rule':'NO RULE',
@@ -2023,7 +2046,7 @@
       'editor_title':'⚙️ SCHLOSS-EDITOR','name':'Name:','name_placeholder':'z.B. Königsschloss',
       'description':'Beschreibung:','description_placeholder':'Beschreibung...','pin_count':'Stifte:',
       'rules':'📜 Regeln','no_rules':'Keine Regeln','add_rule':'+ Regel hinzufügen',
-      'solve':'🔓 Schloss lösen','status':'Status: Füge ein neues Schloss hinzu',
+      'save_initial':'📌 Startposition merken','initial_saved':'📌 Startposition gespeichert!','solve':'🔓 Schloss lösen','status':'Status: Füge ein neues Schloss hinzu',
       'legend_title':'Was bedeuten die Symbole?','legend_same':'gleiche Richtung',
       'legend_same_desc':'– Stift bewegt sich gleiche Richtung','legend_opposite':'entgegengesetzte Richtung',
       'legend_opposite_desc':'– Stift bewegt sich entgegengesetzt','legend_no_rule':'KEINE REGEL',
@@ -2081,7 +2104,7 @@
       'editor_title':'⚙️ РЕДАКТОР ЗАМКА','name':'Название:','name_placeholder':'например, Королевский замок',
       'description':'Описание:','description_placeholder':'описание...','pin_count':'Пины:',
       'rules':'📜 Правила','no_rules':'Нет правил','add_rule':'+ Добавить правило',
-      'solve':'🔓 Решить замок','status':'Состояние: Добавьте новый замок',
+      'save_initial':'📌 Запомнить начальную позицию','initial_saved':'📌 Начальная позиция сохранена!','solve':'🔓 Решить замок','status':'Состояние: Добавьте новый замок',
       'legend_title':'Что означают символы?','legend_same':'то же направление',
       'legend_same_desc':'– пин движется в том же направлении','legend_opposite':'противоположное направление',
       'legend_opposite_desc':'– пин движется в противоположном направлении','legend_no_rule':'НЕТ ПРАВИЛА',
@@ -2524,7 +2547,7 @@
       name: name,
       description: description,
       pin_count: lock.pinCount,
-      initial_pins: [...currentPins],
+      initial_pins: (lock.initialPins && lock.initialPins.length === lock.pinCount) ? [...lock.initialPins] : [...currentPins],
       rules: lock.rules || [],
       map_x: selectedMapX,
       map_y: selectedMapY,
