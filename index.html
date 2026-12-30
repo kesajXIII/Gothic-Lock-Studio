@@ -866,6 +866,46 @@
       border-color: var(--color-gold);
       transform: translateY(-1px);
     }
+      .sidebar-minimap-box {
+      position: relative;
+      border: 2px solid var(--color-border);
+      border-radius: 12px 4px 12px 4px;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+      transition: all 0.25s ease;
+    }
+    .sidebar-minimap-box:hover {
+      border-color: var(--color-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(219, 176, 124, 0.35);
+    }
+    .sidebar-minimap-box img {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.88);
+      transition: filter 0.25s ease, transform 0.35s ease;
+    }
+    .sidebar-minimap-box:hover img {
+      filter: brightness(1.05);
+      transform: scale(1.04);
+    }
+    .sidebar-minimap-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(10, 8, 6, 0.92) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--color-gold);
+      text-shadow: 1px 1px 2px #000;
+    }
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
@@ -1096,6 +1136,23 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="panel" style="border-color: var(--color-gold);">
+      <div class="panel-title"><span data-i18n="hub_panel_title">🗺️ MAPA SPOŁECZNOŚCI</span></div>
+      
+      <div class="sidebar-minimap-box" onclick="openCommunityHub()" title="Kliknij, aby otworzyć pełną mapę">
+        <img src="mapa.webp" alt="Podgląd mapy" loading="lazy">
+        <div class="sidebar-minimap-overlay" data-i18n="hub_minimap_cta">🔍 Kliknij, aby otworzyć mapę</div>
+      </div>
+
+      <div style="font-size:12px; line-height:1.45; color:var(--color-text); display:flex; flex-direction:column; gap:7px;">
+        <div data-i18n="hub_info_1">📍 <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.</div>
+        <div data-i18n="hub_info_2">📤 <strong>Dodaj swój zamek:</strong> Ustaw zapadki → kliknij <code>📌 Zapamiętaj układ startowy</code> → otwórz mapę, zaznacz punkt, wklej screena (<code>Ctrl+V</code>) i wyślij!</div>
+        <div data-i18n="hub_info_3">✅ <strong>Weryfikacja:</strong> Zamki z 5 głosami <code>👍 Działa</code> otrzymują status zweryfikowanego.</div>
+      </div>
+
+      <button class="btn hub-btn-top" onclick="openCommunityHub()" style="margin-top:10px;" data-i18n="hub_btn">🗺️ Mapa & Hub Społeczności</button>
     </div>
   </div>
 
@@ -1973,7 +2030,7 @@
       'sim_initial':'Stan początkowy','footer':'Gothic Lock Studio',
       'footer_author':'stworzone przez kesajXIII','footer_rights':'Wszelkie prawa zastrzeżone',
       'all_bolts_at_position':'✅ WSZYSTKIE BOLCE NA POZYCJI 4! Kliknij "Rozwiąż zamek" aby zablokować! 🎉',
-      'legend_hub_title':'MAPA SPOŁECZNOŚCI','legend_hub_desc':'– przeglądaj skrzynie innych graczy i dodawaj własne ze screenem','tutorial_step7_title':'🗺️ Mapa & Hub Społeczności','tutorial_step7_desc':'Szukasz gotowego rozwiązania skrzyni z gry lub chcesz pomóc innym? Otwórz <strong>Mapę & Hub</strong>, aby wyszukać skrzynię ze screenem albo dodać własny układ (<strong>📌 Zapamiętaj układ startowy</strong> → zaznacz punkt na mapie → wklej screena <code>Ctrl+V</code> i wyślij!).','tutorial_title':'📖 JAK TO DZIAŁA',
+      'legend_hub_title':'MAPA SPOŁECZNOŚCI','legend_hub_desc':'– przeglądaj skrzynie innych graczy i dodawaj własne ze screenem','tutorial_step7_title':'🗺️ Mapa & Hub Społeczności','tutorial_step7_desc':'Szukasz gotowego rozwiązania skrzyni z gry lub chcesz pomóc innym? Otwórz <strong>Mapę & Hub</strong>, aby wyszukać skrzynię ze screenem albo dodać własny układ (<strong>📌 Zapamiętaj układ startowy</strong> → zaznacz punkt na mapie → wklej screena <code>Ctrl+V</code> i wyślij!).','hub_panel_title':'🗺️ MAPA SPOŁECZNOŚCI','hub_minimap_cta':'🔍 Kliknij, aby otworzyć mapę','hub_info_1':'📍 <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.','hub_info_2':'📤 <strong>Dodaj swój zamek:</strong> Ustaw zapadki → kliknij <code>📌 Zapamiętaj układ startowy</code> → otwórz mapę, zaznacz punkt, wklej screena (<code>Ctrl+V</code>) i wyślij!','hub_info_3':'✅ <strong>Weryfikacja:</strong> Zamki z 5 głosami <code>👍 Działa</code> otrzymują status zweryfikowanego.','tutorial_title':'📖 JAK TO DZIAŁA',
       'tutorial_step1_title':'🎯 Cel: wszystkie bolce na pozycji 4',
       'tutorial_step1_desc':'Przesuń każdą zapadkę tak, aby <strong>złoty bolec</strong> znalazł się w <strong>środkowym otworze (4)</strong>.',
       'tutorial_step2_title':'🖱️ Jak ustawić stan początkowy zapadek',
@@ -2031,7 +2088,7 @@
       'sim_initial':'Initial state','footer':'Gothic Lock Studio',
       'footer_author':'created by kesajXIII','footer_rights':'All rights reserved',
       'all_bolts_at_position':'✅ ALL BOLTS AT POSITION 4! Click "Solve lock" to lock! 🎉',
-      'legend_hub_title':'COMMUNITY MAP','legend_hub_desc':'– browse chests from other players and share your own with a screenshot','tutorial_step7_title':'🗺️ Map & Community Hub','tutorial_step7_desc':'Looking for a chest solution from the game or want to help others? Open <strong>Map & Hub</strong> to search chests with screenshots or publish your own (<strong>📌 Save initial state</strong> → mark spot on map → paste screenshot <code>Ctrl+V</code> & publish!).','tutorial_title':'📖 HOW IT WORKS',
+      'legend_hub_title':'COMMUNITY MAP','legend_hub_desc':'– browse chests from other players and share your own with a screenshot','tutorial_step7_title':'🗺️ Map & Community Hub','tutorial_step7_desc':'Looking for a chest solution from the game or want to help others? Open <strong>Map & Hub</strong> to search chests with screenshots or publish your own (<strong>📌 Save initial state</strong> → mark spot on map → paste screenshot <code>Ctrl+V</code> & publish!).','hub_panel_title':'🗺️ COMMUNITY MAP','hub_minimap_cta':'🔍 Click to open interactive map','hub_info_1':'📍 <strong>Find chests:</strong> Search by location name or click a chest on the list to zoom in on the map and view its in-game screenshot.','hub_info_2':'📤 <strong>Share your lock:</strong> Set pins → click <code>📌 Save initial state</code> → open map, pick location, paste screenshot (<code>Ctrl+V</code>) & publish!','hub_info_3':'✅ <strong>Verification:</strong> Locks with 5 <code>👍 Works</code> votes get automatically verified.','tutorial_title':'📖 HOW IT WORKS',
       'tutorial_step1_title':'🎯 Goal: all bolts at position 4',
       'tutorial_step1_desc':'Move each pin so that the <strong>golden bolt</strong> is in the <strong>center hole (4)</strong>.',
       'tutorial_step2_title':'🖱️ How to set initial pin state',
@@ -2089,7 +2146,7 @@
       'footer':'Gothic Lock Studio','footer_author':'erstellt von kesajXIII',
       'footer_rights':'Alle Rechte vorbehalten',
       'all_bolts_at_position':'✅ ALLE BOLZEN AUF POSITION 4! Klicke "Schloss lösen" um zu sperren! 🎉',
-      'legend_hub_title':'COMMUNITY-KARTE','legend_hub_desc':'– durchsuche Truhen anderer Spieler und teile eigene mit Screenshot','tutorial_step7_title':'🗺️ Karte & Community-Hub','tutorial_step7_desc':'Suchst du eine Truhenlösung aus dem Spiel oder möchtest anderen helfen? Öffne <strong>Karte & Hub</strong>, um Truhen mit Screenshots zu suchen oder eigene zu teilen (<strong>📌 Startposition merken</strong> → Punkt auf Karte wählen → Screenshot einfügen <code>Strg+V</code> & senden!).','tutorial_title':'📖 WIE ES FUNKTIONIERT',
+      'legend_hub_title':'COMMUNITY-KARTE','legend_hub_desc':'– durchsuche Truhen anderer Spieler und teile eigene mit Screenshot','tutorial_step7_title':'🗺️ Karte & Community-Hub','tutorial_step7_desc':'Suchst du eine Truhenlösung aus dem Spiel oder möchtest anderen helfen? Öffne <strong>Karte & Hub</strong>, um Truhen mit Screenshots zu suchen oder eigene zu teilen (<strong>📌 Startposition merken</strong> → Punkt auf Karte wählen → Screenshot einfügen <code>Strg+V</code> & senden!).','hub_panel_title':'🗺️ COMMUNITY-KARTE','hub_minimap_cta':'🔍 Klicken, um die Karte zu öffnen','hub_info_1':'📍 <strong>Truhen finden:</strong> Suche nach Ortsnamen oder klicke auf eine Truhe in der Liste, um auf der Karte heranzuzoomen und den Screenshot zu sehen.','hub_info_2':'📤 <strong>Schloss teilen:</strong> Stifte einstellen → <code>📌 Startposition merken</code> klicken → Karte öffnen, Punkt wählen, Screenshot einfügen (<code>Strg+V</code>) & senden!','hub_info_3':'✅ <strong>Verifizierung:</strong> Schlösser mit 5 <code>👍 Funktioniert</code>-Stimmen werden automatisch verifiziert.','tutorial_title':'📖 WIE ES FUNKTIONIERT',
       'tutorial_step1_title':'🎯 Ziel: alle Bolzen auf Position 4',
       'tutorial_step1_desc':'Bewege jeden Stift so, dass der <strong>goldene Bolzen</strong> im <strong>mittleren Loch (4)</strong> ist.',
       'tutorial_step2_title':'🖱️ So stellst du den Anfangsstatus der Stifte ein',
@@ -2147,7 +2204,7 @@
       'footer':'Gothic Lock Studio','footer_author':'создано kesajXIII',
       'footer_rights':'Все права защищены',
       'all_bolts_at_position':'✅ ВСЕ БОЛТЫ НА ПОЗИЦИИ 4! Нажмите "Решить замок" чтобы заблокировать! 🎉',
-      'legend_hub_title':'КАРТА СООБЩЕСТВА','legend_hub_desc':'– ищите сундуки других игроков и делитесь своими со скриншотом','tutorial_step7_title':'🗺️ Карта и Хаб Сообщества','tutorial_step7_desc':'Ищете готовое решение сундука из игры или хотите помочь другим? Откройте <strong>Карту и Хаб</strong>, чтобы найти сундук со скриншотом или добавить свой (<strong>📌 Запомнить начальную позицию</strong> → выберите точку на карте → вставьте скриншот <code>Ctrl+V</code> и отправьте!).','tutorial_title':'📖 КАК ЭТО РАБОТАЕТ',
+      'legend_hub_title':'КАРТА СООБЩЕСТВА','legend_hub_desc':'– ищите сундуки других игроков и делитесь своими со скриншотом','tutorial_step7_title':'🗺️ Карта и Хаб Сообщества','tutorial_step7_desc':'Ищете готовое решение сундука из игры или хотите помочь другим? Откройте <strong>Карту и Хаб</strong>, чтобы найти сундук со скриншотом или добавить свой (<strong>📌 Запомнить начальную позицию</strong> → выберите точку на карте → вставьте скриншот <code>Ctrl+V</code> и отправьте!).','hub_panel_title':'🗺️ КАРТА СООБЩЕСТВА','hub_minimap_cta':'🔍 Нажмите, чтобы открыть карту','hub_info_1':'📍 <strong>Поиск сундуков:</strong> Введите название локации или нажмите на сундук в списке, чтобы приблизить его на карте и увидеть скриншот из игры.','hub_info_2':'📤 <strong>Добавить замок:</strong> Выставьте пины → нажмите <code>📌 Запомнить начальную позицию</code> → откройте карту, укажите точку, вставьте скриншот (<code>Ctrl+V</code>) и отправьте!','hub_info_3':'✅ <strong>Проверка:</strong> Замки с 5 голосами <code>👍 Работает</code> автоматически получают статус проверенных.','tutorial_title':'📖 КАК ЭТО РАБОТАЕТ',
       'tutorial_step1_title':'🎯 Цель: все болты на позиции 4',
       'tutorial_step1_desc':'Переместите каждый пин так, чтобы <strong>золотой болт</strong> оказался в <strong>центральном отверстии (4)</strong>.',
       'tutorial_step2_title':'🖱️ Как установить начальное состояние пинов',
