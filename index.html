@@ -2217,7 +2217,7 @@
             <button onclick="resetMapZoom()" title="Resetuj widok">⟲</button>
           </div>
           <div class="map-viewport" id="mapViewport">
-            <img src="mapa.webp" alt="Mapa Świata Gothic" id="worldMapImg">
+            <img src="mapa.webp" alt="Mapa Świata Gothic" id="worldMapImg" loading="lazy" decoding="async">
             <div id="mapPinsLayer"></div>
           </div>
         </div>
@@ -2257,7 +2257,8 @@
 <script>
   const SUPABASE_URL = 'https://lzkvdminursyobojnypf.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_HnkhDQQ59IobvAPQb3Lu9Q_sCb4qTqs';
-  const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+  let sbClient = null;
+  function getSbClient() { if (!sbClient && window.supabase) { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } return sbClient; }
 
   let hubLocksData = [];
   let mapScale = 1, mapPanX = 0, mapPanY = 0;
@@ -2407,7 +2408,7 @@
   }
 
   async function loadHubLocks() {
-    if (!sbClient) return;
+    if (!getSbClient()) return;
     const listEl = document.getElementById('hubLocksList');
     const { data, error } = await sbClient
       .from('gothic_locks_hub')
@@ -2488,7 +2489,7 @@
   }
 
   async function publishCurrentLockToHub() {
-    if (!sbClient) return alert('Brak połączenia z Supabase.');
+    if (!getSbClient()) return alert('Brak połączenia z Supabase.');
     if (currentLockIndex < 0 || !locks[currentLockIndex]) return alert('Najpierw utwórz lub wybierz zamek w symulatorze!');
 
     const name = document.getElementById('hubLockName').value.trim();
@@ -2511,7 +2512,7 @@
       status: 'unverified'
     };
 
-    const { error } = await sbClient.from('gothic_locks_hub').insert([payload]);
+    const { error } = await getSbClient().from('gothic_locks_hub').insert([payload]);
     if (error) {
       alert('Błąd wysyłania: ' + error.message);
       return;
@@ -2547,11 +2548,11 @@
   }
 
   async function upvoteHubLock(id) {
-    if (!sbClient) return;
+    if (!getSbClient()) return;
     const key = 'voted_lock_' + id;
     if (localStorage.getItem(key)) return alert('Już potwierdziłeś ten zamek!');
 
-    const { error } = await sbClient.rpc('increment_lock_upvotes', { row_id: id });
+    const { error } = await getSbClient().rpc('increment_lock_upvotes', { row_id: id });
     if (!error) {
       localStorage.setItem(key, '1');
       loadHubLocks();
