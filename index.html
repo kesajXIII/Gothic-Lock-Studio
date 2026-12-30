@@ -878,7 +878,7 @@
       <div class="panel-title"><span data-i18n="my_locks">🗝️ MOJE ZAMKI</span> <span class="badge"><i id="lockCountBadge">0</i></span></div>
       <button class="btn hub-btn-top" onclick="openCommunityHub()" style="margin-bottom:10px;" data-i18n="hub_btn">🗺️ Mapa & Hub Społeczności</button>
       <ul class="lock-list" id="lockList">
-        <li class="empty-message" data-i18n="no_locks">Brak zamków – kliknij "➕ Nowy"</li>
+        <li class="empty-message" data-i18n="no_locks">${(translations[currentLanguage] && translations[currentLanguage].no_locks) || 'Brak zamków – kliknij "➕ Nowy"'}</li>
       </ul>
       <button class="btn btn-add" onclick="addNewLock()" data-i18n="add_new">➕ Nowy</button>
       <button class="btn btn-delete" onclick="deleteCurrentLock()" data-i18n="delete">🗑 Usuń wybrany</button>
@@ -922,7 +922,7 @@
       </div>
       <div style="margin-top:12px;">
         <div style="color:var(--color-gold); font-weight:bold; margin-bottom:6px;" data-i18n="rules">📜 Reguły</div>
-        <div class="rules-list" id="rulesList"><div class="no-rules" data-i18n="no_rules">Brak reguł</div></div>
+        <div class="rules-list" id="rulesList"><div class="no-rules" data-i18n="no_rules">${(translations[currentLanguage] && translations[currentLanguage].no_rules) || 'Brak reguł'}</div></div>
         <button class="btn btn-add-rule" onclick="addRule()" disabled data-i18n="add_rule">+ Dodaj regułę</button>
       </div>
 
@@ -1457,14 +1457,14 @@
     const list = document.getElementById('lockList');
     list.innerHTML = '';
     if (locks.length === 0) {
-      list.innerHTML = '<li class="empty-message" data-i18n="no_locks">Brak zamków – kliknij "➕ Nowy"</li>';
+      list.innerHTML = '<li class="empty-message" data-i18n="no_locks">${(translations[currentLanguage] && translations[currentLanguage].no_locks) || 'Brak zamków – kliknij "➕ Nowy"'}</li>';
       return;
     }
     locks.forEach((lock, index) => {
       const li = document.createElement('li');
       li.className = index === currentLockIndex ? 'active' : '';
       li.dataset.index = index;
-      li.innerHTML = `${lock.name} <span class="badge">${lock.pinCount} zap.</span>`;
+      li.innerHTML = `${lock.name} <span class="badge">${lock.pinCount} ${translations[currentLanguage].hub_pins || 'zap.'}</span>`;
       li.onclick = () => loadLock(index);
       list.appendChild(li);
     });
@@ -1476,7 +1476,7 @@
     const hint = document.getElementById('pinHint');
     container.innerHTML = '';
     if (currentLockIndex < 0 || currentLockIndex >= locks.length) {
-      container.innerHTML = '<div class="empty-message" data-i18n="visualization_empty">Wybierz lub dodaj zamek</div>';
+      container.innerHTML = '<div class="empty-message" data-i18n="visualization_empty">${(translations[currentLanguage] && translations[currentLanguage].visualization_empty) || 'Wybierz lub dodaj zamek'}</div>';
       container.className = 'lock-visualization';
       hint.className = 'pin-hint';
       hint.innerHTML = translations[currentLanguage].visualization_hint || '💡 Kliknij na otwór aby ustawić bolec';
@@ -1546,9 +1546,9 @@
   function renderRules() {
     const container = document.getElementById('rulesList');
     const lock = locks[currentLockIndex];
-    if (!lock) { container.innerHTML = '<div class="no-rules" data-i18n="no_rules">Brak reguł</div>'; return; }
+    if (!lock) { container.innerHTML = '<div class="no-rules" data-i18n="no_rules">${(translations[currentLanguage] && translations[currentLanguage].no_rules) || 'Brak reguł'}</div>'; return; }
     container.innerHTML = '';
-    if (lock.rules.length === 0) { container.innerHTML = '<div class="no-rules" data-i18n="no_rules">Brak reguł</div>'; return; }
+    if (lock.rules.length === 0) { container.innerHTML = '<div class="no-rules" data-i18n="no_rules">${(translations[currentLanguage] && translations[currentLanguage].no_rules) || 'Brak reguł'}</div>'; return; }
     lock.rules.forEach((rule, index) => {
       const row = document.createElement('div'); row.className = 'rule-row';
       const num = document.createElement('span'); num.className = 'rule-number'; num.textContent = `${index+1}.`; row.appendChild(num);
@@ -1787,7 +1787,9 @@
     document.getElementById('pinCount').disabled = !enabled || isReadOnly;
   }
   function addNewLock() {
-    const newLock = new LockData(`Nowy zamek ${locks.length+1}`, "Nowy zamek do edycji", 3, [4,4,4], []);
+    const defNames = { pl: 'Nowy zamek', en: 'New lock', de: 'Neues Schloss', ru: 'Новый замок' };
+    const defDescs = { pl: 'Nowy zamek do edycji', en: 'New lock to edit', de: 'Neues Schloss zum Bearbeiten', ru: 'Новый замок для редактирования' };
+    const newLock = new LockData(`${defNames[currentLanguage] || 'Nowy zamek'} ${locks.length+1}`, defDescs[currentLanguage] || 'Nowy zamek do edycji', 3, [4,4,4], []);
     newLock.isSolved = false;
     locks.push(newLock);
     loadLock(locks.length - 1);
