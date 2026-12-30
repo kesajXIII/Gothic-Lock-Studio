@@ -2543,7 +2543,7 @@
     const query = (document.getElementById('hubSearchInput')?.value || '').trim().toLowerCase();
     let visibleLocks = [];
 
-    if (query.length > 0) {
+    if (query.length >= 4) {
       visibleLocks = hubLocksData.filter(item =>
         (item.name || '').toLowerCase().includes(query) ||
         (item.description || '').toLowerCase().includes(query)
