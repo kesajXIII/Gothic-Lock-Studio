@@ -1140,6 +1140,11 @@
 
     <div class="panel" style="border-color: var(--color-gold);">
       <div class="panel-title"><span data-i18n="hub_panel_title">🗺️ MAPA GOTHIC 1 REMAKE</span></div>
+      <div id="hubLiveStats" style="background:#140f0b; border:1px solid var(--color-border); border-radius:10px 4px 10px 4px; padding:8px 10px; margin-bottom:10px; font-size:12px; display:flex; flex-direction:column; gap:5px;">
+        <div>📦 <span data-i18n="hub_stat_total">Skrzynie na mapie:</span> <strong id="hubTotalCount" style="color:var(--color-gold);">...</strong></div>
+        <div>🆕 <span data-i18n="hub_stat_latest">Ostatnio dodana:</span> <strong id="hubLatestLock" style="color:var(--color-gold);">...</strong></div>
+        <div>👤 <span data-i18n="hub_stat_author">Dodał(a):</span> <strong id="hubLatestAuthor" style="color:#8ef07e;">...</strong></div>
+      </div>
       
       <div class="sidebar-minimap-box" onclick="openCommunityHub()" title="Kliknij, aby otworzyć pełną mapę">
         <img src="mapa.webp" alt="Podgląd mapy" loading="lazy">
@@ -2030,7 +2035,7 @@
       'sim_initial':'Stan początkowy','footer':'Gothic Lock Studio',
       'footer_author':'stworzone przez kesajXIII','footer_rights':'Wszelkie prawa zastrzeżone',
       'all_bolts_at_position':'✅ WSZYSTKIE BOLCE NA POZYCJI 4! Kliknij "Rozwiąż zamek" aby zablokować! 🎉',
-      'legend_hub_title':'MAPA SPOŁECZNOŚCI','legend_hub_desc':'– przeglądaj skrzynie innych graczy i dodawaj własne ze screenem','tutorial_step7_title':'🗺️ Mapa Gothic 1 Remake','tutorial_step7_desc':'Szukasz gotowego rozwiązania skrzyni z gry lub chcesz pomóc innym? Otwórz <strong>Mapę & Hub</strong>, aby wyszukać skrzynię ze screenem albo dodać własny układ (<strong>📌 Zapamiętaj układ startowy</strong> → zaznacz punkt na mapie → wklej screena <code>Ctrl+V</code> i wyślij!).','hub_panel_title':'🗺️ MAPA GOTHIC 1 REMAKE','hub_minimap_cta':'🔍 Kliknij, aby otworzyć mapę','hub_info_1':'📍 <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.','hub_info_2':'📤 <strong>Dodaj swój zamek:</strong> Ustaw zapadki → kliknij <code>📌 Zapamiętaj układ startowy</code> → otwórz mapę, zaznacz punkt, wklej screena (<code>Ctrl+V</code>) i wyślij!','hub_info_3':'✅ <strong>Weryfikacja:</strong> Zamki z 5 głosami <code>👍 Działa</code> otrzymują status zweryfikowanego.','tutorial_title':'📖 JAK TO DZIAŁA',
+      'legend_hub_title':'MAPA SPOŁECZNOŚCI','legend_hub_desc':'– przeglądaj skrzynie innych graczy i dodawaj własne ze screenem','tutorial_step7_title':'🗺️ Mapa Gothic 1 Remake','tutorial_step7_desc':'Szukasz gotowego rozwiązania skrzyni z gry lub chcesz pomóc innym? Otwórz <strong>Mapę & Hub</strong>, aby wyszukać skrzynię ze screenem albo dodać własny układ (<strong>📌 Zapamiętaj układ startowy</strong> → zaznacz punkt na mapie → wklej screena <code>Ctrl+V</code> i wyślij!).','hub_panel_title':'🗺️ MAPA GOTHIC 1 REMAKE','hub_stat_total':'Skrzynie na mapie:','hub_stat_latest':'Ostatnio dodana:','hub_stat_author':'Dodał(a):','hub_minimap_cta':'🔍 Kliknij, aby otworzyć mapę','hub_info_1':'📍 <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.','hub_info_2':'📤 <strong>Dodaj swój zamek:</strong> Ustaw zapadki → kliknij <code>📌 Zapamiętaj układ startowy</code> → otwórz mapę, zaznacz punkt, wklej screena (<code>Ctrl+V</code>) i wyślij!','hub_info_3':'✅ <strong>Weryfikacja:</strong> Zamki z 5 głosami <code>👍 Działa</code> otrzymują status zweryfikowanego.','tutorial_title':'📖 JAK TO DZIAŁA',
       'tutorial_step1_title':'🎯 Cel: wszystkie bolce na pozycji 4',
       'tutorial_step1_desc':'Przesuń każdą zapadkę tak, aby <strong>złoty bolec</strong> znalazł się w <strong>środkowym otworze (4)</strong>.',
       'tutorial_step2_title':'🖱️ Jak ustawić stan początkowy zapadek',
@@ -2088,7 +2093,7 @@
       'sim_initial':'Initial state','footer':'Gothic Lock Studio',
       'footer_author':'created by kesajXIII','footer_rights':'All rights reserved',
       'all_bolts_at_position':'✅ ALL BOLTS AT POSITION 4! Click "Solve lock" to lock! 🎉',
-      'legend_hub_title':'COMMUNITY MAP','legend_hub_desc':'– browse chests from other players and share your own with a screenshot','tutorial_step7_title':'🗺️ Map & Community Hub','tutorial_step7_desc':'Looking for a chest solution from the game or want to help others? Open <strong>Map & Hub</strong> to search chests with screenshots or publish your own (<strong>📌 Save initial state</strong> → mark spot on map → paste screenshot <code>Ctrl+V</code> & publish!).','hub_panel_title':'🗺️ GOTHIC 1 REMAKE MAP','hub_minimap_cta':'🔍 Click to open interactive map','hub_info_1':'📍 <strong>Find chests:</strong> Search by location name or click a chest on the list to zoom in on the map and view its in-game screenshot.','hub_info_2':'📤 <strong>Share your lock:</strong> Set pins → click <code>📌 Save initial state</code> → open map, pick location, paste screenshot (<code>Ctrl+V</code>) & publish!','hub_info_3':'✅ <strong>Verification:</strong> Locks with 5 <code>👍 Works</code> votes get automatically verified.','tutorial_title':'📖 HOW IT WORKS',
+      'legend_hub_title':'COMMUNITY MAP','legend_hub_desc':'– browse chests from other players and share your own with a screenshot','tutorial_step7_title':'🗺️ Map & Community Hub','tutorial_step7_desc':'Looking for a chest solution from the game or want to help others? Open <strong>Map & Hub</strong> to search chests with screenshots or publish your own (<strong>📌 Save initial state</strong> → mark spot on map → paste screenshot <code>Ctrl+V</code> & publish!).','hub_panel_title':'🗺️ GOTHIC 1 REMAKE MAP','hub_stat_total':'Chests on map:','hub_stat_latest':'Recently added:','hub_stat_author':'Added by:','hub_minimap_cta':'🔍 Click to open interactive map','hub_info_1':'📍 <strong>Find chests:</strong> Search by location name or click a chest on the list to zoom in on the map and view its in-game screenshot.','hub_info_2':'📤 <strong>Share your lock:</strong> Set pins → click <code>📌 Save initial state</code> → open map, pick location, paste screenshot (<code>Ctrl+V</code>) & publish!','hub_info_3':'✅ <strong>Verification:</strong> Locks with 5 <code>👍 Works</code> votes get automatically verified.','tutorial_title':'📖 HOW IT WORKS',
       'tutorial_step1_title':'🎯 Goal: all bolts at position 4',
       'tutorial_step1_desc':'Move each pin so that the <strong>golden bolt</strong> is in the <strong>center hole (4)</strong>.',
       'tutorial_step2_title':'🖱️ How to set initial pin state',
@@ -2146,7 +2151,7 @@
       'footer':'Gothic Lock Studio','footer_author':'erstellt von kesajXIII',
       'footer_rights':'Alle Rechte vorbehalten',
       'all_bolts_at_position':'✅ ALLE BOLZEN AUF POSITION 4! Klicke "Schloss lösen" um zu sperren! 🎉',
-      'legend_hub_title':'COMMUNITY-KARTE','legend_hub_desc':'– durchsuche Truhen anderer Spieler und teile eigene mit Screenshot','tutorial_step7_title':'🗺️ Karte & Community-Hub','tutorial_step7_desc':'Suchst du eine Truhenlösung aus dem Spiel oder möchtest anderen helfen? Öffne <strong>Karte & Hub</strong>, um Truhen mit Screenshots zu suchen oder eigene zu teilen (<strong>📌 Startposition merken</strong> → Punkt auf Karte wählen → Screenshot einfügen <code>Strg+V</code> & senden!).','hub_panel_title':'🗺️ GOTHIC 1 REMAKE KARTE','hub_minimap_cta':'🔍 Klicken, um die Karte zu öffnen','hub_info_1':'📍 <strong>Truhen finden:</strong> Suche nach Ortsnamen oder klicke auf eine Truhe in der Liste, um auf der Karte heranzuzoomen und den Screenshot zu sehen.','hub_info_2':'📤 <strong>Schloss teilen:</strong> Stifte einstellen → <code>📌 Startposition merken</code> klicken → Karte öffnen, Punkt wählen, Screenshot einfügen (<code>Strg+V</code>) & senden!','hub_info_3':'✅ <strong>Verifizierung:</strong> Schlösser mit 5 <code>👍 Funktioniert</code>-Stimmen werden automatisch verifiziert.','tutorial_title':'📖 WIE ES FUNKTIONIERT',
+      'legend_hub_title':'COMMUNITY-KARTE','legend_hub_desc':'– durchsuche Truhen anderer Spieler und teile eigene mit Screenshot','tutorial_step7_title':'🗺️ Karte & Community-Hub','tutorial_step7_desc':'Suchst du eine Truhenlösung aus dem Spiel oder möchtest anderen helfen? Öffne <strong>Karte & Hub</strong>, um Truhen mit Screenshots zu suchen oder eigene zu teilen (<strong>📌 Startposition merken</strong> → Punkt auf Karte wählen → Screenshot einfügen <code>Strg+V</code> & senden!).','hub_panel_title':'🗺️ GOTHIC 1 REMAKE KARTE','hub_stat_total':'Truhen auf der Karte:','hub_stat_latest':'Zuletzt hinzugefügt:','hub_stat_author':'Hinzugefügt von:','hub_minimap_cta':'🔍 Klicken, um die Karte zu öffnen','hub_info_1':'📍 <strong>Truhen finden:</strong> Suche nach Ortsnamen oder klicke auf eine Truhe in der Liste, um auf der Karte heranzuzoomen und den Screenshot zu sehen.','hub_info_2':'📤 <strong>Schloss teilen:</strong> Stifte einstellen → <code>📌 Startposition merken</code> klicken → Karte öffnen, Punkt wählen, Screenshot einfügen (<code>Strg+V</code>) & senden!','hub_info_3':'✅ <strong>Verifizierung:</strong> Schlösser mit 5 <code>👍 Funktioniert</code>-Stimmen werden automatisch verifiziert.','tutorial_title':'📖 WIE ES FUNKTIONIERT',
       'tutorial_step1_title':'🎯 Ziel: alle Bolzen auf Position 4',
       'tutorial_step1_desc':'Bewege jeden Stift so, dass der <strong>goldene Bolzen</strong> im <strong>mittleren Loch (4)</strong> ist.',
       'tutorial_step2_title':'🖱️ So stellst du den Anfangsstatus der Stifte ein',
@@ -2204,7 +2209,7 @@
       'footer':'Gothic Lock Studio','footer_author':'создано kesajXIII',
       'footer_rights':'Все права защищены',
       'all_bolts_at_position':'✅ ВСЕ БОЛТЫ НА ПОЗИЦИИ 4! Нажмите "Решить замок" чтобы заблокировать! 🎉',
-      'legend_hub_title':'КАРТА СООБЩЕСТВА','legend_hub_desc':'– ищите сундуки других игроков и делитесь своими со скриншотом','tutorial_step7_title':'🗺️ Карта и Хаб Сообщества','tutorial_step7_desc':'Ищете готовое решение сундука из игры или хотите помочь другим? Откройте <strong>Карту и Хаб</strong>, чтобы найти сундук со скриншотом или добавить свой (<strong>📌 Запомнить начальную позицию</strong> → выберите точку на карте → вставьте скриншот <code>Ctrl+V</code> и отправьте!).','hub_panel_title':'🗺️ КАРТА GOTHIC 1 REMAKE','hub_minimap_cta':'🔍 Нажмите, чтобы открыть карту','hub_info_1':'📍 <strong>Поиск сундуков:</strong> Введите название локации или нажмите на сундук в списке, чтобы приблизить его на карте и увидеть скриншот из игры.','hub_info_2':'📤 <strong>Добавить замок:</strong> Выставьте пины → нажмите <code>📌 Запомнить начальную позицию</code> → откройте карту, укажите точку, вставьте скриншот (<code>Ctrl+V</code>) и отправьте!','hub_info_3':'✅ <strong>Проверка:</strong> Замки с 5 голосами <code>👍 Работает</code> автоматически получают статус проверенных.','tutorial_title':'📖 КАК ЭТО РАБОТАЕТ',
+      'legend_hub_title':'КАРТА СООБЩЕСТВА','legend_hub_desc':'– ищите сундуки других игроков и делитесь своими со скриншотом','tutorial_step7_title':'🗺️ Карта и Хаб Сообщества','tutorial_step7_desc':'Ищете готовое решение сундука из игры или хотите помочь другим? Откройте <strong>Карту и Хаб</strong>, чтобы найти сундук со скриншотом или добавить свой (<strong>📌 Запомнить начальную позицию</strong> → выберите точку на карте → вставьте скриншот <code>Ctrl+V</code> и отправьте!).','hub_panel_title':'🗺️ КАРТА GOTHIC 1 REMAKE','hub_stat_total':'Сундуков на карте:','hub_stat_latest':'Недавно добавлен:','hub_stat_author':'Добавил(а):','hub_minimap_cta':'🔍 Нажмите, чтобы открыть карту','hub_info_1':'📍 <strong>Поиск сундуков:</strong> Введите название локации или нажмите на сундук в списке, чтобы приблизить его на карте и увидеть скриншот из игры.','hub_info_2':'📤 <strong>Добавить замок:</strong> Выставьте пины → нажмите <code>📌 Запомнить начальную позицию</code> → откройте карту, укажите точку, вставьте скриншот (<code>Ctrl+V</code>) и отправьте!','hub_info_3':'✅ <strong>Проверка:</strong> Замки с 5 голосами <code>👍 Работает</code> автоматически получают статус проверенных.','tutorial_title':'📖 КАК ЭТО РАБОТАЕТ',
       'tutorial_step1_title':'🎯 Цель: все болты на позиции 4',
       'tutorial_step1_desc':'Переместите каждый пин так, чтобы <strong>золотой болт</strong> оказался в <strong>центральном отверстии (4)</strong>.',
       'tutorial_step2_title':'🖱️ Как установить начальное состояние пинов',
@@ -2460,6 +2465,9 @@
       if (selectedMapX >= 0 && selectedMapX <= 100 && selectedMapY >= 0 && selectedMapY <= 100) {
         document.getElementById('mapCoordsInfo').innerHTML = `📍 Wybrano punkt na mapie: <b>X: ${selectedMapX}%, Y: ${selectedMapY}%</b>`;
         renderMapPins();
+    const totalEl = document.getElementById('hubTotalCount'); if (totalEl) totalEl.textContent = hubLocksData.length;
+    const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    if (sortedByDate.length > 0) { const lEl = document.getElementById('hubLatestLock'); const aEl = document.getElementById('hubLatestAuthor'); if (lEl) lEl.textContent = sortedByDate[0].name; if (aEl) aEl.textContent = sortedByDate[0].author || 'Bezimienny'; }
       }
     }
   });
@@ -2530,7 +2538,38 @@
     selectedMapY = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(2));
     document.getElementById('mapCoordsInfo').innerHTML = `📍 Wybrano punkt na mapie: <b>X: ${selectedMapX}%, Y: ${selectedMapY}%</b> — wpisz nazwę skrzyni po prawej i kliknij <b>Wyślij na mapę</b>!`;
     renderMapPins();
+    const totalEl = document.getElementById('hubTotalCount'); if (totalEl) totalEl.textContent = hubLocksData.length;
+    const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    if (sortedByDate.length > 0) { const lEl = document.getElementById('hubLatestLock'); const aEl = document.getElementById('hubLatestAuthor'); if (lEl) lEl.textContent = sortedByDate[0].name; if (aEl) aEl.textContent = sortedByDate[0].author || 'Bezimienny'; }
   }
+
+    async function updateHubSidebarStats() {
+    const client = getSbClient();
+    if (!client) {
+      setTimeout(updateHubSidebarStats, 400);
+      return;
+    }
+    const { data, count, error } = await client
+      .from('gothic_locks_hub')
+      .select('name, author, created_at', { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .limit(1);
+
+    if (error) return;
+    const totalEl = document.getElementById('hubTotalCount');
+    const latestEl = document.getElementById('hubLatestLock');
+    const authorEl = document.getElementById('hubLatestAuthor');
+
+    if (totalEl) totalEl.textContent = count ?? 0;
+    if (data && data.length > 0) {
+      if (latestEl) latestEl.textContent = data[0].name;
+      if (authorEl) authorEl.textContent = data[0].author || 'Bezimienny';
+    } else {
+      if (latestEl) latestEl.textContent = '---';
+      if (authorEl) authorEl.textContent = '---';
+    }
+  }
+  window.addEventListener('DOMContentLoaded', () => setTimeout(updateHubSidebarStats, 300));
 
   async function loadHubLocks() {
     if (!getSbClient()) return;
@@ -2548,6 +2587,9 @@
     hubLocksData = data || [];
     renderHubList();
     renderMapPins();
+    const totalEl = document.getElementById('hubTotalCount'); if (totalEl) totalEl.textContent = hubLocksData.length;
+    const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    if (sortedByDate.length > 0) { const lEl = document.getElementById('hubLatestLock'); const aEl = document.getElementById('hubLatestAuthor'); if (lEl) lEl.textContent = sortedByDate[0].name; if (aEl) aEl.textContent = sortedByDate[0].author || 'Bezimienny'; }
   }
 
   let focusedHubLockId = null;
@@ -2555,6 +2597,9 @@
   function focusLockOnMap(id) {
     focusedHubLockId = id;
     renderMapPins();
+    const totalEl = document.getElementById('hubTotalCount'); if (totalEl) totalEl.textContent = hubLocksData.length;
+    const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    if (sortedByDate.length > 0) { const lEl = document.getElementById('hubLatestLock'); const aEl = document.getElementById('hubLatestAuthor'); if (lEl) lEl.textContent = sortedByDate[0].name; if (aEl) aEl.textContent = sortedByDate[0].author || 'Bezimienny'; }
     const item = hubLocksData.find(x => x.id === id);
     if (item && item.map_x !== null && item.map_y !== null) {
       const wrapper = document.getElementById('worldMapWrapper');
@@ -2649,6 +2694,9 @@
     );
 
     renderMapPins();
+    const totalEl = document.getElementById('hubTotalCount'); if (totalEl) totalEl.textContent = hubLocksData.length;
+    const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    if (sortedByDate.length > 0) { const lEl = document.getElementById('hubLatestLock'); const aEl = document.getElementById('hubLatestAuthor'); if (lEl) lEl.textContent = sortedByDate[0].name; if (aEl) aEl.textContent = sortedByDate[0].author || 'Bezimienny'; }
 
     if (filtered.length === 0) {
       listEl.innerHTML = '<div style="text-align:center; color:#8c7660; padding:16px;">Brak zamków w bazie. Bądź pierwszy i dodaj skrzynię z gry!</div>';
