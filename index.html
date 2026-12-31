@@ -266,7 +266,7 @@
       background-image: var(--lock-bg); background-size: cover; background-position: center;
       transition: all 0.5s ease; position: relative; overflow: hidden;
     }
-    .lock-visualization.locked { border-color: #8a4a2a; opacity: 0.85; }
+    .lock-visualization.locked { border-color: #8a4a2a; opacity: 1; }
     .lock-visualization.solved { border-color: #4a8a3a; box-shadow: 0 0 40px rgba(74, 138, 58, 0.2); }
     .lock-center-axis {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 40px; transform: translateX(-50%);
@@ -282,7 +282,7 @@
     }
     .lock-pin.selected { border-color: var(--color-gold); box-shadow: inset 0 4px 10px rgba(0,0,0,0.85), 0 0 16px rgba(219, 176, 124, 0.3); }
     .lock-pin.highlighted { border-color: var(--color-gold); box-shadow: inset 0 4px 10px rgba(0,0,0,0.85), 0 0 22px rgba(219, 176, 124, 0.45); }
-    .lock-pin.locked { opacity: 0.7; cursor: not-allowed; }
+    .lock-pin.locked { opacity: 1; cursor: not-allowed; }
     .lock-pin.solved { border-color: #4a8a3a; }
     .lock-pin.move-pin { border-color: #f0d080; animation: glow-pin 1s ease-in-out infinite; }
     @keyframes glow-pin {
@@ -911,6 +911,980 @@
       color: var(--color-gold);
       text-shadow: 1px 1px 2px #000;
     }
+      /* === ZAAWANSOWANE STYLE 6 MOTYWÓW ZAMKA (CZYSTY CSS) === */
+    .lock-visualization {
+      padding: 20px 14px;
+      border-radius: 16px;
+      min-height: 180px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    /* Pozioma szyna prowadząca w tle każdego toru */
+    .lock-pin::before {
+      content: '';
+      position: absolute;
+      left: 42px;
+      right: 54px;
+      top: 50%;
+      height: 8px;
+      transform: translateY(-50%);
+      background: #080605;
+      border-radius: 4px;
+      box-shadow: inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,0.08);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Nity na rogach ruchomej blaszki */
+    .pin-body::before, .pin-body::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), rgba(0,0,0,0.8));
+      box-shadow: 0 1px 2px #000;
+      flex-shrink: 0;
+    }
+
+    /* MOTYW 1: KLASYCZNY GOTHIC (Drewno i mosiądz) */
+    body[data-theme="classic"] .lock-visualization {
+      background: repeating-linear-gradient(90deg, #2b1d12 0px, #24170e 40px, #2e1f14 80px);
+      border: 3px solid #6b4e31;
+      box-shadow: inset 0 0 35px #0a0604, 0 10px 25px rgba(0,0,0,0.8);
+    }
+    body[data-theme="classic"] .lock-center-axis {
+      width: 14px; border: none;
+      background: linear-gradient(90deg, #1b3822, #48a860, #1b3822);
+      box-shadow: 0 0 15px rgba(72, 168, 96, 0.5);
+    }
+    body[data-theme="classic"] .lock-pin {
+      background: linear-gradient(180deg, #3b2a1c 0%, #261a10 100%);
+      border: 2px solid #5e4429;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.85), 0 3px 6px rgba(0,0,0,0.6);
+    }
+    body[data-theme="classic"] .pin-body {
+      background: linear-gradient(180deg, #6e5233 0%, #45311c 100%);
+      border: 2px solid #8c6b43;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,230,180,0.25);
+    }
+
+    /* MOTYW 2: ZŁOTY KRÓLEWSKI (Zdobiony mosiądz i szmaragd) */
+    body[data-theme="gold"] .lock-visualization {
+      background: radial-gradient(circle at center, #382817 0%, #1c130a 100%);
+      border: 3px solid #b88a44;
+      box-shadow: inset 0 0 40px #0d0804, 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+    body[data-theme="gold"] .lock-center-axis {
+      width: 16px; border-left: 1px solid #d4af37; border-right: 1px solid #d4af37;
+      background: linear-gradient(90deg, #1d3b24, #52c46b, #1d3b24);
+      box-shadow: 0 0 18px rgba(82, 196, 107, 0.65);
+    }
+    body[data-theme="gold"] .lock-pin {
+      background: linear-gradient(180deg, #47331d 0%, #2b1e10 100%);
+      border: 2px solid #8a6632;
+    }
+    body[data-theme="gold"] .pin-body {
+      background: linear-gradient(180deg, #8c6835 0%, #573e1c 100%);
+      border: 2px solid #d4af37;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,240,190,0.45);
+    }
+
+    /* MOTYW 3: MROCZNY NOCNY (Kuta stal i żarząca się oś) */
+    body[data-theme="dark"] .lock-visualization {
+      background: linear-gradient(180deg, #1d1f21 0%, #111214 100%);
+      border: 3px solid #3c4045;
+      box-shadow: inset 0 0 45px #000;
+    }
+    body[data-theme="dark"] .lock-center-axis {
+      width: 10px; border: none;
+      background: linear-gradient(90deg, #7a2e00, #ff8c24, #fff0d4, #ff8c24, #7a2e00);
+      box-shadow: 0 0 22px rgba(255, 130, 30, 0.85);
+    }
+    body[data-theme="dark"] .lock-pin {
+      background: linear-gradient(180deg, #25282c 0%, #17191c 100%);
+      border: 2px solid #35393e;
+    }
+    body[data-theme="dark"] .pin-body {
+      background: linear-gradient(180deg, #3c4046 0%, #23262a 100%);
+      border: 2px solid #5c626b;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    /* MOTYW 4: ŚREDNIOWIECZNY / MODERN MATTE (Minimalizm z laserem) */
+    body[data-theme="medieval"] .lock-visualization {
+      background: #14171a;
+      border: 2px solid #2b3036;
+      box-shadow: inset 0 0 30px #090b0d;
+    }
+    body[data-theme="medieval"] .lock-center-axis {
+      width: 4px; border: none;
+      background: #2ee585;
+      box-shadow: 0 0 16px #2ee585, 0 0 30px rgba(46, 229, 133, 0.5);
+    }
+    body[data-theme="medieval"] .lock-pin {
+      background: #1a1e22;
+      border: 1px solid #2a3036;
+      border-radius: 10px;
+    }
+    body[data-theme="medieval"] .pin-body { padding: 0 22px !important; gap: 6.5px !important; }
+    body[data-theme="medieval"] .pin-body::before, body[data-theme="medieval"] .pin-body::after { display: none; }
+
+    /* MOTYW 5: KRWAWY MROK / RUNY (Kamień i szmaragdowa magia) */
+    body[data-theme="blood"] .lock-visualization {
+      background: radial-gradient(circle at center, #24221d 0%, #12110e 100%);
+      border: 3px solid #574e3c;
+      box-shadow: inset 0 0 40px #070605;
+    }
+    body[data-theme="blood"] .lock-center-axis {
+      width: 24px; border: none;
+      background: linear-gradient(90deg, transparent, rgba(46, 214, 161, 0.35), #5efce8, rgba(46, 214, 161, 0.35), transparent);
+      box-shadow: 0 0 25px rgba(46, 214, 161, 0.6);
+    }
+    body[data-theme="blood"] .lock-pin {
+      background: linear-gradient(180deg, #2a261f 0%, #191713 100%);
+      border: 2px solid #4a4233;
+    }
+    body[data-theme="blood"] .pin-body {
+      background: linear-gradient(180deg, #473e2f 0%, #2b251b 100%);
+      border: 2px solid #7d6d52;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.9), inset 0 0 8px rgba(46, 214, 161, 0.15);
+    }
+
+    /* MOTYW 6: MAGICZNY BŁĘKIT / SCI-FI (Hologram HUD) */
+    body[data-theme="magic"] .lock-visualization {
+      background:
+        linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at center, #0d2229 0%, #061014 100%);
+      background-size: 20px 20px, 20px 20px, 100% 100%;
+      border: 2px solid #00bcd4;
+      box-shadow: inset 0 0 35px rgba(0, 229, 255, 0.25), 0 0 20px rgba(0, 229, 255, 0.2);
+    }
+    body[data-theme="magic"] .lock-center-axis {
+      width: 6px; border: none;
+      background: #00f5d4;
+      box-shadow: 0 0 18px #00f5d4, 0 0 32px rgba(0, 245, 212, 0.7);
+    }
+    body[data-theme="magic"] .lock-pin {
+      background: rgba(10, 28, 36, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 8px;
+    }
+    body[data-theme="magic"] .pin-body {
+      background: linear-gradient(180deg, #1b3642 0%, #0f2129 100%);
+      border: 2px solid #00e5ff;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35), inset 0 0 8px rgba(0, 229, 255, 0.2);
+    }
+    body[data-theme="magic"] .pin-hole {
+      border-radius: 6px;
+      border-color: #008ba3;
+      color: #80deea;
+    }
+      /* === BOGATE DETALE 3D + ZĘBATKI SVG (WERSJA 1:1) === */
+    .lock-center-axis {
+      z-index: 1;
+      width: 22px;
+      background: linear-gradient(90deg, #1b140d 0%, #2d4a31 35%, #52b865 50%, #2d4a31 65%, #1b140d 100%);
+      border-left: 2px solid #8c6b3b;
+      border-right: 2px solid #8c6b3b;
+      box-shadow: 0 0 18px rgba(82, 184, 101, 0.4), inset 0 0 8px #000;
+    }
+
+    /* KRWAWY MROK / RUNY: Szeroka turkusowo-szmaragdowa energia magiczna bez mosiężnej ramki */
+    body[data-theme="blood"] .lock-center-axis {
+      width: 34px;
+      border: none;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(38, 196, 145, 0.22) 20%,
+        rgba(85, 245, 195, 0.75) 45%,
+        #baffea 50%,
+        rgba(85, 245, 195, 0.75) 55%,
+        rgba(38, 196, 145, 0.22) 80%,
+        transparent 100%);
+      box-shadow: 0 0 28px rgba(56, 224, 170, 0.65);
+    }
+
+    /* MAGICZNY BŁĘKIT / SCI-FI: Cienka cyjanowa wiązka holograficzna */
+    body[data-theme="magic"] .lock-center-axis {
+      width: 8px;
+      border: none;
+      background: linear-gradient(90deg, transparent, #00e5ff, #ffffff, #00e5ff, transparent);
+      box-shadow: 0 0 20px #00e5ff, 0 0 36px rgba(0, 229, 255, 0.75);
+    }
+
+    /* MROCZNY NOCNY: Rozżarzona lawa / ognisty rdzeń */
+    body[data-theme="dark"] .lock-center-axis {
+      width: 14px;
+      border: none;
+      background: linear-gradient(90deg, transparent, #9e3800, #ff8c24, #fff0d4, #ff8c24, #9e3800, transparent);
+      box-shadow: 0 0 24px rgba(255, 120, 20, 0.8);
+    }
+
+    /* ŚREDNIOWIECZNY / MODERN MATTE: Czysty szmaragdowy laser */
+    body[data-theme="medieval"] .lock-center-axis {
+      width: 6px;
+      border: none;
+      background: #2ee585;
+      box-shadow: 0 0 18px #2ee585, 0 0 30px rgba(46, 229, 133, 0.55);
+    }
+
+    .lock-pin {
+      z-index: 2;
+      background: linear-gradient(180deg, #3a291a 0%, #24180e 50%, #332315 100%) !important;
+      border: 2px solid #7a5a32 !important;
+      border-radius: 10px !important;
+      box-shadow: inset 0 2px 4px rgba(255,220,160,0.18), inset 0 -3px 6px rgba(0,0,0,0.9), 0 4px 8px rgba(0,0,0,0.7) !important;
+      min-height: 58px !important;
+    }
+
+    /* Wyraźna mosiężna szyna z rowkiem w tle */
+    .lock-pin::before {
+      height: 10px !important;
+      background: linear-gradient(180deg, #0b0805 0%, #1c140d 100%) !important;
+      border: 1px solid #5e4426 !important;
+      box-shadow: inset 0 2px 5px #000 !important;
+      z-index: 1 !important;
+    }
+
+    /* Zębatki SVG wystające z lewej i prawej strony ruchomej płytki */
+    .pin-body {
+      z-index: 3 !important;
+      padding: 6px 14px !important;
+      gap: 6px !important;
+      background: linear-gradient(180deg, #755634 0%, #4d361e 50%, #3b2815 100%) !important;
+      border: 2px solid #b88c4a !important;
+      border-radius: 14px !important;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,240,190,0.45), inset 0 -2px 4px rgba(0,0,0,0.7) !important;
+    }
+
+    .pin-body::before, .pin-body::after {
+      content: '' !important;
+      position: absolute !important;
+      top: 50% !important;
+      width: 28px !important;
+      height: 28px !important;
+      transform: translateY(-50%) !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 32 32'%3E%3Cpath fill='%238c6738' stroke='%23291b0c' stroke-width='1.5' d='M14 2h4l1 3.2a11 11 0 0 1 3.1 1.3l3-1.5 2.8 2.8-1.5 3a11 11 0 0 1 1.3 3.1L31 15v4l-3.3 1a11 11 0 0 1-1.3 3.1l1.5 3-2.8 2.8-3-1.5a11 11 0 0 1-3.1 1.3L18 32h-4l-1-3.3a11 11 0 0 1-3.1-1.3l-3 1.5-2.8-2.8 1.5-3a11 11 0 0 1-1.3-3.1L1 19v-4l3.3-1a11 11 0 0 1 1.3-3.1l-1.5-3 2.8-2.8 3 1.5A11 11 0 0 1 13 5.2L14 2zm2 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10z'/%3E%3C/svg%3E") !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      z-index: -1 !important;
+      pointer-events: none !important;
+    }
+    .pin-body::before { left: -16px !important; }
+    .pin-body::after { right: -16px !important; }
+
+    /* Otwory na płytce z podwójnym mosiężnym pierścieniem */
+    .pin-hole {
+      width: 26px !important;
+      height: 26px !important;
+      background: radial-gradient(circle at 50% 60%, #1f1710 0%, #0a0705 100%) !important;
+      border: 2px solid #9c7640 !important;
+      box-shadow: inset 0 3px 6px #000, 0 1px 0 rgba(255,230,170,0.3) !important;
+      color: #cbb082 !important;
+      font-size: 12px !important;
+      text-shadow: 0 1px 2px #000 !important;
+    }
+
+    /* WYPUKŁY CENTRALNY BOLEC NA SAMEJ GÓRZE (z-index: 6) */
+    .fixed-center-bolt {
+      z-index: 6 !important;
+      width: 24px !important;
+      height: 24px !important;
+      background: radial-gradient(circle at 32% 28%, #fff1c2 0%, #d49b3b 45%, #6e4712 100%) !important;
+      border: 2px solid #ffe8a3 !important;
+      box-shadow: 0 0 14px rgba(255, 200, 90, 0.85), inset 0 -3px 5px rgba(0,0,0,0.65) !important;
+    }
+    .fixed-center-bolt.solved-bolt {
+      background: radial-gradient(circle at 32% 28%, #d4ff9e 0%, #4ec938 45%, #185c10 100%) !important;
+      border: 2px solid #e6ffcf !important;
+      box-shadow: 0 0 22px rgba(90, 240, 70, 0.95), inset 0 -3px 5px rgba(0,0,0,0.5) !important;
+    }
+
+    /* Ozdobny kapsel numeru rzędu i licznika pozycji */
+    .pin-label, .pin-position {
+      z-index: 6 !important;
+      background: linear-gradient(180deg, #4a3520 0%, #291c10 100%) !important;
+      border: 2px solid #8c6838 !important;
+      color: #ebd09e !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,230,180,0.25) !important;
+    }
+      /* === GRAFIKI 1:1 Z WYCIĘTYCH SPRITE'ÓW (ASSETS) === */
+    .lock-pin {
+      background-color: transparent !important;
+      background-image: var(--sprite-track) !important;
+      background-size: 100% 100% !important;
+      background-repeat: no-repeat !important;
+      border: none !important;
+      box-shadow: none !important;
+      min-height: 62px !important;
+      padding: 0 12px !important;
+    }
+    .lock-pin::before { display: none !important; }
+    .lock-pin.selected { filter: drop-shadow(0 0 8px rgba(219, 176, 124, 0.75)); }
+    .lock-pin.move-pin { filter: drop-shadow(0 0 12px rgba(255, 220, 120, 0.95)); }
+
+    /* Ruchoma blaszka z wyciętymi na przezroczysto otworami - idealnie spasowana */
+    .pin-body {
+      background-color: transparent !important;
+      background-image: var(--sprite-plate) !important;
+      background-size: 100% 100% !important;
+      background-repeat: no-repeat !important;
+      border: none !important;
+      box-shadow: none !important;
+      height: 44px !important;
+      padding: 0 25px !important;
+      gap: 6.5px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .pin-body::before, .pin-body::after { display: none !important; }
+
+    /* Otwory na blaszce wyśrodkowane idealnie w wyciętych kółkach */
+    .pin-hole {
+      width: 22px !important;
+      height: 22px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: rgba(255, 240, 210, 0.92) !important;
+      font-weight: bold !important;
+      font-size: 11px !important;
+      line-height: 22px !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-shadow: 0 1px 3px #000, 0 0 5px #000 !important;
+    }
+    .pin-hole:hover {
+      color: #ffffff !important;
+      transform: scale(1.18);
+    }
+
+    /* Nieruchomy centralny bolec z grafiki 3D */
+    .fixed-center-bolt {
+      width: 30px !important;
+      height: 30px !important;
+      background-color: transparent !important;
+      background-image: var(--sprite-bolt-gold) !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .fixed-center-bolt.solved-bolt {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: var(--sprite-bolt-green) !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      border: none !important;
+      box-shadow: none !important;
+      animation: none !important;
+      transform: translate(-50%, -50%) scale(1.12) !important;
+    }
+
+    /* Mapowanie 6 zestawów plików dla każdego motywu */
+    body[data-theme="classic"] {
+      --sprite-track: url('assets/classic/track.png?v=5');
+      --sprite-plate: url('assets/classic/plate.png?v=5');
+      --sprite-bolt-gold: url('assets/classic/bolt-gold.png?v=5');
+      --sprite-bolt-green: url('assets/classic/bolt-green.png?v=5');
+    }
+    body[data-theme="gold"] {
+      --sprite-track: url('assets/gold/track.png?v=5');
+      --sprite-plate: url('assets/gold/plate.png?v=5');
+      --sprite-bolt-gold: url('assets/gold/bolt-gold.png?v=5');
+      --sprite-bolt-green: url('assets/gold/bolt-green.png?v=5');
+    }
+    body[data-theme="dark"] {
+      --sprite-track: url('assets/dark/track.png?v=5');
+      --sprite-plate: url('assets/dark/plate.png?v=5');
+      --sprite-bolt-gold: url('assets/dark/bolt-gold.png?v=5');
+      --sprite-bolt-green: url('assets/dark/bolt-green.png?v=5');
+    }
+    body[data-theme="medieval"] {
+      --sprite-track: url('assets/medieval/track.png?v=5');
+      --sprite-plate: url('assets/medieval/plate.png?v=5');
+      --sprite-bolt-gold: url('assets/medieval/bolt-gold.png?v=5');
+      --sprite-bolt-green: url('assets/medieval/bolt-green.png?v=5');
+    }
+    body[data-theme="blood"] {
+      --sprite-track: url('assets/blood/track.png?v=5');
+      --sprite-plate: url('assets/blood/plate.png?v=5');
+      --sprite-bolt-gold: url('assets/blood/bolt-gold.png?v=5');
+      --sprite-bolt-green: url('assets/blood/bolt-green.png?v=5');
+    }
+    body[data-theme="magic"] {
+      --sprite-track: url('assets/magic/track.png?v=5');
+      --sprite-plate: url('assets/magic/plate.png?v=5');
+      --sprite-bolt-gold: url('assets/magic/bolt-gold.png?v=5');
+      --sprite-bolt-green: url('assets/magic/bolt-green.png?v=5');
+    }
+      /* === INDYWIDUALNE DOPASOWANIE OTWORÓW 1-7 DLA KAŻDEGO Z 6 MOTYWÓW === */
+    /* 1. Klasyczny Gothic (Drewno/Mosiądz) */
+    body[data-theme="classic"] .pin-body { padding: 0 21px !important; gap: 7.5px !important; }
+    body[data-theme="classic"] .pin-hole { width: 22px !important; height: 22px !important; }
+
+    /* 2. Złoty Królewski (Szerokie wystające zębatki po bokach -> większy boczny padding, mniejszy gap) */
+    body[data-theme="gold"] .pin-body { padding: 0 33px !important; gap: 4.5px !important; }
+    body[data-theme="gold"] .pin-hole { width: 21px !important; height: 21px !important; }
+
+    /* 3. Mroczny Nocny (Kuta stal z narożnikami) */
+    body[data-theme="dark"] .pin-body { padding: 0 23px !important; gap: 6.5px !important; }
+    body[data-theme="dark"] .pin-hole { width: 22px !important; height: 22px !important; }
+
+    /* 4. Średniowieczny / Modern Matte (Wąskie boki -> szeroki rozstaw otworów) */
+    body[data-theme="medieval"] .pin-body { padding: 0 22px !important; gap: 6.5px !important; }
+    body[data-theme="medieval"] .pin-hole { width: 22px !important; height: 22px !important; }
+
+    /* 5. Krwawy Mrok / Runy (Ostre końcówki ramki) */
+    body[data-theme="blood"] .pin-body { padding: 0 18px !important; gap: 8px !important; }
+    body[data-theme="blood"] .pin-hole { width: 22px !important; height: 22px !important; }
+
+    /* 6. Magiczny Błękit / Sci-Fi (Szeroka blaszka HUD) */
+    body[data-theme="magic"] .pin-body { padding: 0 21px !important; gap: 7px !important; }
+    body[data-theme="magic"] .pin-hole { width: 23px !important; height: 23px !important; }
+    body[data-theme="magic"] .fixed-center-bolt { width: 34px !important; height: 34px !important; }
+      /* === TŁA OBUDOWY ZAMKA 1:1 DLA KAŻDEGO Z 6 MOTYWÓW === */
+    .lock-visualization {
+      background-color: transparent !important;
+      background-image: var(--sprite-bg) !important;
+      background-size: 100% 100% !important;
+      background-repeat: no-repeat !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 10% 13.5% !important;
+    }
+    .lock-center-axis { display: none !important; }
+
+    body[data-theme="classic"]  { --sprite-bg: url('assets/classic/bg.png?v=5'); }
+    body[data-theme="gold"]     { --sprite-bg: url('assets/gold/bg.png?v=5'); }
+    body[data-theme="dark"]     { --sprite-bg: url('assets/dark/bg.png?v=5'); }
+    body[data-theme="medieval"] { --sprite-bg: url('assets/medieval/bg.png?v=5'); }
+    body[data-theme="blood"]    { --sprite-bg: url('assets/blood/bg.png?v=5'); }
+    body[data-theme="magic"]    { --sprite-bg: url('assets/magic/bg.png?v=5'); }
+      /* === WYRAŹNE ODDZIELENIE RUCHOMEJ BLASZKI OD PROWADNICY (GŁĘBIA 3D) === */
+    .lock-pin {
+      filter: brightness(0.84) contrast(1.05);
+      transition: filter 0.25s ease;
+    }
+    .lock-pin.selected, .lock-pin.move-pin {
+      filter: brightness(0.95) contrast(1.08) drop-shadow(0 0 10px rgba(255, 215, 110, 0.85));
+    }
+
+    /* Ruchoma blaszka uniesiona nad prowadnicę z mocnym cieniem i poświatą krawędzi */
+    .pin-body {
+      filter: brightness(1.18) contrast(1.08) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 2px rgba(255, 235, 190, 0.35)) !important;
+      z-index: 4 !important;
+    }
+
+    /* Aktywna blaszka podczas kroku / kliknięcia dostaje wyraźną złotą lub cyjanową obwódkę */
+    .lock-pin.selected .pin-body,
+    .lock-pin.move-pin .pin-body {
+      filter: brightness(1.28) contrast(1.12) drop-shadow(0 8px 12px #000) drop-shadow(0 0 8px rgba(255, 220, 120, 0.9)) !important;
+    }
+    body[data-theme="magic"] .lock-pin.selected .pin-body,
+    body[data-theme="magic"] .lock-pin.move-pin .pin-body {
+      filter: brightness(1.28) contrast(1.12) drop-shadow(0 8px 12px #000) drop-shadow(0 0 9px rgba(0, 240, 255, 0.95)) !important;
+    }
+      /* Dosunięcie numeru rzędu i licznika na boki, aby nie zasłaniały skrajnych otworów 1 i 7 */
+    .lock-pin {
+      padding: 0 4px !important;
+    }
+    .pin-label {
+      left: 4px !important;
+      width: 22px !important;
+      height: 22px !important;
+      line-height: 20px !important;
+      font-size: 12px !important;
+    }
+    .pin-position {
+      right: 4px !important;
+      min-width: 34px !important;
+      padding: 2px 5px !important;
+      font-size: 10px !important;
+    }
+      /* === INTEGRALNE GRAWEROWANE OKUCIA NUMERACJI NA RAMIE SKRZYNI === */
+    .lock-pin {
+      overflow: visible !important;
+      padding: 0 !important;
+    }
+
+    /* Wspólna baza 3D (wtopione gniazdo z cieniem zewnętrznym i wewnętrznym) */
+    .pin-label {
+      left: -42px !important;
+      width: 26px !important;
+      height: 26px !important;
+      line-height: 24px !important;
+      font-size: 13px !important;
+      font-weight: bold !important;
+      border-radius: 50% !important;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.95), inset 0 2px 4px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.18) !important;
+      z-index: 8 !important;
+      transition: all 0.3s ease !important;
+    }
+
+    .pin-position {
+      right: -48px !important;
+      min-width: 38px !important;
+      padding: 3px 5px !important;
+      font-size: 10px !important;
+      font-weight: bold !important;
+      border-radius: 6px !important;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.95), inset 0 2px 4px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.18) !important;
+      z-index: 8 !important;
+      text-align: center !important;
+      transition: all 0.3s ease !important;
+    }
+
+    /* 1 & 2: KLASYCZNY GOTHIC & ZŁOTY KRÓLEWSKI (Tłoczony mosiądz i patynowane złoto) */
+    body[data-theme="classic"] .pin-label, body[data-theme="classic"] .pin-position,
+    body[data-theme="gold"] .pin-label, body[data-theme="gold"] .pin-position {
+      background: radial-gradient(circle at 35% 30%, #4d371c 0%, #24180b 85%, #170f07 100%) !important;
+      border: 2px solid #9c763e !important;
+      color: #f2d49b !important;
+      text-shadow: 0 1px 2px #000, 0 0 6px rgba(212, 175, 55, 0.4) !important;
+    }
+
+    /* 3: MROCZNY NOCNY (Kuta stal z rozżarzonym pomarańczowym grawerem) */
+    body[data-theme="dark"] .pin-label, body[data-theme="dark"] .pin-position {
+      background: radial-gradient(circle at 35% 30%, #34383d 0%, #181a1d 85%, #0e0f11 100%) !important;
+      border: 2px solid #596069 !important;
+      color: #ff9d42 !important;
+      text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 130, 30, 0.65) !important;
+    }
+
+    /* 4: ŚREDNIOWIECZNY / MODERN MATTE (Ciemny anodowany mat + szmaragdowy laser) */
+    body[data-theme="medieval"] .pin-label, body[data-theme="medieval"] .pin-position {
+      background: linear-gradient(180deg, #262b30 0%, #15181b 100%) !important;
+      border: 1.5px solid #454e57 !important;
+      color: #4ef59b !important;
+      text-shadow: 0 0 6px rgba(46, 229, 133, 0.5) !important;
+    }
+
+    /* 5: KRWAWY MROK / RUNY (Starożytny brąz i turkusowa energia runiczna) */
+    body[data-theme="blood"] .pin-label, body[data-theme="blood"] .pin-position {
+      background: radial-gradient(circle at 35% 30%, #3d3426 0%, #1c1812 85%, #110e0a 100%) !important;
+      border: 2px solid #7d6a4c !important;
+      color: #6efce0 !important;
+      text-shadow: 0 1px 2px #000, 0 0 8px rgba(64, 235, 195, 0.6) !important;
+    }
+
+    /* 6: MAGICZNY BŁĘKIT / SCI-FI (Moduł HUD z cyjanowym podświetleniem) */
+    body[data-theme="magic"] .pin-label, body[data-theme="magic"] .pin-position {
+      background: linear-gradient(180deg, #132c38 0%, #09171f 100%) !important;
+      border: 1.5px solid #00bcd4 !important;
+      color: #66f7ff !important;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.35), inset 0 0 6px rgba(0, 229, 255, 0.25) !important;
+      text-shadow: 0 0 6px rgba(0, 229, 255, 0.7) !important;
+    }
+
+    /* Podświetlenie na zielono po ustawieniu zapadki na 4/7 */
+    .pin-position.solved-pos {
+      border-color: #52c441 !important;
+      color: #9eff8f !important;
+      box-shadow: 0 0 10px rgba(82, 196, 65, 0.5), inset 0 2px 4px rgba(0,0,0,0.8) !important;
+    }
+      
+      /* Całkowite ukrycie pustych ramek po prawej — pojawiają się tylko podczas ruchu danej zapadki */
+    .pin-position {
+      display: none !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      right: -36px !important;
+      pointer-events: none !important;
+    }
+    .lock-pin.move-pin .pin-position {
+      display: flex !important;
+    }
+    .direction-arrow {
+      font-size: 22px !important;
+      text-shadow: 0 0 8px #000, 0 0 12px currentColor !important;
+    }
+      /* 1 & 2: KLASYCZNY GOTHIC & ZŁOTY KRÓLEWSKI (Wypalony/grawerowany złoty napis w drewnie/mosiądzu) */
+    body[data-theme="classic"] .pin-label,
+    body[data-theme="gold"] .pin-label {
+      color: #d4aa6a !important;
+      text-shadow: 0 1px 1px rgba(255, 240, 190, 0.35), 0 -1px 2px #000, 0 2px 4px #000 !important;
+    }
+
+    /* 3: MROCZNY NOCNY (Rozżarzony grawer w ciemnej stali) */
+    body[data-theme="dark"] .pin-label {
+      color: #e87a24 !important;
+      text-shadow: 0 -1px 1px #000, 0 0 8px rgba(255, 110, 20, 0.75) !important;
+    }
+
+    /* 4: ŚREDNIOWIECZNY / MODERN MATTE (Czysty szmaragdowy indeks techniczny) */
+    body[data-theme="medieval"] .pin-label {
+      font-family: sans-serif !important;
+      font-size: 13px !important;
+      color: #3be88c !important;
+      text-shadow: 0 0 8px rgba(46, 229, 133, 0.5) !important;
+    }
+
+    /* 5: KRWAWY MROK / RUNY (Wykuty w kamieniu napis z turkusową poświatą runiczną) */
+    body[data-theme="blood"] .pin-label {
+      color: #5efce0 !important;
+      text-shadow: 0 -1px 2px #000, 0 0 10px rgba(64, 235, 195, 0.65) !important;
+    }
+
+    /* 6: MAGICZNY BŁĘKIT / SCI-FI (Czysty hologram HUD bez ramki) */
+    body[data-theme="magic"] .pin-label {
+      font-family: 'Consolas', 'Courier New', monospace !important;
+      font-size: 14px !important;
+      letter-spacing: 0 !important;
+      color: #38e8ff !important;
+      text-shadow: 0 0 6px #00e5ff, 0 0 14px rgba(0, 229, 255, 0.85) !important;
+    }
+
+    /* Podświetlenie numeru wybranego/aktywnego rzędu */
+    .lock-pin.selected .pin-label,
+    .lock-pin.move-pin .pin-label {
+      transform: scale(1.25) !important;
+      filter: brightness(1.3) !important;
+    }
+      /* === NUMER WYBITY W LEWYM GNIEŹDZIE PROWADNICY (100% INTEGRALNY Z GRAFIKĄ) === */
+    .pin-label {
+      background: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      left: 14px !important;
+      width: 24px !important;
+      height: 24px !important;
+      line-height: 24px !important;
+      font-size: 13px !important;
+      font-weight: bold !important;
+      pointer-events: none !important;
+      z-index: 6 !important;
+      opacity: 0.85 !important;
+      transition: all 0.25s ease !important;
+    }
+
+    body[data-theme="classic"] .pin-label,
+    body[data-theme="gold"] .pin-label {
+      color: #f5d89e !important;
+      text-shadow: 0 1px 2px #000, 0 0 4px #000 !important;
+    }
+    body[data-theme="dark"] .pin-label {
+      color: #ff9838 !important;
+      text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 110, 20, 0.8) !important;
+    }
+    body[data-theme="medieval"] .pin-label {
+      color: #5efca8 !important;
+      text-shadow: 0 1px 2px #000, 0 0 6px rgba(46, 229, 133, 0.6) !important;
+    }
+    body[data-theme="blood"] .pin-label {
+      color: #7affea !important;
+      text-shadow: 0 1px 2px #000, 0 0 6px rgba(64, 235, 195, 0.7) !important;
+    }
+    body[data-theme="magic"] .pin-label {
+      color: #70f8ff !important;
+      text-shadow: 0 0 6px #00e5ff, 0 1px 2px #000 !important;
+    }
+
+    /* Na skrajnej pozycji 7/7 gdy blaszka dojeżdża do lewej, chowamy cyfrę pod spód, żeby nie wchodziła na blaszkę */
+    .pin-label { z-index: 3 !important; }
+    .pin-body { z-index: 5 !important; }
+      /* === IDEALNIE CZYSTA CYFRA W LEWYM GNIEŹDZIE PROWADNICY === */
+    .pin-label {
+      background: none !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      left: 15px !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 24px !important;
+      height: 24px !important;
+      line-height: 24px !important;
+      padding: 0 !important;
+      font-size: 13px !important;
+      font-weight: bold !important;
+      z-index: 6 !important;
+    }
+      /* === IDEALNE WYŚRODKOWANIE CYFRY W LEWYM KOLE PROWADNICY (POD BLASZKĄ) === */
+    .pin-label {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      left: 20px !important;
+      top: 50% !important;
+      transform: translateY(-52%) !important;
+      width: 24px !important;
+      height: 24px !important;
+      line-height: 24px !important;
+      text-align: center !important;
+      font-size: 13px !important;
+      font-weight: bold !important;
+      z-index: 2 !important;
+      pointer-events: none !important;
+    }
+    .pin-body {
+      z-index: 4 !important;
+    }
+      /* === OSTATECZNY RESET: SAMA CZYSTA CYFRA BEZ ŻADNEGO TŁA (ALL: UNSET) === */
+    .lock-pin .pin-label {
+      all: unset !important;
+      position: absolute !important;
+      left: 22px !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 24px !important;
+      height: 24px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-family: 'Georgia', serif !important;
+      font-size: 14px !important;
+      font-weight: bold !important;
+      pointer-events: none !important;
+      z-index: 2 !important;
+    }
+    body[data-theme="classic"] .lock-pin .pin-label,
+    body[data-theme="gold"] .lock-pin .pin-label { left: 8.833% !important; top: 49.5% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="dark"] .lock-pin .pin-label {
+      color: #ff9838 !important;
+      text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 110, 20, 0.85) !important;
+    }
+    body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label {
+      color: #5efce0 !important;
+      text-shadow: 0 1px 2px #000, 0 0 8px rgba(64, 235, 195, 0.8) !important;
+    }
+    body[data-theme="magic"] .lock-pin .pin-label {
+      font-family: 'Consolas', monospace !important;
+      color: #70f8ff !important;
+      text-shadow: 0 0 6px #00e5ff, 0 1px 2px #000 !important;
+    }
+      /* Precyzyjne wycentrowanie cyfry w środku wnęki gniazda dla każdego motywu */
+    body[data-theme="gold"] .lock-pin .pin-label { left: 8.833% !important; top: 49.5% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="classic"] .lock-pin .pin-label  { left: 23px !important; }
+    body[data-theme="dark"] .lock-pin .pin-label     { left: 22px !important; }
+    body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label    { left: 20px !important; }
+    body[data-theme="magic"] .lock-pin .pin-label    { left: 22px !important; }
+      /* === USUNIĘCIE KWADRATU (NADPISANIE STARYCH REGUŁ Z !IMPORTANT) === */
+    body[data-theme] .lock-pin .pin-label {
+      background: none !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+      /* === SYMETRYCZNE NUMERY W LEWYM I PRAWYM GNIEŹDZIE PROWADNICY === */
+    body[data-theme] .lock-pin .pin-label {
+      top: 48% !important;
+      transform: translateY(-50%) !important;
+    }
+    body[data-theme] .lock-pin .pin-label-right {
+      left: auto !important;
+    }
+
+    /* Precyzyjne wycentrowanie procentowe (niezależne od rozdzielczości ekranu) */
+    body[data-theme] .lock-pin .pin-label {
+      transform: translate(-50%, -50%) !important;
+      width: auto !important;
+      height: auto !important;
+    }
+    body[data-theme] .lock-pin .pin-label-right {
+      left: auto !important;
+      transform: translate(50%, -50%) !important;
+    }
+
+    /* 1. Klasyczny Gothic (minimalnie na zewnątrz) */
+    body[data-theme="classic"] .lock-pin .pin-label       { left: 6.0% !important; }
+    body[data-theme="classic"] .lock-pin .pin-label-right { right: 6.0% !important; }
+
+    /* 2. Złoty Królewski (lekko na zewnątrz) */
+    body[data-theme="gold"] .lock-pin .pin-label { left: 8.833% !important; top: 49.5% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="gold"] .lock-pin .pin-label-right    { right: 7.4% !important; }
+
+    /* 3. Mroczny Nocny (minimalnie na zewnątrz) */
+    body[data-theme="dark"] .lock-pin .pin-label          { left: 6.2% !important; }
+    body[data-theme="dark"] .lock-pin .pin-label-right    { right: 6.2% !important; }
+
+    /* 4. Średniowieczny / Modern Matte (minimalnie do środka, w oczko kółka) */
+    body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+    body[data-theme="medieval"] .lock-pin .pin-label-right { left: auto !important; right: 8.38% !important; top: 51.643% !important; transform: translate(50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+
+    /* 5. Krwawy Mrok (wzorcowy środek) */
+    body[data-theme="blood"] .lock-pin .pin-label         { left: 7.1% !important; }
+    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.544% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+
+    /* 6. Magiczny Błękit (minimalnie w dół w oś celownika) */
+    body[data-theme="magic"] .lock-pin .pin-label         { left: 9.2% !important; top: 50% !important; }
+    body[data-theme="magic"] .lock-pin .pin-label-right   { right: 9.2% !important; top: 50% !important; }
+      
+
+      /* === DOKŁADNE CENTROWANIE GNIAZD (WYLICZONE ZE ZRZUTÓW EKRANU) === */
+    body[data-theme="classic"] .lock-pin .pin-label       { left: 5.1% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="classic"] .lock-pin .pin-label-right { left: auto !important; right: 5.1% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+
+    body[data-theme="gold"] .lock-pin .pin-label { left: 8.833% !important; top: 49.5% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="gold"] .lock-pin .pin-label-right    { left: auto !important; right: 6.5% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+
+    body[data-theme="dark"] .lock-pin .pin-label          { left: 5.3% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="dark"] .lock-pin .pin-label-right    { left: auto !important; right: 5.3% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+
+    body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+    body[data-theme="medieval"] .lock-pin .pin-label-right { left: auto !important; right: 8.38% !important; top: 51.643% !important; transform: translate(50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+
+    body[data-theme="blood"] .lock-pin .pin-label         { left: 7.1% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.544% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+
+    body[data-theme="magic"] .lock-pin .pin-label         { left: 9.2% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="magic"] .lock-pin .pin-label-right   { left: auto !important; right: 9.2% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+      
+
+      /* === 100% DOKŁADNE WSPÓŁRZĘDNE ZE ZMIERZONYCH PUNKTÓW (X, Y) === */
+    body[data-theme="classic"] .lock-pin .pin-label       { left: 7.86% !important; top: 50.467% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="classic"] .lock-pin .pin-label-right { left: auto !important; right: 7.943% !important; top: 50.467% !important; transform: translate(50%, -50%) !important; }
+    body[data-theme="gold"] .lock-pin .pin-label { left: 8.833% !important; top: 49.5% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="gold"] .lock-pin .pin-label-right { left: auto !important; right: 8.417% !important; top: 49.5% !important; transform: translate(50%, -50%) !important; }
+    body[data-theme="dark"] .lock-pin .pin-label       { left: 7.407% !important; top: 48.372% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="dark"] .lock-pin .pin-label-right { left: auto !important; right: 7.488% !important; top: 48.372% !important; transform: translate(50%, -50%) !important; }
+    body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+    body[data-theme="medieval"] .lock-pin .pin-label-right { left: auto !important; right: 8.38% !important; top: 51.643% !important; transform: translate(50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label       { left: 7.544% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.544% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+    body[data-theme="magic"] .lock-pin .pin-label       { left: 9.127% !important; top: 49.309% !important; transform: translate(-50%, -50%) !important; }
+    body[data-theme="magic"] .lock-pin .pin-label-right { left: auto !important; right: 9.127% !important; top: 49.309% !important; transform: translate(50%, -50%) !important; }
+
+      /* === WYRÓWNANIE WYSOKOŚCI CYFR (LINING-NUMS — KONIEC Z OPADAJĄCĄ 3, 4, 5, 7) === */
+    body[data-theme] .lock-pin .pin-label {
+      font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      line-height: 1 !important;
+    }
+      /* === GRAFICZNY PODGLĄD ZAPADKI W PANELU MOTYWÓW === */
+    .theme-btn {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 30px !important;
+    }
+    .theme-btn::after {
+      content: '';
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 5px;
+      height: 18px;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 2px 3px #000);
+      pointer-events: none;
+      opacity: 0.92;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .theme-btn:hover::after,
+    .theme-btn.active::after {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    /* Mini-blaszka z konkretnego motywu na każdym z 6 przycisków */
+    .theme-btn[data-theme="classic"]::after  { background-image: url('assets/classic/plate.png?v=5'); }
+    .theme-btn[data-theme="gold"]::after     { background-image: url('assets/gold/plate.png?v=5'); }
+    .theme-btn[data-theme="dark"]::after     { background-image: url('assets/dark/plate.png?v=5'); }
+    .theme-btn[data-theme="medieval"]::after { background-image: url('assets/medieval/plate.png?v=5'); }
+    .theme-btn[data-theme="blood"]::after    { background-image: url('assets/blood/plate.png?v=5'); }
+    .theme-btn[data-theme="magic"]::after    { background-image: url('assets/magic/plate.png?v=5'); }
+
+    /* Dolny podgląd "Zapadka" pokazuje prawdziwą prowadnicę, blaszkę i kulę aktualnego motywu */
+    .theme-preview {
+      background-color: transparent !important;
+      background-image: var(--sprite-track) !important;
+      background-size: 100% 100% !important;
+      background-repeat: no-repeat !important;
+      border: none !important;
+      padding: 8px 14px !important;
+      min-height: 48px !important;
+    }
+    .preview-pin {
+      width: 100% !important;
+      height: 32px !important;
+      background-color: transparent !important;
+      background-image: var(--sprite-plate) !important;
+      background-size: 100% 100% !important;
+      background-repeat: no-repeat !important;
+      border: none !important;
+      justify-content: center !important;
+      filter: drop-shadow(0 3px 5px #000);
+    }
+    .preview-label {
+      color: #fff2d6 !important;
+      font-weight: bold !important;
+      text-shadow: 0 1px 3px #000, 0 0 6px #000 !important;
+    }
+    .preview-bolt {
+      background-image: var(--sprite-bolt-gold) !important;
+    }
+      /* === TEKSTURY MOTYWÓW W PRZYKŁADZIE TUTORIALA (KROK 6) === */
+    .tutorial-demo .demo-pin {
+      background-color: transparent !important;
+      background-image: var(--sprite-plate) !important;
+      background-size: 100% 100% !important;
+      background-repeat: no-repeat !important;
+      border: none !important;
+      padding: 6px 14px !important;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.85) !important;
+    }
+    .tutorial-demo .demo-dot {
+      background: transparent !important;
+      border: none !important;
+      color: rgba(255, 240, 210, 0.9) !important;
+      text-shadow: 0 1px 2px #000 !important;
+    }
+    .tutorial-demo .demo-dot .demo-bolt {
+      width: 14px !important;
+      height: 14px !important;
+      background-color: transparent !important;
+      background-image: var(--sprite-bolt-gold) !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      border: none !important;
+    }
+    .tutorial-demo .demo-dot .demo-bolt.green {
+      background-color: transparent !important;
+      background-image: var(--sprite-bolt-green) !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      border: none !important;
+      animation: none !important;
+    }
+      .tutorial-demo {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 8px 6px !important;
+    }
+    .tutorial-demo .demo-pin {
+      justify-content: center !important;
+      padding: 5px 12px !important;
+      max-width: 100% !important;
+    }
+    .tutorial-demo .demo-dots {
+      gap: 2px !important;
+      justify-content: center !important;
+    }
   </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
@@ -1103,7 +2077,6 @@
           <div class="desc">
             <div class="tutorial-demo">
               <div class="demo-pin">
-                <span class="demo-label">1</span>
                 <div class="demo-dots">
                   <div class="demo-dot">1</div>
                   <div class="demo-dot active"><div class="demo-bolt"></div></div>
@@ -1113,11 +2086,9 @@
                   <div class="demo-dot">6</div>
                   <div class="demo-dot">7</div>
                 </div>
-                <span style="color:#6a5a4a; font-size:10px;">→</span>
-              </div>
+                </div>
               <span class="demo-arrow">👉</span>
               <div class="demo-pin" style="border-color:#4a8a3a;">
-                <span class="demo-label" style="color:#6aaa4a;">1</span>
                 <div class="demo-dots">
                   <div class="demo-dot">1</div>
                   <div class="demo-dot">2</div>
@@ -1127,8 +2098,7 @@
                   <div class="demo-dot">6</div>
                   <div class="demo-dot">7</div>
                 </div>
-                <span style="color:#6aaa4a; font-size:10px;">✅</span>
-              </div>
+                </div>
             </div>
             <div style="text-align:center; font-size:11px; color:#6a5a4a; margin-top:4px;" data-i18n="tutorial_demo_hint">
               Kliknij na otwór 4 → bolec zmienia kolor na <span style="color:#6aaa4a;">ZIELONY</span>!
@@ -1348,7 +2318,7 @@
       const theme = this.themes[themeName];
       if (!theme) return;
 
-      this.currentTheme = themeName;
+      this.currentTheme = themeName; document.body.setAttribute('data-theme', themeName);
       const root = document.documentElement;
 
       root.style.setProperty('--color-primary', theme.colors.primary);
@@ -1560,7 +2530,8 @@
     container.appendChild(axis);
     
     const hasSolution = lock.solution && lock.solution.length > 0 && currentStepIndex >= 0 && currentStepIndex < lock.solution.length;
-    const STEP_PX = window.innerWidth <= 700 ? 22 : 30;
+    const themeSteps = { classic: 29.5, gold: 25.5, dark: 28.5, medieval: 28.5, blood: 30.0, magic: 30.0 };
+    const STEP_PX = window.innerWidth <= 700 ? 20 : (themeSteps[ThemeManager.currentTheme] || 28.5);
     
     for (let i = 0; i < lock.pinCount; i++) {
       const value = currentPins[i] || 4;
@@ -1572,6 +2543,7 @@
       pinDiv.onclick = () => onPinClick(i);
       
       const label = document.createElement('div'); label.className = 'pin-label'; label.textContent = i + 1;
+      const labelR = document.createElement('div'); labelR.className = 'pin-label pin-label-right'; labelR.textContent = i + 1; pinDiv.appendChild(labelR);
       pinDiv.appendChild(label);
       
       const body = document.createElement('div'); body.className = 'pin-body';
@@ -1598,7 +2570,7 @@
       const position = document.createElement('div');
       position.className = `pin-position ${isAtTarget ? 'solved-pos' : ''}`;
       let posHTML = isMainPin ? `<span class="direction-arrow ${mainPinDirection === 1 ? 'left' : 'right'}">${mainPinDirection === 1 ? '←' : '→'}</span>` : '';
-      posHTML += `<span>${value}/7</span>`;
+      
       position.innerHTML = posHTML;
       pinDiv.appendChild(position);
       container.appendChild(pinDiv);
@@ -1735,10 +2707,7 @@
     if (solutionContainer) {
         const activeStep = solutionContainer.querySelector('.solution-step.active');
         if (activeStep) {
-            activeStep.scrollIntoView({ 
-                block: 'center', 
-                behavior: 'smooth' 
-            });
+            solutionContainer.scrollTop = Math.max(0, activeStep.offsetTop - solutionContainer.offsetTop - (solutionContainer.clientHeight / 2) + (activeStep.clientHeight / 2));
         }
     }
     
