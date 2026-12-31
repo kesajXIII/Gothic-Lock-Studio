@@ -1046,11 +1046,7 @@
       background: linear-gradient(180deg, #2a261f 0%, #191713 100%);
       border: 2px solid #4a4233;
     }
-    body[data-theme="blood"] .pin-body {
-      background: linear-gradient(180deg, #473e2f 0%, #2b251b 100%);
-      border: 2px solid #7d6d52;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.9), inset 0 0 8px rgba(46, 214, 161, 0.15);
-    }
+    body[data-theme="blood"] .pin-body { padding: 0 21px !important; gap: 7px !important; }
 
     /* MOTYW 6: MAGICZNY BŁĘKIT / SCI-FI (Hologram HUD) */
     body[data-theme="magic"] .lock-visualization {
@@ -1294,40 +1290,40 @@
 
     /* Mapowanie 6 zestawów plików dla każdego motywu */
     body[data-theme="classic"] {
-      --sprite-track: url('assets/classic/rail.png?v=6');
-      --sprite-plate: url('assets/classic/plate.png?v=6');
-      --sprite-bolt-gold: url('assets/classic/bolt-gold.png?v=6');
-      --sprite-bolt-green: url('assets/classic/bolt-green.png?v=6');
+      --sprite-track: url('assets/classic/rail.png?v=7');
+      --sprite-plate: url('assets/classic/plate.png?v=7');
+      --sprite-bolt-gold: url('assets/classic/bolt-gold.png?v=7');
+      --sprite-bolt-green: url('assets/classic/bolt-green.png?v=7');
     }
     body[data-theme="gold"] {
-      --sprite-track: url('assets/gold/rail.png?v=6');
-      --sprite-plate: url('assets/gold/plate.png?v=6');
-      --sprite-bolt-gold: url('assets/gold/bolt-gold.png?v=6');
-      --sprite-bolt-green: url('assets/gold/bolt-green.png?v=6');
+      --sprite-track: url('assets/gold/rail.png?v=7');
+      --sprite-plate: url('assets/gold/plate.png?v=7');
+      --sprite-bolt-gold: url('assets/gold/bolt-gold.png?v=7');
+      --sprite-bolt-green: url('assets/gold/bolt-green.png?v=7');
     }
     body[data-theme="dark"] {
-      --sprite-track: url('assets/dark/rail.png?v=6');
-      --sprite-plate: url('assets/dark/plate.png?v=6');
-      --sprite-bolt-gold: url('assets/dark/bolt-gold.png?v=6');
-      --sprite-bolt-green: url('assets/dark/bolt-green.png?v=6');
+      --sprite-track: url('assets/dark/rail.png?v=7');
+      --sprite-plate: url('assets/dark/plate.png?v=7');
+      --sprite-bolt-gold: url('assets/dark/bolt-gold.png?v=7');
+      --sprite-bolt-green: url('assets/dark/bolt-green.png?v=7');
     }
     body[data-theme="medieval"] {
-      --sprite-track: url('assets/medieval/rail.png?v=6');
-      --sprite-plate: url('assets/medieval/plate.png?v=6');
-      --sprite-bolt-gold: url('assets/medieval/bolt-gold.png?v=6');
-      --sprite-bolt-green: url('assets/medieval/bolt-green.png?v=6');
+      --sprite-track: url('assets/medieval/rail.png?v=7');
+      --sprite-plate: url('assets/medieval/plate.png?v=7');
+      --sprite-bolt-gold: url('assets/medieval/bolt-gold.png?v=7');
+      --sprite-bolt-green: url('assets/medieval/bolt-green.png?v=7');
     }
     body[data-theme="blood"] {
-      --sprite-track: url('assets/blood/rail.png?v=6');
-      --sprite-plate: url('assets/blood/plate.png?v=6');
-      --sprite-bolt-gold: url('assets/blood/bolt-gold.png?v=6');
-      --sprite-bolt-green: url('assets/blood/bolt-green.png?v=6');
+      --sprite-track: url('assets/blood/rail.png?v=7');
+      --sprite-plate: url('assets/blood/plate.png?v=7');
+      --sprite-bolt-gold: url('assets/blood/bolt-gold.png?v=7');
+      --sprite-bolt-green: url('assets/blood/bolt-green.png?v=7');
     }
     body[data-theme="magic"] {
-      --sprite-track: url('assets/magic/rail.png?v=6');
-      --sprite-plate: url('assets/magic/plate.png?v=6');
-      --sprite-bolt-gold: url('assets/magic/bolt-gold.png?v=6');
-      --sprite-bolt-green: url('assets/magic/bolt-green.png?v=6');
+      --sprite-track: url('assets/magic/rail.png?v=7');
+      --sprite-plate: url('assets/magic/plate.png?v=7');
+      --sprite-bolt-gold: url('assets/magic/bolt-gold.png?v=7');
+      --sprite-bolt-green: url('assets/magic/bolt-green.png?v=7');
     }
       /* === INDYWIDUALNE DOPASOWANIE OTWORÓW 1-7 DLA KAŻDEGO Z 6 MOTYWÓW === */
     /* 1. Klasyczny Gothic (Drewno/Mosiądz) */
@@ -1347,13 +1343,13 @@
     body[data-theme="medieval"] .pin-hole { width: 22px !important; height: 22px !important; }
 
     /* 5. Krwawy Mrok / Runy (Ostre końcówki ramki) */
-    body[data-theme="blood"] .pin-body { padding: 0 18px !important; gap: 8px !important; }
+    body[data-theme="blood"] .pin-body { padding: 0 21px !important; gap: 7px !important; }
     body[data-theme="blood"] .pin-hole { width: 22px !important; height: 22px !important; }
 
     /* 6. Magiczny Błękit / Sci-Fi (Szeroka blaszka HUD) */
-    body[data-theme="magic"] .pin-body { padding: 0 21px !important; gap: 7px !important; }
-    body[data-theme="magic"] .pin-hole { width: 23px !important; height: 23px !important; }
-    body[data-theme="magic"] .fixed-center-bolt { width: 34px !important; height: 34px !important; }
+    body[data-theme="magic"] .pin-body { padding: 0 18px !important; gap: 8px !important; }
+    body[data-theme="magic"] .pin-hole { width: 22px !important; height: 22px !important; }
+    
       /* === TŁA OBUDOWY ZAMKA 1:1 DLA KAŻDEGO Z 6 MOTYWÓW === */
     .lock-visualization {
       background-color: transparent !important;
@@ -1366,12 +1362,12 @@
     }
     .lock-center-axis { display: none !important; }
 
-    body[data-theme="classic"]  { --sprite-bg: url('assets/classic/bg.png?v=6'); }
-    body[data-theme="gold"]     { --sprite-bg: url('assets/gold/bg.png?v=6'); }
-    body[data-theme="dark"]     { --sprite-bg: url('assets/dark/bg.png?v=6'); }
-    body[data-theme="medieval"] { --sprite-bg: url('assets/medieval/bg.png?v=6'); }
-    body[data-theme="blood"]    { --sprite-bg: url('assets/blood/bg.png?v=6'); }
-    body[data-theme="magic"]    { --sprite-bg: url('assets/magic/bg.png?v=6'); }
+    body[data-theme="classic"]  { --sprite-bg: url('assets/classic/bg.png?v=7'); }
+    body[data-theme="gold"]     { --sprite-bg: url('assets/gold/bg.png?v=7'); }
+    body[data-theme="dark"]     { --sprite-bg: url('assets/dark/bg.png?v=7'); }
+    body[data-theme="medieval"] { --sprite-bg: url('assets/medieval/bg.png?v=7'); }
+    body[data-theme="blood"]    { --sprite-bg: url('assets/blood/bg.png?v=7'); }
+    body[data-theme="magic"]    { --sprite-bg: url('assets/magic/bg.png?v=7'); }
       /* === WYRAŹNE ODDZIELENIE RUCHOMEJ BLASZKI OD PROWADNICY (GŁĘBIA 3D) === */
     .lock-pin {
       filter: brightness(0.84) contrast(1.05);
@@ -1659,10 +1655,7 @@
       text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 110, 20, 0.85) !important;
     }
     body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
-    body[data-theme="blood"] .lock-pin .pin-label {
-      color: #5efce0 !important;
-      text-shadow: 0 1px 2px #000, 0 0 8px rgba(64, 235, 195, 0.8) !important;
-    }
+    body[data-theme="blood"] .lock-pin .pin-label { left: 7.5% !important; top: 50% !important; transform: translate(-50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
     body[data-theme="magic"] .lock-pin .pin-label {
       font-family: 'Consolas', monospace !important;
       color: #70f8ff !important;
@@ -1673,7 +1666,7 @@
     body[data-theme="classic"] .lock-pin .pin-label  { left: 23px !important; }
     body[data-theme="dark"] .lock-pin .pin-label     { left: 22px !important; }
     body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
-    body[data-theme="blood"] .lock-pin .pin-label    { left: 20px !important; }
+    body[data-theme="blood"] .lock-pin .pin-label { left: 7.5% !important; top: 50% !important; transform: translate(-50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
     body[data-theme="magic"] .lock-pin .pin-label    { left: 22px !important; }
       /* === USUNIĘCIE KWADRATU (NADPISANIE STARYCH REGUŁ Z !IMPORTANT) === */
     body[data-theme] .lock-pin .pin-label {
@@ -1721,8 +1714,8 @@
     body[data-theme="medieval"] .lock-pin .pin-label-right { left: auto !important; right: 8.38% !important; top: 51.643% !important; transform: translate(50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
 
     /* 5. Krwawy Mrok (wzorcowy środek) */
-    body[data-theme="blood"] .lock-pin .pin-label         { left: 7.1% !important; }
-    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.544% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label { left: 7.5% !important; top: 50% !important; transform: translate(-50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.5% !important; top: 50% !important; transform: translate(50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
 
     /* 6. Magiczny Błękit (minimalnie w dół w oś celownika) */
     body[data-theme="magic"] .lock-pin .pin-label         { left: 9.2% !important; top: 50% !important; }
@@ -1742,8 +1735,8 @@
     body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
     body[data-theme="medieval"] .lock-pin .pin-label-right { left: auto !important; right: 8.38% !important; top: 51.643% !important; transform: translate(50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
 
-    body[data-theme="blood"] .lock-pin .pin-label         { left: 7.1% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
-    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.544% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label { left: 7.5% !important; top: 50% !important; transform: translate(-50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.5% !important; top: 50% !important; transform: translate(50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
 
     body[data-theme="magic"] .lock-pin .pin-label         { left: 9.2% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
     body[data-theme="magic"] .lock-pin .pin-label-right   { left: auto !important; right: 9.2% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
@@ -1758,10 +1751,10 @@
     body[data-theme="dark"] .lock-pin .pin-label-right { left: auto !important; right: 7.488% !important; top: 48.372% !important; transform: translate(50%, -50%) !important; }
     body[data-theme="medieval"] .lock-pin .pin-label { left: 8.3% !important; top: 51.643% !important; transform: translate(-50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
     body[data-theme="medieval"] .lock-pin .pin-label-right { left: auto !important; right: 8.38% !important; top: 51.643% !important; transform: translate(50%, -50%) !important; color: #ffcf75 !important; text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 175, 50, 0.85) !important; }
-    body[data-theme="blood"] .lock-pin .pin-label       { left: 7.544% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
-    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.544% !important; top: 50% !important; transform: translate(50%, -50%) !important; }
-    body[data-theme="magic"] .lock-pin .pin-label       { left: 9.127% !important; top: 49.309% !important; transform: translate(-50%, -50%) !important; }
-    body[data-theme="magic"] .lock-pin .pin-label-right { left: auto !important; right: 9.127% !important; top: 49.309% !important; transform: translate(50%, -50%) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label { left: 7.5% !important; top: 50% !important; transform: translate(-50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
+    body[data-theme="blood"] .lock-pin .pin-label-right { left: auto !important; right: 7.5% !important; top: 50% !important; transform: translate(50%, -50%) !important; color: #ff6b6b !important; text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 50, 50, 0.85) !important; }
+    body[data-theme="magic"] .lock-pin .pin-label       { left: 7.544% !important; top: 50% !important; transform: translate(-50%, -50%) !important; color: #5efce0 !important; }
+    body[data-theme="magic"] .lock-pin .pin-label-right { left: auto !important; right: 7.544% !important; top: 50% !important; transform: translate(50%, -50%) !important; color: #5efce0 !important; }
 
       /* === WYRÓWNANIE WYSOKOŚCI CYFR (LINING-NUMS — KONIEC Z OPADAJĄCĄ 3, 4, 5, 7) === */
     body[data-theme] .lock-pin .pin-label {
@@ -1796,12 +1789,12 @@
     }
 
     /* Mini-blaszka z konkretnego motywu na każdym z 6 przycisków */
-    .theme-btn[data-theme="classic"]::after  { background-image: url('assets/classic/plate.png?v=6'); }
-    .theme-btn[data-theme="gold"]::after     { background-image: url('assets/gold/plate.png?v=6'); }
-    .theme-btn[data-theme="dark"]::after     { background-image: url('assets/dark/plate.png?v=6'); }
-    .theme-btn[data-theme="medieval"]::after { background-image: url('assets/medieval/plate.png?v=6'); }
-    .theme-btn[data-theme="blood"]::after    { background-image: url('assets/blood/plate.png?v=6'); }
-    .theme-btn[data-theme="magic"]::after    { background-image: url('assets/magic/plate.png?v=6'); }
+    .theme-btn[data-theme="classic"]::after  { background-image: url('assets/classic/plate.png?v=7'); }
+    .theme-btn[data-theme="gold"]::after     { background-image: url('assets/gold/plate.png?v=7'); }
+    .theme-btn[data-theme="dark"]::after     { background-image: url('assets/dark/plate.png?v=7'); }
+    .theme-btn[data-theme="medieval"]::after { background-image: url('assets/medieval/plate.png?v=7'); }
+    .theme-btn[data-theme="blood"]::after    { background-image: url('assets/blood/plate.png?v=7'); }
+    .theme-btn[data-theme="magic"]::after    { background-image: url('assets/magic/plate.png?v=7'); }
 
     /* Dolny podgląd "Zapadka" pokazuje prawdziwą prowadnicę, blaszkę i kulę aktualnego motywu */
     .theme-preview {
@@ -1885,7 +1878,7 @@
       gap: 2px !important;
       justify-content: center !important;
     }
-      /* === WYMUSZENIE WIDOCZNOŚCI PROWADNICY (TRACK.png?v=6) WE WSZYSTKICH 6 MOTYWACH === */
+      /* === WYMUSZENIE WIDOCZNOŚCI PROWADNICY (TRACK.png?v=7) WE WSZYSTKICH 6 MOTYWACH === */
     .lock-pin {
       background-color: transparent !important;
       background-image: var(--sprite-track) !important;
@@ -2537,7 +2530,7 @@
     container.appendChild(axis);
     
     const hasSolution = lock.solution && lock.solution.length > 0 && currentStepIndex >= 0 && currentStepIndex < lock.solution.length;
-    const themeSteps = { classic: 29.5, gold: 25.5, dark: 28.5, medieval: 28.5, blood: 30.0, magic: 30.0 };
+    const themeSteps = { classic: 29.5, gold: 25.5, dark: 28.5, medieval: 28.5, blood: 29.0, magic: 30.0 };
     const STEP_PX = window.innerWidth <= 700 ? 20 : (themeSteps[ThemeManager.currentTheme] || 28.5);
     
     for (let i = 0; i < lock.pinCount; i++) {
