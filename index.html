@@ -1885,17 +1885,661 @@
       background-size: 100% 100% !important;
       background-repeat: no-repeat !important;
     }
+      /* === WIZUALNE, KLIKALNE REGUŁY (+ / - NA 1 KLIK ORAZ NAGRYWANIE NA ZAMKU) === */
+    .rule-dir-btn {
+      min-width: 68px;
+      height: 30px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .rule-dir-btn.plus {
+      background: linear-gradient(180deg, #274a23 0%, #162b14 100%);
+      border: 1px solid #52b847;
+      color: #9eff8f;
+      box-shadow: 0 0 8px rgba(82, 184, 71, 0.25);
+    }
+    .rule-dir-btn.minus {
+      background: linear-gradient(180deg, #4f2020 0%, #2b1010 100%);
+      border: 1px solid #d94a4a;
+      color: #ff9c9c;
+      box-shadow: 0 0 8px rgba(217, 74, 74, 0.25);
+    }
+    .rule-dir-btn:hover { transform: scale(1.06); filter: brightness(1.15); }
+
+    .rule-num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1c150f;
+      border: 1.5px solid #8c6b3b;
+      color: #f2d49b;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .rule-num-pill:hover { border-color: #ffd27d; background: #2e2217; transform: scale(1.08); }
+
+    .record-rule-btn {
+      background: linear-gradient(180deg, #3a2a1a 0%, #21170e 100%);
+      border: 1px solid #b88a44;
+      color: #ffd98e;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .record-rule-btn.recording {
+      background: linear-gradient(180deg, #5c2318 0%, #33110b 100%);
+      border-color: #ff6b4a;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 107, 74, 0.6);
+      animation: pulseRec 1.2s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .lock-pin.rec-source {
+      outline: 2px solid #ffd27d !important;
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+      /* === PIONOWY SELEKTOR ILOŚCI ZAPADEK (OBRÓCONE O 90° Z AKTUALNEGO MOTYWU) === */
+    .visual-pincount-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex: 1; min-width: 190px; height: 52px; background: #140f0b;
+      border: 1px solid var(--color-border); border-radius: 10px 4px 10px 4px;
+      padding: 4px 8px; user-select: none;
+    }
+    .visual-pincount-bar.disabled { opacity: 0.45; pointer-events: none; filter: grayscale(0.6); }
+    .vpc-step-btn {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      border: 1.5px solid var(--color-border); color: var(--color-gold);
+      font-weight: bold; font-size: 16px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.15s ease;
+    }
+    .vpc-step-btn:hover:not(:disabled) { border-color: var(--color-gold); transform: scale(1.08); }
+    .vpc-step-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .vpc-vertical-rack {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      flex: 1; height: 100%; cursor: pointer;
+    }
+    .vpc-vpin {
+      position: relative; width: 16px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      animation: popVPin 0.2s ease-out;
+    }
+    .vpc-vpin::before {
+      content: ''; position: absolute; width: 42px; height: 14px;
+      background-image: var(--sprite-plate); background-size: 100% 100%;
+      background-repeat: no-repeat; transform: rotate(90deg);
+      filter: drop-shadow(2px 0 3px rgba(0, 0, 0, 0.9));
+    }
+    @keyframes popVPin { from { transform: scaleY(0.4); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+      /* === KULE Z AKTYWNEGO MOTYWU JAKO PRZYCISKI KIERUNKU REGUŁY (+ / -) === */
+    .rule-dir-btn {
+      min-width: 58px !important;
+      padding: 2px 8px !important;
+      gap: 6px !important;
+    }
+    .rule-orb-icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      flex-shrink: 0;
+    }
+    .rule-orb-icon.orb-plus {
+      background-image: var(--sprite-bolt-green);
+      filter: drop-shadow(0 0 4px rgba(90, 240, 90, 0.7));
+    }
+    .rule-orb-icon.orb-minus {
+      background-image: var(--sprite-bolt-gold);
+      filter: drop-shadow(0 0 4px rgba(255, 190, 80, 0.7));
+    }
+      /* === RĘCZNIE MALOWANE IKONY RPG (ZAMIAST SYSTEMOWYCH EMOJI) === */
+    .rpg-ico {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      vertical-align: -4px;
+      margin-right: 4px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .panel-title .rpg-ico { width: 22px; height: 22px; vertical-align: -5px; }
+    .legend-row .sym .rpg-ico { width: 22px; height: 22px; margin: 0; vertical-align: middle; }
+      /* === RĘCZNIE MALOWANE IKONY 6 MOTYWÓW + DOPASOWANIE NAPISU "ŚREDNIOWIECZNY" === */
+    .theme-btn {
+      font-size: 10.5px !important;
+      padding: 7px 3px 28px 3px !important;
+      line-height: 1.2 !important;
+    }
+    .theme-rpg-ico {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 3px auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95));
+      transition: transform 0.2s ease;
+    }
+    .theme-btn:hover .theme-rpg-ico,
+    .theme-btn.active .theme-rpg-ico {
+      transform: scale(1.1);
+    }
+      /* === ROZMIAR IKONY PINEZKI NA MAPIE + PRZYCISK RESETU WYBORU === */
+    .map-pin-marker .rpg-ico {
+      width: 54px !important;
+      height: 54px !important;
+      margin: 0 !important;
+      display: block !important;
+      filter: none !important;
+    }
+    .map-clear-btn {
+      background: #3a1a1a;
+      border: 1px solid #8a3a3a;
+      color: #ffaaaa;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 8px;
+      transition: all 0.15s ease;
+    }
+    .map-clear-btn:hover { background: #5a2424; color: #fff; }
+      /* === SZTANDAR NA MAPIE: ROZMIAR 145PX, ZAKOTWICZENIE GROTU I ZERO PODSKAKIWANIA === */
+    .map-pin-marker.new-pin,
+    .map-pin-marker.new-pin:hover {
+      transform: translate(-24%, -100%) scale(var(--inv-scale, 1)) !important;
+      transform-origin: 24% 100% !important;
+      pointer-events: none !important;
+      transition: none !important;
+      z-index: 20 !important;
+    }
+    .map-pin-marker .flag-ico {
+      width: 145px !important;
+      height: 145px !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      display: block !important;
+      pointer-events: none !important;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85)) !important;
+    }
+      /* === POWIĘKSZONE OKNO MAPY I CZYTELNIEJSZE KARTY NA DUŻE MONITORY === */
+    .hub-modal-overlay {
+      padding: 12px !important;
+    }
+    .hub-modal {
+      width: 96vw !important;
+      max-width: 1680px !important;
+      height: 94vh !important;
+      max-height: 94vh !important;
+    }
+    .hub-header {
+      padding: 14px 24px !important;
+    }
+    .hub-header h2 {
+      font-size: 1.45rem !important;
+    }
+    .hub-body {
+      grid-template-columns: 1.55fr 1fr !important;
+      gap: 20px !important;
+      padding: 18px 22px !important;
+      align-items: stretch !important;
+    }
+    .hub-body > div:first-child {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .map-wrapper {
+      flex: 1 !important;
+      height: auto !important;
+      min-height: 580px !important;
+    }
+    .map-hint-bar {
+      font-size: 13.5px !important;
+      padding: 10px 14px !important;
+    }
+    .hub-sidebar {
+      max-height: 100% !important;
+      overflow: hidden !important;
+    }
+    .hub-publish-box h4 {
+      font-size: 15px !important;
+    }
+    .hub-input {
+      font-size: 13.5px !important;
+      padding: 8px 12px !important;
+    }
+    .hub-card {
+      padding: 13px !important;
+    }
+    .hub-card-title {
+      font-size: 15.5px !important;
+    }
+    .hub-card div {
+      font-size: 13px !important;
+    }
+    .hub-card img {
+      max-height: 180px !important;
+    }
+    .hub-card-actions button {
+      font-size: 13px !important;
+      padding: 7px 14px !important;
+    }
+      /* === TRYB PEŁNOEKRANOWEJ MAPY + LEGENDA === */
+    .map-viewport {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .hub-modal.map-only-mode .hub-body {
+      grid-template-columns: 1fr !important;
+      padding: 10px 14px !important;
+    }
+    .hub-modal.map-only-mode .hub-sidebar {
+      display: none !important;
+    }
+    .hub-fullscreen-btn, .map-zoom-controls button {
+      cursor: url('assets/icons/cursor_gauntlet.png') 16 12, pointer !important;
+      cursor: url('assets/icons/cursor_gauntlet.png') 16 12, pointer !important;
+      background: linear-gradient(180deg, #4a3518 0%, #2a1d0c 100%) !important;
+      border: 1.5px solid #d4af37 !important;
+      color: #ffe8a3 !important;
+      padding: 0 10px !important;
+      width: auto !important;
+      height: 28px !important;
+      font-size: 12px !important;
+      font-weight: bold !important;
+      border-radius: 5px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      white-space: nowrap !important;
+    }
+    .hub-fullscreen-btn:hover {
+      background: linear-gradient(180deg, #634720 0%, #3a2810 100%) !important;
+    }
+    .map-legend-overlay {
+      display: none;
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 35;
+      background: rgba(16, 12, 9, 0.92);
+      border: 1.5px solid var(--color-gold);
+      border-radius: 10px 4px 10px 4px;
+      padding: 10px 14px;
+      max-width: 440px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e6d5be;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
+      pointer-events: auto;
+    }
+    .hub-modal.map-only-mode .map-legend-overlay {
+      display: block;
+    }
+    .map-legend-overlay-title {
+      color: var(--color-gold);
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 4px;
+    }
+    .map-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .map-legend-row img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+      .map-pin-tooltip-meta {
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+    }
+    .map-pin-tooltip-meta .rpg-ico {
+      width: 18px !important;
+      height: 18px !important;
+      margin: 0 !important;
+    }
+      /* === ZNACZNIK ILOŚCI ZAPADEK NA SAMYM ZDJĘCIU SKRZYNI === */
+    .hub-screen-wrap {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .hub-photo-pins-badge {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(14, 10, 7, 0.88);
+      border: 1px solid var(--color-gold);
+      color: #ffe8a3;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 6px 2px 6px 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      letter-spacing: 0.3px;
+    }
+      /* === PEŁNE WYPEŁNIENIE OKNA PRZEZ MAPĘ (UKRYCIE NAGŁÓWKA "ZAMKNIJ" I DOLNEGO PASKA) === */
+    .hub-modal.map-only-mode .hub-header,
+    .hub-modal.map-only-mode .map-hint-bar {
+      display: none !important;
+    }
+    .hub-modal.map-only-mode .hub-body {
+      padding: 0 !important;
+      gap: 0 !important;
+      height: 100% !important;
+    }
+    .hub-modal.map-only-mode .map-wrapper {
+      border: none !important;
+      border-radius: 0 !important;
+      height: 100% !important;
+      min-height: 100% !important;
+    }
+      /* === ZWIJANA LEGENDA W TRYBIE PEŁNOEKRANOWEJ MAPY === */
+    .map-legend-overlay-title {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      cursor: pointer !important;
+      user-select: none !important;
+    }
+    .map-legend-toggle-btn {
+      background: #2a1d0c;
+      border: 1px solid #8a6a3a;
+      color: #ffe8a3;
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .map-legend-overlay.collapsed {
+      padding: 7px 12px !important;
+      max-width: none !important;
+    }
+    .map-legend-overlay.collapsed .map-legend-overlay-title {
+      margin-bottom: 0 !important;
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
+    }
+    .map-legend-overlay.collapsed .map-legend-body {
+      display: none !important;
+    }
+      /* === KULE Z AKTYWNEGO MOTYWU W LEGENDZIE TUTORIALA (KROK 3) === */
+    .tutorial-legend .leg-item .color-box.gold,
+    .tutorial-legend .leg-item .color-box.green {
+      width: 18px !important;
+      height: 18px !important;
+      background-color: transparent !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      border: none !important;
+      box-shadow: none !important;
+      flex-shrink: 0 !important;
+    }
+    .tutorial-legend .leg-item .color-box.gold {
+      background-image: var(--sprite-bolt-gold) !important;
+    }
+    .tutorial-legend .leg-item .color-box.green {
+      background-image: var(--sprite-bolt-green) !important;
+    }
+          /* === DUŻA LUPA NA ŚRODKU MINIATURY MAPY (CZYSTE SZKIEŁKO + ODSŁONIĘTY NAPIS) === */
+    .sidebar-minimap-box {
+      position: relative !important;
+      overflow: visible !important;
+      border-radius: 12px 4px 12px 4px !important;
+      height: 145px !important;
+      margin-bottom: 16px !important;
+    }
+    .sidebar-minimap-box > img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      border-radius: 10px 3px 10px 3px !important;
+      transform: none !important;
+      transition: filter 0.3s ease !important;
+    }
+    .sidebar-minimap-box:hover > img {
+      transform: none !important;
+      filter: brightness(1.06) !important;
+    }
+    .sidebar-minimap-overlay {
+      position: absolute !important;
+      top: 0 !important;
+      bottom: auto !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      border-radius: 10px 3px 0 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      padding: 6px 8px !important;
+      background: linear-gradient(180deg, rgba(14,10,7,0.96) 0%, rgba(14,10,7,0.15) 100%) !important;
+      z-index: 20 !important;
+    }
+    .sidebar-minimap-overlay .rpg-ico {
+      width: 16px !important;
+      height: 16px !important;
+      margin: 0 !important;
+      flex-shrink: 0 !important;
+    }
+    .minimap-lens-widget {
+      position: absolute;
+      top: 66%;
+      left: 55%;
+      width: 120px;
+      height: 120px;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.95));
+    }
+    .sidebar-minimap-box:hover .minimap-lens-widget {
+      transform: translate(-50%, -50%) scale(1.08) rotate(-3deg);
+    }
+    .minimap-lens-glass {
+      position: absolute;
+      left: 11%;
+      top: 11%;
+      width: 51%;
+      height: 51%;
+      border-radius: 50%;
+      background-image: url('mapa.webp');
+      background-size: 280%;
+      background-position: 47% 48%;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.9);
+      transition: background-size 0.4s ease, background-position 0.4s ease;
+    }
+    .sidebar-minimap-box:hover .minimap-lens-glass {
+      background-size: 460%;
+      background-position: 48% 49%;
+    }
+    .minimap-lens-frame {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+    }
+      /* === POWIĘKSZENIE IKON RPG DO ROZMIARU IKON MOTYWÓW (28PX W PRZYCISKACH/NAGŁÓWKACH, 24PX W TEKŚCIE) === */
+    .rpg-ico {
+      width: 24px !important;
+      height: 24px !important;
+      vertical-align: -6px !important;
+      margin-right: 6px !important;
+    }
+    .panel-title .rpg-ico,
+    .btn .rpg-ico,
+    .hub-header .rpg-ico {
+      width: 28px !important;
+      height: 28px !important;
+      vertical-align: -8px !important;
+      margin-right: 7px !important;
+    }
+    .legend-row .sym .rpg-ico {
+      width: 26px !important;
+      height: 26px !important;
+      margin: 0 !important;
+      vertical-align: middle !important;
+    }
+    .status .rpg-ico,
+    .pin-hint .rpg-ico,
+    .map-hint-bar .rpg-ico {
+      width: 22px !important;
+      height: 22px !important;
+      vertical-align: -5px !important;
+    }
+      /* === IKONA LUPY RPG W POLU WYSZUKIWANIA === */
+    #hubSearchInput {
+      background-image: url('assets/icons/search.png') !important;
+      background-size: 22px 22px !important;
+      background-repeat: no-repeat !important;
+      background-position: 10px center !important;
+      padding-left: 38px !important;
+    }
+      /* === RĘCZNIE MALOWANE ŚREDNIOWIECZNE PROPORCE HERBOWE (JĘZYKI) === */
+    .language-selector {
+      gap: 16px !important;
+      padding: 10px 0 12px !important;
+      align-items: center !important;
+    }
+    .lang-btn.lang-banner {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      clip-path: none !important;
+      padding: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      display: inline-flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 4px !important;
+      opacity: 0.78;
+      transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease !important;
+    }
+    .lang-btn.lang-banner:hover {
+      opacity: 1 !important;
+      transform: translateY(-3px) scale(1.06) !important;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9)) !important;
+    }
+    .lang-btn.lang-banner.active-lang {
+      opacity: 1 !important;
+      transform: translateY(-2px) scale(1.05) !important;
+      filter: drop-shadow(0 0 10px rgba(219, 176, 124, 0.75)) !important;
+    }
+    .heraldic-flag-img {
+      width: 56px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.9));
+    }
+    .banner-name {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--color-text);
+      text-shadow: 0 1px 2px #000;
+    }
+    .lang-btn.lang-banner.active-lang .banner-name {
+      color: var(--color-gold);
+    }
+      /* === POWIĘKSZENIE IKON W STOPCE (TARCZA I OKO OBSERWATORA -> 34PX) === */
+    .footer .rpg-ico {
+      width: 34px !important;
+      height: 34px !important;
+      vertical-align: -10px !important;
+      margin-right: 7px !important;
+    }
+          /* === KURSORY RPG: SZTYLET (DOMYŚLNY + WBJANIE PROPORCA), OTWARTA RĘKAWICA (PRZYCISKI), ZACIŚNIĘTA RĘKAWICA (PRZECIĄGANIE) === */
+    html, body, input[type="text"], textarea, .map-wrapper, .map-viewport {
+      cursor: url('assets/icons/cursor_dagger.png') 2 2, auto !important;
+    }
+
+    /* Wszędzie tam, gdzie normalnie jest systemowa rączka (pointer) -> otwarta rękawica rycerska */
+    button,
+    a,
+    select,
+    label[for],
+    input[type="range"],
+    input[type="file"],
+    input[type="checkbox"],
+    .lock-list li,
+    .lock-pin,
+    .pin-hole,
+    .theme-btn,
+    .vpc-step-btn,
+    .vpc-vertical-rack,
+    .rule-num-pill,
+    .rule-dir-btn,
+    .btn-remove,
+    .sidebar-minimap-box,
+    .hub-card,
+    .hub-card img,
+    .map-pin-marker,
+    .map-legend-overlay-title,
+    .lang-btn {
+      cursor: url('assets/icons/cursor_gauntlet.png') 16 12, pointer !important;
+    }
+
+    /* Podczas przeciągania mapy lub wciskania przycisków -> zaciśnięta rękawica */
+    .map-wrapper:active,
+    .map-viewport:active,
+    .hub-fullscreen-btn:active, .map-zoom-controls button:active,
+    button:active,
+    .pin-hole:active,
+    .theme-btn:active {
+      cursor: url('assets/icons/cursor_gauntlet_grab.png') 18 16, grabbing !important;
+    }
   </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
 <body>
 <div class="container">
-
   <!-- KOLUMNA 1 -->
   <div>
     <div class="panel">
-      <div class="panel-title"><span data-i18n="my_locks">🗝️ MOJE ZAMKI</span> <span class="badge"><i id="lockCountBadge">0</i></span></div>
-      <button class="btn hub-btn-top" onclick="openCommunityHub()" style="margin-bottom:10px;" data-i18n="hub_btn">🗺️ Mapa Gothic 1 Remake</button>
+      <div class="panel-title"><span data-i18n="my_locks"><img src="assets/icons/key.png" class="rpg-ico" alt=""> MOJE ZAMKI</span> <span class="badge"><i id="lockCountBadge">0</i></span></div>
+      <button class="btn hub-btn-top" onclick="openCommunityHub()" style="margin-bottom:10px;" data-i18n="hub_btn"><img src="assets/icons/map.png" class="rpg-ico" alt=""> Mapa Gothic 1 Remake</button>
       <ul class="lock-list" id="lockList">
         <li class="empty-message" data-i18n="no_locks">Brak zamków – kliknij "➕ Nowy"</li>
       </ul>
@@ -1904,63 +2548,48 @@
       <button class="btn btn-export" onclick="exportLocks()" data-i18n="export">💾 Eksportuj</button>
       <button class="btn btn-import" onclick="importLocks()" data-i18n="import">📂 Importuj</button>
     </div>
-
     <div class="panel">
-      <div class="panel-title"><span data-i18n="themes_title">🎨 MOTYWY</span> <span class="badge"><i id="currentThemeName">Klasyczny</i></span></div>
+      <div class="panel-title"><span data-i18n="themes_title"><img src="assets/icons/palette.png" class="rpg-ico" alt=""> MOTYWY</span> <span class="badge"><i id="currentThemeName">Klasyczny</i></span></div>
       <div id="themeSelector" class="theme-selector"></div>
       <div class="theme-preview" id="themePreview">
-        <div class="preview-pin">
-          <span class="preview-label" data-i18n="preview_label">Zapadka</span>
-          <div class="preview-bolt"></div>
-        </div>
+        <div class="preview-pin"><span class="preview-label" data-i18n="preview_label">Zapadka</span><div class="preview-bolt"></div></div>
       </div>
     </div>
   </div>
-
   <!-- KOLUMNA 2 -->
   <div>
     <div class="panel">
-      <div class="panel-title"><span data-i18n="editor_title">⚙️ EDYTOR ZAMKA</span></div>
-      <div class="editor-field">
-        <label data-i18n="name">Nazwa:</label>
-        <input type="text" id="lockName" placeholder="np. Zamek Królewski" disabled data-i18n-placeholder="name_placeholder" />
-      </div>
-      <div class="editor-field">
-        <label data-i18n="description">Opis:</label>
-        <input type="text" id="lockDesc" placeholder="opis..." disabled data-i18n-placeholder="description_placeholder" />
-      </div>
+      <div class="panel-title"><span data-i18n="editor_title"><img src="assets/icons/gear.png" class="rpg-ico" alt=""> EDYTOR ZAMKA</span></div>
+      <div class="editor-field"><label data-i18n="name">Nazwa:</label><input type="text" id="lockName" placeholder="np. Zamek Królewski" disabled data-i18n-placeholder="name_placeholder" /></div>
+      <div class="editor-field"><label data-i18n="description">Opis:</label><input type="text" id="lockDesc" placeholder="opis..." disabled data-i18n-placeholder="description_placeholder" /></div>
       <div class="editor-field">
         <label data-i18n="pin_count">Zapadki:</label>
-        <select id="pinCount" disabled>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-          <option value="7">7</option>
-        </select>
+        <select id="pinCount" disabled style="display:none;"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select>
+        <div id="visualPinCount" class="visual-pincount-bar disabled">
+          <button type="button" id="vpcMinusBtn" class="vpc-step-btn" onclick="changeVisualPinCount(-1)" title="Odejmij zapadkę (min. 3)">−</button>
+          <div id="vpcVerticalRack" class="vpc-vertical-rack" onclick="changeVisualPinCount(1)" title="Kliknij, aby dołożyć zapadkę (3–7)"></div>
+          <button type="button" id="vpcPlusBtn" class="vpc-step-btn" onclick="changeVisualPinCount(1)" title="Dodaj zapadkę (maks. 7)">+</button>
+        </div>
       </div>
       <div style="margin-top:12px;">
-        <div style="color:var(--color-gold); font-weight:bold; margin-bottom:6px;" data-i18n="rules">📜 Reguły</div>
+        <div style="color:var(--color-gold); font-weight:bold; margin-bottom:6px;" data-i18n="rules"><img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Reguły</div>
         <div class="rules-list" id="rulesList"><div class="no-rules" data-i18n="no_rules">Brak reguł</div></div>
         <button class="btn btn-add-rule" onclick="addRule()" disabled data-i18n="add_rule">+ Dodaj regułę</button>
       </div>
-
       <div class="legend-box">
-        <div>📖 <span data-i18n="legend_title">Co oznaczają symbole?</span></div>
+        <div><img src="assets/icons/book.png" class="rpg-ico" alt=""> <span data-i18n="legend_title">Co oznaczają symbole?</span></div>
         <div class="legend-row"><span class="sym" style="color:#8a8;">+</span><span class="desc"><strong style="color:#8a8;" data-i18n="legend_same">ten sam kierunek</strong> <span data-i18n="legend_same_desc">– zapadka przesuwa się w tę samą stronę</span></span></div>
         <div class="legend-row"><span class="sym" style="color:#a88;">−</span><span class="desc"><strong style="color:#a88;" data-i18n="legend_opposite">przeciwny kierunek</strong> <span data-i18n="legend_opposite_desc">– zapadka przesuwa się w przeciwną stronę</span></span></div>
         <div class="legend-row" style="border-left-color:#6a6a6a;"><span class="sym" style="color:#6a6a6a;">⦿</span><span class="desc"><strong style="color:var(--color-gold);" data-i18n="legend_no_rule">BRAK REGUŁY</strong> <span data-i18n="legend_no_rule_desc">– zapadka porusza się TYLKO sama</span></span></div>
-        <div class="legend-row" style="border-left-color:#b86a3a; background:#1f1510;"><span class="sym" style="color:#b86a3a;">🔒</span><span class="desc"><strong style="color:#b86a3a;" data-i18n="legend_lock_info">BLOKADA ZAPADEK</strong> <span data-i18n="legend_lock_info_desc">– po rozwiązaniu zapadki blokują się</span></span></div>
-        <div class="legend-important">💡 <strong data-i18n="legend_important">Ważne:</strong> <span data-i18n="legend_important_desc">Jeśli nie chcesz, aby zapadka wpływała na inne – nie dodawaj dla niej reguły.</span></div>
+        <div class="legend-row" style="border-left-color:#b86a3a; background:#1f1510;"><span class="sym" style="color:#b86a3a;"><img src="assets/icons/lock.png" class="rpg-ico" alt=""></span><span class="desc"><strong style="color:#b86a3a;" data-i18n="legend_lock_info">BLOKADA ZAPADEK</strong> <span data-i18n="legend_lock_info_desc">– po rozwiązaniu zapadki blokują się</span></span></div>
+        <div class="legend-important"><img src="assets/icons/lantern.png" class="rpg-ico" alt=""> <strong data-i18n="legend_important">Ważne:</strong> <span data-i18n="legend_important_desc">Jeśli nie chcesz, aby zapadka wpływała na inne – nie dodawaj dla niej reguły.</span></div>
       </div>
-
-      <button class="btn" id="btnSaveInitial" onclick="saveInitialStateManual()" disabled data-i18n="save_initial" style="background:#2d3d4a; border-color:#4a6a8a; margin-top:10px;">📌 Zapamiętaj układ startowy</button>
-      <button class="btn btn-solve" onclick="solveLock()" disabled data-i18n="solve">🔓 Rozwiąż zamek</button>
+      <button class="btn" id="btnSaveInitial" onclick="saveInitialStateManual()" disabled data-i18n="save_initial" style="background:#2d3d4a; border-color:#4a6a8a; margin-top:10px;"><img src="assets/icons/save.png" class="rpg-ico" alt=""> Zapamiętaj układ startowy</button>
+      <button class="btn btn-solve" onclick="solveLock()" disabled data-i18n="solve"><img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Rozwiąż zamek</button>
       <div class="status" id="statusMessage" data-i18n="status">Stan: Dodaj nowy zamek aby rozpocząć</div>
     </div>
-
     <div class="panel">
-      <div class="panel-title"><span data-i18n="stats_title">📊 Statystyki</span></div>
+      <div class="panel-title"><span data-i18n="stats_title"><img src="assets/icons/stats.png" class="rpg-ico" alt=""> Statystyki</span></div>
       <div class="stats" id="stats">
         <span data-i18n="stats_moves">• Najkrótsza liczba ruchów: ---</span>
         <span data-i18n="stats_rules">• Liczba reguł: 0</span>
@@ -1968,173 +2597,66 @@
       </div>
     </div>
   </div>
-
-  <!-- KOLUMNA 3 -->
+    <!-- KOLUMNA 3 -->
   <div>
     <div class="panel">
       <div class="panel-title"><span data-i18n="visualization_title">▣▣▣ 1. Stan zamka</span></div>
-      <div class="lock-visualization" id="lockVisualization">
-        <div class="empty-message" data-i18n="visualization_empty">Dodaj zamek aby rozpocząć</div>
-      </div>
-      <div class="pin-hint" id="pinHint" data-i18n="visualization_hint">💡 Kliknij na otwór aby ustawić bolec</div>
+      <div class="lock-visualization" id="lockVisualization"><div class="empty-message" data-i18n="visualization_empty">Dodaj zamek aby rozpocząć</div></div>
+      <div class="pin-hint" id="pinHint" data-i18n="visualization_hint"><img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Kliknij na otwór aby ustawić bolec</div>
     </div>
-
     <div class="panel">
-      <div class="panel-title"><span data-i18n="solution_title">🔓 Rozwiązanie</span></div>
-      <div class="solution-list" id="solutionList">
-        <div style="color:#6f5d4a; font-style:italic; padding:10px; text-align:center;" data-i18n="solution_empty">
-          Dodaj zamek i kliknij "Rozwiąż zamek"
-        </div>
-      </div>
+      <div class="panel-title"><span data-i18n="solution_title"><img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Rozwiązanie</span></div>
+      <div class="solution-list" id="solutionList"><div style="color:#6f5d4a; font-style:italic; padding:10px; text-align:center;" data-i18n="solution_empty">Dodaj zamek i kliknij "Rozwiąż zamek"</div></div>
       <div class="simulation-controls">
         <button onclick="goToFirstStep()" id="btnFirst" disabled data-i18n="sim_first">⏮</button>
         <button onclick="goToPrevStep()" id="btnPrev" disabled data-i18n="sim_prev">◀</button>
         <button onclick="togglePlay()" id="btnPlay" class="btn-play" disabled data-i18n="sim_play">▶ Odtwarzaj</button>
         <button onclick="goToNextStep()" id="btnNext" disabled data-i18n="sim_next">▶</button>
         <button onclick="goToLastStep()" id="btnLast" disabled data-i18n="sim_last">⏭</button>
-        <div class="speed-control">
-          <span data-i18n="sim_speed">Prędkość:</span>
-          <input type="range" min="1" max="10" value="5" id="speedSlider" />
-          <span id="speedLabel">1.0x</span>
-        </div>
+        <div class="speed-control"><span data-i18n="sim_speed">Prędkość:</span><input type="range" min="1" max="10" value="5" id="speedSlider" /><span id="speedLabel">1.0x</span></div>
         <span class="step-info" id="stepInfo" data-i18n="sim_step">Krok: 0/0</span>
       </div>
     </div>
-
     <div class="language-selector">
-      <button onclick="setLanguage('pl')" class="lang-btn">🇵🇱 Polski</button>
-      <button onclick="setLanguage('en')" class="lang-btn">🇬🇧 English</button>
-      <button onclick="setLanguage('de')" class="lang-btn">🇩🇪 Deutsch</button>
-      <button onclick="setLanguage('ru')" class="lang-btn">🇷🇺 Русский</button>
+      <button onclick="setLanguage('pl')" class="lang-btn lang-banner" data-lang="pl"><img src="assets/icons/flag_pl.png" class="heraldic-flag-img" alt="Polski"><span class="banner-name">Polski</span></button>
+      <button onclick="setLanguage('en')" class="lang-btn lang-banner" data-lang="en"><img src="assets/icons/flag_en.png" class="heraldic-flag-img" alt="English"><span class="banner-name">English</span></button>
+      <button onclick="setLanguage('de')" class="lang-btn lang-banner" data-lang="de"><img src="assets/icons/flag_de.png" class="heraldic-flag-img" alt="Deutsch"><span class="banner-name">Deutsch</span></button>
+      <button onclick="setLanguage('ru')" class="lang-btn lang-banner" data-lang="ru"><img src="assets/icons/flag_ru.png" class="heraldic-flag-img" alt="Русский"><span class="banner-name">Русский</span></button>
     </div>
-
     <div class="footer">
-      <div>
-        🛡️ <strong data-i18n="footer">Gothic Lock Studio</strong> — <span data-i18n="footer_author">kesajXIII</span> | <span data-i18n="footer_rights">All rights reserved</span> © 2026
-      </div>
-      <div style="margin-top:4px;">👀 <span id="visitorCount">Ładowanie...</span></div>
+      <div><img src="assets/icons/shield.png" class="rpg-ico" alt=""> <strong data-i18n="footer">Gothic Lock Studio</strong> — <span data-i18n="footer_author">kesajXIII</span> | <span data-i18n="footer_rights">All rights reserved</span> © 2026</div>
+      <div style="margin-top:4px;"><img src="assets/icons/eye.png" class="rpg-ico" alt=""> <span id="visitorCount">Ładowanie...</span></div>
     </div>
   </div>
-
   <!-- KOLUMNA 4 - TUTORIAL -->
   <div>
     <div class="tutorial-panel">
-      <div class="tutorial-title" data-i18n="tutorial_title">📖 JAK TO DZIAŁA</div>
-      
-      <div class="tutorial-step">
-        <div class="num">1.</div>
-        <div class="content">
-          <div class="title" data-i18n="tutorial_step1_title">🎯 Cel: wszystkie bolce na pozycji 4</div>
-          <div class="desc" data-i18n="tutorial_step1_desc">Przesuń każdą zapadkę tak, aby <strong>złoty bolec</strong> znalazł się w <strong>środkowym otworze (4)</strong>.</div>
-        </div>
-      </div>
-      
-      <div class="tutorial-step">
-        <div class="num">2.</div>
-        <div class="content">
-          <div class="title" data-i18n="tutorial_step2_title">🖱️ Jak ustawić stan początkowy zapadek</div>
-          <div class="desc" data-i18n="tutorial_step2_desc">Kliknij na <strong>dowolny otwór</strong> (1-7) na wybranej zapadce, aby ustawić bolec na tej pozycji. To określa początkowy układ zamka.</div>
-        </div>
-      </div>
-      
-      <div class="tutorial-step" style="border-left-color:var(--color-gold);">
-        <div class="num">3.</div>
-        <div class="content">
-          <div class="title" data-i18n="tutorial_step3_title">🎨 Wizualne wskazówki</div>
-          <div class="desc">
-            <div class="tutorial-legend">
-              <span class="leg-item"><span class="color-box gold"></span> <span data-i18n="tutorial_legend_gold">Bolec na pozycji 1-3 lub 5-7</span></span>
-              <span class="leg-item"><span class="color-box green"></span> <span data-i18n="tutorial_legend_green">Bolec na pozycji 4 ✅</span></span>
-              <span class="leg-item"><span class="color-box dark"></span> <span data-i18n="tutorial_legend_dark">Pusty otwór</span></span>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="tutorial-step">
-        <div class="num">4.</div>
-        <div class="content">
-          <div class="title" data-i18n="tutorial_step4_title">🔗 Reguły (+ i -)</div>
-          <div class="desc" data-i18n="tutorial_step4_desc">
-            <code>+</code> = przesuwa powiązaną zapadkę w <strong>tę samą</strong> stronę<br>
-            <code>-</code> = przesuwa powiązaną zapadkę w <strong>przeciwną</strong> stronę
-          </div>
-        </div>
-      </div>
-      
-      <div class="tutorial-step">
-        <div class="num">5.</div>
-        <div class="content">
-          <div class="title" data-i18n="tutorial_step5_title">🔓 Rozwiązanie</div>
-          <div class="desc" data-i18n="tutorial_step5_desc">Kliknij <strong>"Rozwiąż zamek"</strong> aby znaleźć optymalną sekwencję ruchów. Użyj przycisków <strong>▶ Odtwarzaj</strong> aby zobaczyć krok po kroku.</div>
-        </div>
-      </div>
-      
-      <div class="tutorial-step" style="border-left-color:#6aaa4a;">
-        <div class="num">6.</div>
-        <div class="content">
-          <div class="title" data-i18n="tutorial_step6_title">⚡ Przykład: przesuwanie zapadki</div>
-          <div class="desc">
-            <div class="tutorial-demo">
-              <div class="demo-pin">
-                <div class="demo-dots">
-                  <div class="demo-dot">1</div>
-                  <div class="demo-dot active"><div class="demo-bolt"></div></div>
-                  <div class="demo-dot">3</div>
-                  <div class="demo-dot">4</div>
-                  <div class="demo-dot">5</div>
-                  <div class="demo-dot">6</div>
-                  <div class="demo-dot">7</div>
-                </div>
-                </div>
-              <span class="demo-arrow">👉</span>
-              <div class="demo-pin" style="border-color:#4a8a3a;">
-                <div class="demo-dots">
-                  <div class="demo-dot">1</div>
-                  <div class="demo-dot">2</div>
-                  <div class="demo-dot">3</div>
-                  <div class="demo-dot active"><div class="demo-bolt green"></div></div>
-                  <div class="demo-dot">5</div>
-                  <div class="demo-dot">6</div>
-                  <div class="demo-dot">7</div>
-                </div>
-                </div>
-            </div>
-            <div style="text-align:center; font-size:11px; color:#6a5a4a; margin-top:4px;" data-i18n="tutorial_demo_hint">
-              Kliknij na otwór 4 → bolec zmienia kolor na <span style="color:#6aaa4a;">ZIELONY</span>!
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="tutorial-title" data-i18n="tutorial_title"><img src="assets/icons/book.png" class="rpg-ico" alt=""> JAK TO DZIAŁA</div>
+      <div class="tutorial-step"><div class="num">1.</div><div class="content"><div class="title" data-i18n="tutorial_step1_title"><img src="assets/icons/target.png" class="rpg-ico" alt=""> Cel: wszystkie bolce na pozycji 4</div><div class="desc" data-i18n="tutorial_step1_desc">Przesuń każdą zapadkę tak, aby <strong>złoty bolec</strong> znalazł się w <strong>środkowym otworze (4)</strong>.</div></div></div>
+      <div class="tutorial-step"><div class="num">2.</div><div class="content"><div class="title" data-i18n="tutorial_step2_title"><img src="assets/icons/target.png" class="rpg-ico" alt=""> Jak ustawić stan początkowy zapadek</div><div class="desc" data-i18n="tutorial_step2_desc">Kliknij na <strong>dowolny otwór</strong> (1-7) na wybranej zapadce, aby ustawić bolec na tej pozycji. To określa początkowy układ zamka.</div></div></div>
+      <div class="tutorial-step" style="border-left-color:var(--color-gold);"><div class="num">3.</div><div class="content"><div class="title" data-i18n="tutorial_step3_title"><img src="assets/icons/palette.png" class="rpg-ico" alt=""> Wizualne wskazówki</div><div class="desc"><div class="tutorial-legend"><span class="leg-item"><span class="color-box gold"></span> <span data-i18n="tutorial_legend_gold">Bolec na pozycji 1-3 lub 5-7</span></span><span class="leg-item"><span class="color-box green"></span> <span data-i18n="tutorial_legend_green">Bolec na pozycji 4 <img src="assets/icons/check.png" class="rpg-ico" alt=""></span></span><span class="leg-item"><span class="color-box dark"></span> <span data-i18n="tutorial_legend_dark">Pusty otwór</span></span></div></div></div></div>
+      <div class="tutorial-step"><div class="num">4.</div><div class="content"><div class="title" data-i18n="tutorial_step4_title"><img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Reguły (+ i -)</div><div class="desc" data-i18n="tutorial_step4_desc"><code>+</code> = przesuwa powiązaną zapadkę w <strong>tę samą</strong> stronę<br><code>-</code> = przesuwa powiązaną zapadkę w <strong>przeciwną</strong> stronę</div></div></div>
+      <div class="tutorial-step"><div class="num">5.</div><div class="content"><div class="title" data-i18n="tutorial_step5_title"><img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Rozwiązanie</div><div class="desc" data-i18n="tutorial_step5_desc">Kliknij <strong>"Rozwiąż zamek"</strong> aby znaleźć optymalną sekwencję ruchów. Użyj przycisków <strong>▶ Odtwarzaj</strong> aby zobaczyć krok po kroku.</div></div></div>
+      <div class="tutorial-step" style="border-left-color:#6aaa4a;"><div class="num">6.</div><div class="content"><div class="title" data-i18n="tutorial_step6_title"><img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Przykład: przesuwanie zapadki</div><div class="desc"><div class="tutorial-demo"><div class="demo-pin"><div class="demo-dots"><div class="demo-dot">1</div><div class="demo-dot active"><div class="demo-bolt"></div></div><div class="demo-dot">3</div><div class="demo-dot">4</div><div class="demo-dot">5</div><div class="demo-dot">6</div><div class="demo-dot">7</div></div></div><span class="demo-arrow">👉</span><div class="demo-pin" style="border-color:#4a8a3a;"><div class="demo-dots"><div class="demo-dot">1</div><div class="demo-dot">2</div><div class="demo-dot">3</div><div class="demo-dot active"><div class="demo-bolt green"></div></div><div class="demo-dot">5</div><div class="demo-dot">6</div><div class="demo-dot">7</div></div></div></div><div style="text-align:center; font-size:11px; color:#6a5a4a; margin-top:4px;" data-i18n="tutorial_demo_hint">Kliknij na otwór 4 → bolec zmienia kolor na <span style="color:#6aaa4a;">ZIELONY</span>!</div></div></div></div>
     </div>
-
     <div class="panel" style="border-color: var(--color-gold);">
-      <div class="panel-title"><span data-i18n="hub_panel_title">🗺️ MAPA GOTHIC 1 REMAKE</span></div>
+      <div class="panel-title"><span data-i18n="hub_panel_title"><img src="assets/icons/map.png" class="rpg-ico" alt=""> MAPA GOTHIC 1 REMAKE</span></div>
       <div id="hubLiveStats" style="background:#140f0b; border:1px solid var(--color-border); border-radius:10px 4px 10px 4px; padding:8px 10px; margin-bottom:10px; font-size:12px; display:flex; flex-direction:column; gap:5px;">
-        <div>📦 <span data-i18n="hub_stat_total">Skrzynie na mapie:</span> <strong id="hubTotalCount" style="color:var(--color-gold);">...</strong></div>
-        <div>🆕 <span data-i18n="hub_stat_latest">Ostatnio dodana:</span> <strong id="hubLatestLock" style="color:var(--color-gold);">...</strong></div>
-        <div>👤 <span data-i18n="hub_stat_author">Dodał(a):</span> <strong id="hubLatestAuthor" style="color:#8ef07e;">...</strong></div>
+        <div><img src="assets/icons/chest.png" class="rpg-ico" alt=""> <span data-i18n="hub_stat_total">Skrzynie na mapie:</span> <strong id="hubTotalCount" style="color:var(--color-gold);">...</strong></div>
+        <div><img src="assets/icons/new.png" class="rpg-ico" alt=""> <span data-i18n="hub_stat_latest">Ostatnio dodana:</span> <strong id="hubLatestLock" style="color:var(--color-gold);">...</strong></div>
+        <div><img src="assets/icons/user.png" class="rpg-ico" alt=""> <span data-i18n="hub_stat_author">Dodał(a):</span> <strong id="hubLatestAuthor" style="color:#8ef07e;">...</strong></div>
       </div>
-      
-      <div class="sidebar-minimap-box" onclick="openCommunityHub()" title="Kliknij, aby otworzyć pełną mapę">
-        <img src="mapa.webp" alt="Podgląd mapy" loading="lazy">
-        <div class="sidebar-minimap-overlay" data-i18n="hub_minimap_cta">🔍 Kliknij, aby otworzyć mapę</div>
-      </div>
-
+      <div class="sidebar-minimap-box" onclick="openCommunityHub()" title="Kliknij, aby otworzyć pełną mapę"><img src="mapa.webp" alt="Podgląd mapy" loading="lazy"><div class="minimap-lens-widget"><div class="minimap-lens-glass"></div><img src="assets/icons/lens_frame.png" class="minimap-lens-frame" alt=""></div><div class="sidebar-minimap-overlay" data-i18n="hub_minimap_cta"><img src="assets/icons/search.png" class="rpg-ico" alt=""> Kliknij, aby otworzyć mapę</div></div>
       <div style="font-size:12px; line-height:1.45; color:var(--color-text); display:flex; flex-direction:column; gap:7px;">
-        <div data-i18n="hub_info_1">📍 <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.</div>
-        <div data-i18n="hub_info_2">📤 <strong>Dodaj swój zamek:</strong> Ustaw zapadki → kliknij <code>📌 Zapamiętaj układ startowy</code> → otwórz mapę, zaznacz punkt, wklej screena (<code>Ctrl+V</code>) i wyślij!</div>
-        <div data-i18n="hub_info_3">✅ <strong>Weryfikacja:</strong> Zamki z 5 głosami <code>👍 Działa</code> otrzymują status zweryfikowanego.</div>
+        <div data-i18n="hub_info_1"><img src="assets/icons/pin.png" class="rpg-ico" alt=""> <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.</div>
+        <div data-i18n="hub_info_2"><img src="assets/icons/scroll.png" class="rpg-ico" alt=""> <strong>Dodaj swój zamek:</strong> Ustaw zapadki oraz reguły → kliknij <strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Zapamiętaj układ startowy</strong> → otwórz mapę, <img src="assets/icons/flag.png" class="rpg-ico" alt=""> wbij proporzec, dodaj screena (z dysku lub <code>Ctrl+V</code>) i wyślij!</div>
+        <div data-i18n="hub_info_3"><img src="assets/icons/check.png" class="rpg-ico" alt=""> <strong>Weryfikacja:</strong> Zamki z 5 głosami <code><img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Działa</code> otrzymują status zweryfikowanego.</div>
       </div>
-
-      <button class="btn hub-btn-top" onclick="openCommunityHub()" style="margin-top:10px;" data-i18n="hub_btn">🗺️ Mapa Gothic 1 Remake</button>
+      <button class="btn hub-btn-top" onclick="openCommunityHub()" style="margin-top:10px;" data-i18n="hub_btn"><img src="assets/icons/map.png" class="rpg-ico" alt=""> Mapa Gothic 1 Remake</button>
     </div>
   </div>
-
 </div>
-
 <script>
-  // ===================== MODEL =====================
   class LockData {
     constructor(name, description, pinCount, initialPins, rules) {
       this.name = name || "Nowy zamek";
@@ -2147,7 +2669,7 @@
       this.isSolved = false;
     }
   }
-  class Rule {
+class Rule {
     constructor(fromPin, toPin, direction) {
       this.fromPin = fromPin;
       this.toPin = toPin;
@@ -2216,7 +2738,7 @@
       classic: {
         key: 'classic',
         nameKey: 'theme_classic',
-        icon: '🗡️',
+        icon: '<img src="assets/icons/theme_classic.png" class="theme-rpg-ico" alt="">',
         colors: {
           primary: '#3d2c1e',
           secondary: '#2b221b',
@@ -2230,7 +2752,7 @@
       gold: {
         key: 'gold',
         nameKey: 'theme_gold',
-        icon: '👑',
+        icon: '<img src="assets/icons/theme_gold.png" class="theme-rpg-ico" alt="">',
         colors: {
           primary: '#4a3520',
           secondary: '#3a2a1a',
@@ -2244,7 +2766,7 @@
       dark: {
         key: 'dark',
         nameKey: 'theme_dark',
-        icon: '🌙',
+        icon: '<img src="assets/icons/theme_dark.png" class="theme-rpg-ico" alt="">',
         colors: {
           primary: '#1a1010',
           secondary: '#0d0808',
@@ -2258,7 +2780,7 @@
       medieval: {
         key: 'medieval',
         nameKey: 'theme_medieval',
-        icon: '📜',
+        icon: '<img src="assets/icons/theme_medieval.png" class="theme-rpg-ico" alt="">',
         colors: {
           primary: '#4a3a2a',
           secondary: '#3a2a1a',
@@ -2272,7 +2794,7 @@
       blood: {
         key: 'blood',
         nameKey: 'theme_blood',
-        icon: '🩸',
+        icon: '<img src="assets/icons/theme_blood.png" class="theme-rpg-ico" alt="">',
         colors: {
           primary: '#3a1a1a',
           secondary: '#2a1010',
@@ -2286,7 +2808,7 @@
       magic: {
         key: 'magic',
         nameKey: 'theme_magic',
-        icon: '✨',
+        icon: '<img src="assets/icons/theme_magic.png" class="theme-rpg-ico" alt="">',
         colors: {
           primary: '#1a2a3a',
           secondary: '#0a1a2a',
@@ -2407,7 +2929,9 @@
 
   // Przechowuje informacje o głównej zapadce do przesunięcia
   let mainPinIndex = -1;
-  let mainPinDirection = null; // 1 = prawo, -1 = lewo
+  let mainPinDirection = null;
+  let isRecordingRule = false;
+  let recSourcePin = null;
 
   function saveLocksToStorage() {
     try {
@@ -2449,7 +2973,7 @@
     const a = document.createElement('a');
     a.href = url; a.download = `zamki_${new Date().toISOString().slice(0,10)}.json`;
     a.click(); URL.revokeObjectURL(url);
-    setStatus(translations[currentLanguage].export_success || '✅ Eksport zakończony');
+    setStatus(translations[currentLanguage].export_success || '<img src="assets/icons/check.png" class="rpg-ico" alt=""> Eksport zakończony');
   }
   function importLocks() {
     const input = document.createElement('input');
@@ -2471,7 +2995,7 @@
           });
           autoSave();
           if (locks.length > 0) loadLock(0); else { currentLockIndex = -1; enableControls(false); renderAll(); }
-          setStatus((translations[currentLanguage].import_success || '✅ Zaimportowano') + ` ${locks.length} ` + (translations[currentLanguage].locks || 'zamków'));
+          setStatus((translations[currentLanguage].import_success || '<img src="assets/icons/check.png" class="rpg-ico" alt=""> Zaimportowano') + ` ${locks.length} ` + (translations[currentLanguage].locks || 'zamków'));
         } catch(err) {
           setStatus(translations[currentLanguage].import_error || '❌ Błąd importu');
         }
@@ -2512,7 +3036,7 @@
       container.innerHTML = `<div class="empty-message" data-i18n="visualization_empty">${(translations[currentLanguage] && translations[currentLanguage].visualization_empty) || 'Wybierz lub dodaj zamek'}</div>`;
       container.className = 'lock-visualization';
       hint.className = 'pin-hint';
-      hint.innerHTML = translations[currentLanguage].visualization_hint || '💡 Kliknij na otwór aby ustawić bolec';
+      hint.innerHTML = translations[currentLanguage].visualization_hint || '<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Kliknij na otwór aby ustawić bolec';
       return;
     }
     const lock = locks[currentLockIndex];
@@ -2521,9 +3045,9 @@
     const isLocked = lock.isSolved === true;
     
     container.className = isLocked ? 'lock-visualization locked' : (allSolved ? 'lock-visualization solved' : 'lock-visualization');
-    if (isLocked) { hint.className = 'pin-hint locked'; hint.innerHTML = t.visualization_locked || '🔒 Zamek rozwiązany – zapadki zablokowane'; }
-    else if (allSolved) { hint.className = 'pin-hint solved-hint'; hint.innerHTML = t.all_bolts_at_position || '✅ WSZYSTKIE BOLCE NA POZYCJI 4!'; }
-    else { hint.className = 'pin-hint'; hint.innerHTML = t.visualization_hint || '💡 Kliknij na otwór aby ustawić bolec'; }
+    if (isLocked) { hint.className = 'pin-hint locked'; hint.innerHTML = t.visualization_locked || '<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Zamek rozwiązany – zapadki zablokowane'; }
+    else if (allSolved) { hint.className = 'pin-hint solved-hint'; hint.innerHTML = t.all_bolts_at_position || '<img src="assets/icons/check.png" class="rpg-ico" alt=""> WSZYSTKIE BOLCE NA POZYCJI 4!'; }
+    else { hint.className = 'pin-hint'; hint.innerHTML = t.visualization_hint || '<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Kliknij na otwór aby ustawić bolec'; }
 
     const axis = document.createElement('div');
     axis.className = 'lock-center-axis';
@@ -2540,7 +3064,35 @@
       
       const pinDiv = document.createElement('div');
       pinDiv.className = `lock-pin ${i === selectedPin ? 'selected' : ''} ${i === highlightedPin ? 'highlighted' : ''} ${isLocked ? 'locked' : ''} ${allSolved && !isLocked ? 'solved' : ''} ${isAtTarget ? 'at-target' : ''} ${isMainPin ? 'move-pin' : ''}`;
-      pinDiv.onclick = () => onPinClick(i);
+      pinDiv.onclick = () => {
+        if (isRecordingRule) {
+          const clickedNum = i + 1;
+          if (!recSourcePin) {
+            recSourcePin = clickedNum;
+            renderRules();
+            renderLockVisualization();
+          } else if (recSourcePin !== clickedNum) {
+            lock.rules.push(new Rule(recSourcePin, clickedNum, 1));
+            lock.isSolved = false;
+            lock.solution = [];
+            solutionSteps = [];
+            currentStepIndex = -1;
+            recSourcePin = null;
+            isRecordingRule = false;
+            renderRules();
+            renderLockVisualization();
+            renderSolution();
+            updateStats();
+            autoSave();
+            setStatus(`<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Dodano regułę: ${lock.rules[lock.rules.length-1].fromPin} → ${clickedNum}`);
+          }
+          return;
+        }
+        onPinClick(i);
+      };
+      if (isRecordingRule && recSourcePin === (i + 1)) {
+        pinDiv.classList.add('rec-source');
+      }
       
       const label = document.createElement('div'); label.className = 'pin-label'; label.textContent = i + 1;
       const labelR = document.createElement('div'); labelR.className = 'pin-label pin-label-right'; labelR.textContent = i + 1; pinDiv.appendChild(labelR);
@@ -2556,7 +3108,7 @@
         holeDiv.textContent = holeNum;
         holeDiv.onclick = (e) => {
           e.stopPropagation();
-          if (isLocked) { setStatus(t.lock_solved_blocked || '🔒 Zamek rozwiązany'); return; }
+          if (isLocked) { setStatus(t.lock_solved_blocked || '<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Zamek rozwiązany'); return; }
           onHoleClick(i, hole);
         };
         body.appendChild(holeDiv);
@@ -2578,28 +3130,80 @@
     updateStats();
   }
   
+  function toggleRuleRecording() {
+    const lock = locks[currentLockIndex];
+    if (!lock || lock.isCommunityLock) return;
+    isRecordingRule = !isRecordingRule;
+    recSourcePin = null;
+    renderRules();
+    renderLockVisualization();
+  }
+
+  function cycleRulePin(index, fieldIdx, delta) {
+    const lock = locks[currentLockIndex];
+    if (!lock || lock.isCommunityLock) return;
+    const currentVal = fieldIdx === 0 ? lock.rules[index].fromPin : lock.rules[index].toPin;
+    let nextVal = currentVal + delta;
+    if (nextVal > lock.pinCount) nextVal = 1;
+    if (nextVal < 1) nextVal = lock.pinCount;
+    updateRule(index, fieldIdx, nextVal);
+    renderRules();
+  }
+
+  function toggleRuleDir(index) {
+    const lock = locks[currentLockIndex];
+    if (!lock || lock.isCommunityLock) return;
+    const nextDir = lock.rules[index].direction === 1 ? -1 : 1;
+    updateRule(index, 2, nextDir);
+    renderRules();
+  }
+
   function renderRules() {
     const container = document.getElementById('rulesList');
     const lock = locks[currentLockIndex];
     if (!lock) { container.innerHTML = '<div class="no-rules" data-i18n="no_rules">Brak reguł</div>'; return; }
     container.innerHTML = '';
-    if (lock.rules.length === 0) { container.innerHTML = '<div class="no-rules" data-i18n="no_rules">Brak reguł</div>'; return; }
+
+    if (!lock.isCommunityLock) {
+      const recBar = document.createElement('div');
+      recBar.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid var(--color-border); gap:6px;';
+      recBar.innerHTML = `
+        <span style="font-size:11px; color:#a89684;">Kliknij cyfrę lub +/-:</span>
+        <button id="recordRuleBtn" type="button" class="record-rule-btn ${isRecordingRule ? 'recording' : ''}" onclick="toggleRuleRecording()">
+          ${isRecordingRule ? (recSourcePin ? `<img src="assets/icons/target.png" class="rpg-ico" alt=""> Wybrano ${recSourcePin} → kliknij 2. zapadkę` : '<img src="assets/icons/target.png" class="rpg-ico" alt=""> Kliknij 1. zapadkę na zamku') : '<img src="assets/icons/target.png" class="rpg-ico" alt=""> Dodaj klikając zamek'}
+        </button>
+      `;
+      container.appendChild(recBar);
+    }
+
+    if (lock.rules.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'no-rules';
+      empty.textContent = (translations[currentLanguage] && translations[currentLanguage].no_rules) || 'Brak reguł';
+      container.appendChild(empty);
+      return;
+    }
+
     lock.rules.forEach((rule, index) => {
-      const row = document.createElement('div'); row.className = 'rule-row';
-      const num = document.createElement('span'); num.className = 'rule-number'; num.textContent = `${index+1}.`; row.appendChild(num);
-      const fromInput = document.createElement('input'); fromInput.type = 'number'; fromInput.min = 1; fromInput.max = lock.pinCount; fromInput.value = rule.fromPin; fromInput.onchange = () => updateRule(index, 0, parseInt(fromInput.value)); row.appendChild(fromInput);
-      const arrow = document.createElement('span'); arrow.textContent = '→'; row.appendChild(arrow);
-      const toInput = document.createElement('input'); toInput.type = 'number'; toInput.min = 1; toInput.max = lock.pinCount; toInput.value = rule.toPin; toInput.onchange = () => updateRule(index, 1, parseInt(toInput.value)); row.appendChild(toInput);
-      const dirSelect = document.createElement('select');
-      const plusOpt = document.createElement('option'); plusOpt.value = '1'; plusOpt.textContent = '+';
-      const minusOpt = document.createElement('option'); minusOpt.value = '-1'; minusOpt.textContent = '-';
-      dirSelect.appendChild(plusOpt); dirSelect.appendChild(minusOpt);
-      dirSelect.value = rule.direction; dirSelect.onchange = () => updateRule(index, 2, parseInt(dirSelect.value)); row.appendChild(dirSelect);
-      if (lock.isCommunityLock) { fromInput.disabled = true; toInput.disabled = true; dirSelect.disabled = true; } else { const removeBtn = document.createElement('button'); removeBtn.className = 'btn-remove'; removeBtn.textContent = '✕'; removeBtn.onclick = () => removeRule(index); row.appendChild(removeBtn); }
+      const row = document.createElement('div');
+      row.className = 'rule-row';
+      const isPlus = rule.direction === 1;
+      const disAttr = lock.isCommunityLock ? 'style="opacity:0.6; pointer-events:none;"' : '';
+
+      row.innerHTML = `
+        <span class="rule-number">${index + 1}.</span>
+        <span class="rule-num-pill" ${disAttr} onclick="cycleRulePin(${index}, 0, 1)" oncontextmenu="event.preventDefault(); cycleRulePin(${index}, 0, -1);" title="Lewy klik: +1 | Prawy klik: -1">${rule.fromPin}</span>
+        <span>→</span>
+        <span class="rule-num-pill" ${disAttr} onclick="cycleRulePin(${index}, 1, 1)" oncontextmenu="event.preventDefault(); cycleRulePin(${index}, 1, -1);" title="Lewy klik: +1 | Prawy klik: -1">${rule.toPin}</span>
+        <button type="button" class="rule-dir-btn ${isPlus ? 'plus' : 'minus'}" ${disAttr} onclick="toggleRuleDir(${index})" title="Kliknij, aby przełączyć kierunek (+ / -)">
+          ${isPlus ? '<span class="rule-orb-icon orb-plus"></span> +' : '<span class="rule-orb-icon orb-minus"></span> −'}
+        </button>
+        ${lock.isCommunityLock ? '' : `<button type="button" class="btn-remove" onclick="removeRule(${index})" title="Usuń regułę">✕</button>`}
+      `;
       container.appendChild(row);
     });
   }
-  
+
   function renderSolution() {
     const container = document.getElementById('solutionList');
     const lock = locks[currentLockIndex];
@@ -2760,7 +3364,7 @@
     const lock = locks[currentLockIndex];
     if (!lock) return;
     if (lock.isSolved) { 
-      setStatus(translations[currentLanguage].lock_solved_blocked || '🔒 Zamek rozwiązany – nie możesz zmieniać zapadek.'); 
+      setStatus(translations[currentLanguage].lock_solved_blocked || '<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Zamek rozwiązany – nie możesz zmieniać zapadek.'); 
       return; 
     }
     selectedPin = selectedPin === index ? -1 : index;
@@ -2770,7 +3374,7 @@
     const lock = locks[currentLockIndex];
     if (!lock) return;
     if (lock.isSolved) { 
-      setStatus(translations[currentLanguage].lock_solved_blocked || '🔒 Zamek rozwiązany – nie możesz zmieniać zapadek.'); 
+      setStatus(translations[currentLanguage].lock_solved_blocked || '<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Zamek rozwiązany – nie możesz zmieniać zapadek.'); 
       return; 
     }
     const newValue = holeIndex + 1;
@@ -2804,8 +3408,9 @@
     document.getElementById('lockName').value = lock.name;
     document.getElementById('lockDesc').value = lock.description || '';
     document.getElementById('pinCount').value = lock.pinCount;
+    updateVisualPinCountUI(lock.pinCount, lock.isCommunityLock === true);
     currentPins = [...lock.initialPins];
-    renderAll(); enableControls(true); setStatus(`📜 Załadowano: ${lock.name}`);
+    renderAll(); enableControls(true); setStatus(`<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Załadowano: ${lock.name}`);
   }
   function enableControls(enabled) {
     const lock = locks[currentLockIndex];
@@ -2817,6 +3422,7 @@
     document.getElementById('lockName').disabled = !enabled || isReadOnly;
     document.getElementById('lockDesc').disabled = !enabled || isReadOnly;
     document.getElementById('pinCount').disabled = !enabled || isReadOnly;
+    updateVisualPinCountUI(document.getElementById('pinCount').value, !enabled || isReadOnly);
   }
   function addNewLock() {
     const defNames = { pl: 'Nowy zamek', en: 'New lock', de: 'Neues Schloss', ru: 'Новый замок' };
@@ -2825,7 +3431,7 @@
     newLock.isSolved = false;
     locks.push(newLock);
     loadLock(locks.length - 1);
-    setStatus('✅ Dodano nowy zamek - ustaw bolce na pozycji 4');
+    setStatus('<img src="assets/icons/check.png" class="rpg-ico" alt=""> Dodano nowy zamek - ustaw bolce na pozycji 4');
     autoSave();
   }
   function deleteCurrentLock() {
@@ -2849,7 +3455,7 @@
     renderRules();
     lock.solution = []; solutionSteps = []; currentStepIndex = -1; mainPinIndex = -1; mainPinDirection = null; stopPlayback();
     renderSolution(); updateStats(); updateSimulationControls(false); updateStepInfo();
-    setStatus('📜 Dodano regułę'); autoSave();
+    setStatus('<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Dodano regułę'); autoSave();
   }
   function removeRule(index) {
     const lock = locks[currentLockIndex];
@@ -2891,7 +3497,7 @@
     updateStepInfo();
     autoSave();
     const t = translations[currentLanguage] || translations['pl'];
-    setStatus(t.initial_saved || `📌 Zapamiętano układ startowy: [${lock.initialPins.join(', ')}]`);
+    setStatus(t.initial_saved || `<img src="assets/icons/save.png" class="rpg-ico" alt=""> Zapamiętano układ startowy: [${lock.initialPins.join(', ')}]`);
   }
 
   function solveLock() {
@@ -2917,7 +3523,7 @@
       stopPlayback();
       currentPins = [...lock.initialPins];
       lock.isSolved = true;
-      setStatus(`✅ Rozwiązanie znalezione! ${solution.length} ruchów - zapadki zablokowane`);
+      setStatus(`<img src="assets/icons/check.png" class="rpg-ico" alt=""> Rozwiązanie znalezione! ${solution.length} ruchów - zapadki zablokowane`);
     } else {
       lock.solution = []; 
       solutionSteps = []; 
@@ -2972,54 +3578,54 @@
   // ===================== TŁUMACZENIA =====================
   const translations = {
     'pl': { 
-      'hub_btn':'🗺️ Mapa Gothic 1 Remake','hub_title':'🗺️ Mapa Gothic 1 Remake — Baza Skrzyń','hub_close':'✕ Zamknij','hub_add_title':'📤 Dodaj aktualny zamek na mapę','hub_name_ph':'Nazwa skrzyni (np. Chata kowala w Starym Obozie)','hub_desc_ph':'Wskazówka (np. Za zamkniętymi drzwiami na piętrze)','hub_author_ph':'Twój nick (opcjonalnie)','hub_screen_btn':'📸 Dodaj screena skrzyni * (wymagane – plik lub Ctrl+V)','hub_screen_ready':'✅ Screen gotowy do wysłania','hub_publish_btn':'🚀 Wyślij na mapę','hub_search_ph':'🔍 Szukaj skrzyni po nazwie lub opisie...','hub_open_sim':'🔓 Otwórz w symulatorze','hub_works':'👍 Działa','hub_verified':'✅ Zweryfikowany','hub_community':'🆕 Społeczność','hub_pins':'zapadek','hub_author':'Autor:','hub_on_map':'📍 Na mapie','my_locks':'🗝️ MOJE ZAMKI','no_locks':'Brak zamków – kliknij "➕ Nowy"','add_new':'➕ Nowy',
+      'hub_btn':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Mapa Gothic 1 Remake','hub_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Mapa Gothic 1 Remake — Baza Skrzyń','hub_close':'✕ Zamknij','hub_add_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Dodaj aktualny zamek na mapę','hub_name_ph':'Nazwa skrzyni (np. Chata kowala w Starym Obozie)','hub_desc_ph':'Wskazówka (np. Za zamkniętymi drzwiami na piętrze)','hub_author_ph':'Twój nick (opcjonalnie)','hub_screen_btn':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Dodaj screena skrzyni * (kliknij, aby wybrać z dysku lub wklej Ctrl+V)','hub_screen_ready':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Screen gotowy do wysłania','hub_publish_btn':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Wyślij na mapę','hub_search_ph':'Szukaj skrzyni po nazwie lub opisie...','hub_open_sim':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Otwórz w symulatorze','hub_works':'<img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Działa','hub_verified':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Zweryfikowany','hub_community':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Społeczność','hub_pins':'zapadek','hub_author':'Autor:','hub_on_map':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> Na mapie','my_locks':'<img src="assets/icons/key.png" class="rpg-ico" alt=""> MOJE ZAMKI','no_locks':'Brak zamków – kliknij "➕ Nowy"','add_new':'➕ Nowy',
       'delete':'🗑 Usuń wybrany','export':'💾 Eksportuj','import':'📂 Importuj',
       'no_lock_to_delete':'Nie ma zamka do usunięcia','no_locks_to_delete':'Brak zamków do usunięcia',
-      'no_locks_to_export':'❌ Brak zamków do eksportu','export_success':'✅ Eksport zakończony',
-      'import_success':'✅ Zaimportowano','import_error':'❌ Błąd importu','locks':'zamków',
+      'no_locks_to_export':'❌ Brak zamków do eksportu','export_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Eksport zakończony',
+      'import_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Zaimportowano','import_error':'❌ Błąd importu','locks':'zamków',
       'lock_deleted':'Usunięto zamek','added_lock':'Dodano nowy zamek',
-      'lock_solved_blocked':'🔒 Zamek rozwiązany – nie możesz zmieniać zapadek.',
-      'visualization_locked':'🔒 Zamek rozwiązany – zapadki zablokowane',
+      'lock_solved_blocked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Zamek rozwiązany – nie możesz zmieniać zapadek.',
+      'visualization_locked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Zamek rozwiązany – zapadki zablokowane',
       'legend_lock_info':'BLOKADA ZAPADEK','legend_lock_info_desc':'– po rozwiązaniu zapadki blokują się',
-      'editor_title':'⚙️ EDYTOR ZAMKA','name':'Nazwa:','name_placeholder':'np. Zamek Królewski',
+      'editor_title':'<img src="assets/icons/gear.png" class="rpg-ico" alt=""> EDYTOR ZAMKA','name':'Nazwa:','name_placeholder':'np. Zamek Królewski',
       'description':'Opis:','description_placeholder':'opis...','pin_count':'Zapadki:',
-      'rules':'📜 Reguły','no_rules':'Brak reguł','add_rule':'+ Dodaj regułę',
-      'save_initial':'📌 Zapamiętaj układ startowy','initial_saved':'📌 Zapamiętano układ startowy zamka!','solve':'🔓 Rozwiąż zamek','status':'Stan: Dodaj nowy zamek aby rozpocząć',
+      'rules':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Reguły','no_rules':'Brak reguł','add_rule':'+ Dodaj regułę',
+      'save_initial':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Zapamiętaj układ startowy','initial_saved':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Zapamiętano układ startowy zamka!','solve':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Rozwiąż zamek','status':'Stan: Dodaj nowy zamek aby rozpocząć',
       'legend_title':'Co oznaczają symbole?','legend_same':'ten sam kierunek',
       'legend_same_desc':'– zapadka przesuwa się w tę samą stronę',
       'legend_opposite':'przeciwny kierunek','legend_opposite_desc':'– zapadka przesuwa się w przeciwną stronę',
       'legend_no_rule':'BRAK REGUŁY','legend_no_rule_desc':'– zapadka porusza się TYLKO sama',
       'legend_important':'Ważne:','legend_important_desc':'Jeśli nie chcesz, aby zapadka wpływała na inne – nie dodawaj dla niej reguły.',
-      'stats_title':'📊 Statystyki','stats_moves':'• Najkrótsza liczba ruchów:',
+      'stats_title':'<img src="assets/icons/stats.png" class="rpg-ico" alt=""> Statystyki','stats_moves':'• Najkrótsza liczba ruchów:',
       'stats_rules':'• Liczba reguł:','stats_pins':'• Liczba zapadek:',
       'visualization_title':'▣▣▣ 1. Stan zamka','visualization_empty':'Dodaj zamek aby rozpocząć',
-      'visualization_hint':'💡 Kliknij na otwór aby ustawić bolec','position_label':'Pozycja:',
-      'solution_title':'🔓 Rozwiązanie','solution_empty':'Dodaj zamek i kliknij "Rozwiąż zamek"',
+      'visualization_hint':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Kliknij na otwór aby ustawić bolec','position_label':'Pozycja:',
+      'solution_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Rozwiązanie','solution_empty':'Dodaj zamek i kliknij "Rozwiąż zamek"',
       'solution_click':'Kliknij "Rozwiąż zamek" aby znaleźć rozwiązanie',
-      'solution_found':'✅ Rozwiązanie znalezione!','solution_not_found':'❌ Nie znaleziono rozwiązania!',
+      'solution_found':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Rozwiązanie znalezione!','solution_not_found':'❌ Nie znaleziono rozwiązania!',
       'solution_moves':'ruchów','pin_word':'Zapadka','direction_right':'→','direction_left':'←',
       'sim_first':'⏮ Pierwszy','sim_prev':'◀ Poprzedni','sim_play':'▶ Odtwarzaj',
       'sim_pause':'⏸ Pauza','sim_next':'Następny ▶','sim_last':'Ostatni ⏭',
       'sim_speed':'Prędkość:','sim_step':'Krok:','sim_step_label':'Krok',
       'sim_initial':'Stan początkowy','footer':'Gothic Lock Studio',
       'footer_author':'stworzone przez kesajXIII','footer_rights':'Wszelkie prawa zastrzeżone',
-      'all_bolts_at_position':'✅ WSZYSTKIE BOLCE NA POZYCJI 4! Kliknij "Rozwiąż zamek" aby zablokować! 🎉',
-      'legend_hub_title':'MAPA SPOŁECZNOŚCI','legend_hub_desc':'– przeglądaj skrzynie innych graczy i dodawaj własne ze screenem','tutorial_step7_title':'🗺️ Mapa Gothic 1 Remake','tutorial_step7_desc':'Szukasz gotowego rozwiązania skrzyni z gry lub chcesz pomóc innym? Otwórz <strong>Mapę & Hub</strong>, aby wyszukać skrzynię ze screenem albo dodać własny układ (<strong>📌 Zapamiętaj układ startowy</strong> → zaznacz punkt na mapie → wklej screena <code>Ctrl+V</code> i wyślij!).','hub_panel_title':'🗺️ MAPA GOTHIC 1 REMAKE','hub_stat_total':'Skrzynie na mapie:','hub_stat_latest':'Ostatnio dodana:','hub_stat_author':'Dodał(a):','hub_minimap_cta':'🔍 Kliknij, aby otworzyć mapę','hub_info_1':'📍 <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.','hub_info_2':'📤 <strong>Dodaj swój zamek:</strong> Ustaw zapadki → kliknij <code>📌 Zapamiętaj układ startowy</code> → otwórz mapę, zaznacz punkt, wklej screena (<code>Ctrl+V</code>) i wyślij!','hub_info_3':'✅ <strong>Weryfikacja:</strong> Zamki z 5 głosami <code>👍 Działa</code> otrzymują status zweryfikowanego.','tutorial_title':'📖 JAK TO DZIAŁA',
-      'tutorial_step1_title':'🎯 Cel: wszystkie bolce na pozycji 4',
+      'all_bolts_at_position':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> WSZYSTKIE BOLCE NA POZYCJI 4! Kliknij "Rozwiąż zamek" aby zablokować! 🎉',
+      'legend_hub_title':'MAPA SPOŁECZNOŚCI','legend_hub_desc':'– przeglądaj skrzynie innych graczy i dodawaj własne ze screenem','tutorial_step7_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Mapa Gothic 1 Remake','tutorial_step7_desc':'Szukasz gotowego rozwiązania skrzyni z gry lub chcesz pomóc innym? Otwórz <strong>Mapę & Hub</strong>, aby wyszukać skrzynię ze screenem albo dodać własny układ (<strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Zapamiętaj układ startowy</strong> → zaznacz punkt na mapie → wklej screena <code>Ctrl+V</code> i wyślij!).','hub_panel_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> MAPA GOTHIC 1 REMAKE','hub_stat_total':'Skrzynie na mapie:','hub_stat_latest':'Ostatnio dodana:','hub_stat_author':'Dodał(a):','hub_minimap_cta':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Kliknij, aby otworzyć mapę','hub_info_1':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> <strong>Szukaj skrzyń:</strong> Wpisz nazwę lokacji lub kliknij skrzynię na liście, aby przybliżyć ją na mapie i zobaczyć screena z gry.','hub_info_2':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> <strong>Dodaj swój zamek:</strong> Ustaw zapadki oraz reguły → kliknij <strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Zapamiętaj układ startowy</strong> → otwórz mapę, <img src="assets/icons/flag.png" class="rpg-ico" alt=""> wbij proporzec, dodaj screena (z dysku lub <code>Ctrl+V</code>) i wyślij!','hub_info_3':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> <strong>Weryfikacja:</strong> Zamki z 5 głosami <code><img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Działa</code> otrzymują status zweryfikowanego.','tutorial_title':'<img src="assets/icons/book.png" class="rpg-ico" alt=""> JAK TO DZIAŁA',
+      'tutorial_step1_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> Cel: wszystkie bolce na pozycji 4',
       'tutorial_step1_desc':'Przesuń każdą zapadkę tak, aby <strong>złoty bolec</strong> znalazł się w <strong>środkowym otworze (4)</strong>.',
-      'tutorial_step2_title':'🖱️ Jak ustawić stan początkowy zapadek',
+      'tutorial_step2_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> Jak ustawić stan początkowy zapadek',
       'tutorial_step2_desc':'Kliknij na <strong>dowolny otwór</strong> (1-7) na wybranej zapadce, aby ustawić bolec na tej pozycji. To określa początkowy układ zamka.',
-      'tutorial_step3_title':'🎨 Wizualne wskazówki',
+      'tutorial_step3_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> Wizualne wskazówki',
       'tutorial_legend_gold':'Bolec na pozycji 1-3 lub 5-7',
-      'tutorial_legend_green':'Bolec na pozycji 4 ✅',
+      'tutorial_legend_green':'Bolec na pozycji 4 <img src="assets/icons/check.png" class="rpg-ico" alt="">',
       'tutorial_legend_dark':'Pusty otwór',
-      'tutorial_step4_title':'🔗 Reguły (+ i -)',
+      'tutorial_step4_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Reguły (+ i -)',
       'tutorial_step4_desc':'<code>+</code> = przesuwa powiązaną zapadkę w <strong>tę samą</strong> stronę<br><code>-</code> = przesuwa powiązaną zapadkę w <strong>przeciwną</strong> stronę',
-      'tutorial_step5_title':'🔓 Rozwiązanie',
+      'tutorial_step5_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Rozwiązanie',
       'tutorial_step5_desc':'Kliknij <strong>"Rozwiąż zamek"</strong> aby znaleźć optymalną sekwencję ruchów. Użyj przycisków <strong>▶ Odtwarzaj</strong> aby zobaczyć krok po kroku.',
-      'tutorial_step6_title':'⚡ Przykład: przesuwanie zapadki',
+      'tutorial_step6_title':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Przykład: przesuwanie zapadki',
       'tutorial_demo_hint':'Kliknij na otwór 4 → bolec zmienia kolor na <span style="color:#6aaa4a;">ZIELONY</span>!',
-      'themes_title':'🎨 MOTYWY',
+      'themes_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> MOTYWY',
       'theme_changed':'Zmieniono motyw na: ',
       'preview_label':'Zapadka',
       'theme_classic':'Klasyczny Gothic',
@@ -3030,54 +3636,54 @@
       'theme_magic':'Magiczny Błękit'
     },
     'en': { 
-      'hub_btn':'🗺️ Gothic 1 Remake Map','hub_title':'🗺️ Gothic 1 Remake Map — Chest Database','hub_close':'✕ Close','hub_add_title':'📤 Add current lock to map','hub_name_ph':'Chest name (e.g. Blacksmith hut in Old Camp)','hub_desc_ph':'Hint (e.g. Behind locked door upstairs)','hub_author_ph':'Your nickname (optional)','hub_screen_btn':'📸 Add chest screenshot * (required – file or Ctrl+V)','hub_screen_ready':'✅ Screenshot ready to upload','hub_publish_btn':'🚀 Publish to map','hub_search_ph':'🔍 Search chests by name or hint...','hub_open_sim':'🔓 Open in simulator','hub_works':'👍 Works','hub_verified':'✅ Verified','hub_community':'🆕 Community','hub_pins':'pins','hub_author':'Author:','hub_on_map':'📍 On map','my_locks':'🗝️ MY LOCKS','no_locks':'No locks – click "➕ New"','add_new':'➕ New',
+      'hub_btn':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Gothic 1 Remake Map','hub_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Gothic 1 Remake Map — Chest Database','hub_close':'✕ Close','hub_add_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Add current lock to map','hub_name_ph':'Chest name (e.g. Blacksmith hut in Old Camp)','hub_desc_ph':'Hint (e.g. Behind locked door upstairs)','hub_author_ph':'Your nickname (optional)','hub_screen_btn':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Add chest screenshot * (click to browse file or paste Ctrl+V)','hub_screen_ready':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Screenshot ready to upload','hub_publish_btn':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Publish to map','hub_search_ph':'Search chests by name or hint...','hub_open_sim':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Open in simulator','hub_works':'<img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Works','hub_verified':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Verified','hub_community':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Community','hub_pins':'pins','hub_author':'Author:','hub_on_map':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> On map','my_locks':'<img src="assets/icons/key.png" class="rpg-ico" alt=""> MY LOCKS','no_locks':'No locks – click "➕ New"','add_new':'➕ New',
       'delete':'🗑 Delete','export':'💾 Export','import':'📂 Import',
       'no_lock_to_delete':'No lock to delete','no_locks_to_delete':'No locks to delete',
-      'no_locks_to_export':'❌ No locks to export','export_success':'✅ Export completed',
-      'import_success':'✅ Imported','import_error':'❌ Import error','locks':'locks',
+      'no_locks_to_export':'❌ No locks to export','export_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Export completed',
+      'import_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Imported','import_error':'❌ Import error','locks':'locks',
       'lock_deleted':'Lock deleted','added_lock':'New lock added',
-      'lock_solved_blocked':'🔒 Lock solved – you cannot change pins.',
-      'visualization_locked':'🔒 Lock solved – pins locked',
+      'lock_solved_blocked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Lock solved – you cannot change pins.',
+      'visualization_locked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Lock solved – pins locked',
       'legend_lock_info':'PIN LOCK','legend_lock_info_desc':'– after solving, pins lock',
-      'editor_title':'⚙️ LOCK EDITOR','name':'Name:','name_placeholder':'e.g. Royal Lock',
+      'editor_title':'<img src="assets/icons/gear.png" class="rpg-ico" alt=""> LOCK EDITOR','name':'Name:','name_placeholder':'e.g. Royal Lock',
       'description':'Description:','description_placeholder':'description...','pin_count':'Pins:',
-      'rules':'📜 Rules','no_rules':'No rules','add_rule':'+ Add rule',
-      'save_initial':'📌 Save initial state','initial_saved':'📌 Initial lock state saved!','solve':'🔓 Solve lock','status':'Status: Add a new lock to start',
+      'rules':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Rules','no_rules':'No rules','add_rule':'+ Add rule',
+      'save_initial':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Save initial state','initial_saved':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Initial lock state saved!','solve':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Solve lock','status':'Status: Add a new lock to start',
       'legend_title':'What do symbols mean?','legend_same':'same direction',
       'legend_same_desc':'– pin moves same direction','legend_opposite':'opposite direction',
       'legend_opposite_desc':'– pin moves opposite direction','legend_no_rule':'NO RULE',
       'legend_no_rule_desc':'– pin moves ONLY by itself','legend_important':'Important:',
       'legend_important_desc':"If you don't want the pin to affect others – do not add a rule for it.",
-      'stats_title':'📊 Statistics','stats_moves':'• Shortest moves:',
+      'stats_title':'<img src="assets/icons/stats.png" class="rpg-ico" alt=""> Statistics','stats_moves':'• Shortest moves:',
       'stats_rules':'• Number of rules:','stats_pins':'• Number of pins:',
       'visualization_title':'▣▣▣ 1. Lock state','visualization_empty':'Add a lock to start',
-      'visualization_hint':'💡 Click on a hole to set the bolt','position_label':'Position:',
-      'solution_title':'🔓 Solution','solution_empty':'Add a lock and click "Solve lock"',
+      'visualization_hint':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Click on a hole to set the bolt','position_label':'Position:',
+      'solution_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Solution','solution_empty':'Add a lock and click "Solve lock"',
       'solution_click':'Click "Solve lock" to find a solution',
-      'solution_found':'✅ Solution found!','solution_not_found':'❌ No solution found!',
+      'solution_found':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Solution found!','solution_not_found':'❌ No solution found!',
       'solution_moves':'moves','pin_word':'Pin','direction_right':'→','direction_left':'←',
       'sim_first':'⏮ First','sim_prev':'◀ Previous','sim_play':'▶ Play',
       'sim_pause':'⏸ Pause','sim_next':'Next ▶','sim_last':'Last ⏭',
       'sim_speed':'Speed:','sim_step':'Step:','sim_step_label':'Step',
       'sim_initial':'Initial state','footer':'Gothic Lock Studio',
       'footer_author':'created by kesajXIII','footer_rights':'All rights reserved',
-      'all_bolts_at_position':'✅ ALL BOLTS AT POSITION 4! Click "Solve lock" to lock! 🎉',
-      'legend_hub_title':'COMMUNITY MAP','legend_hub_desc':'– browse chests from other players and share your own with a screenshot','tutorial_step7_title':'🗺️ Map & Community Hub','tutorial_step7_desc':'Looking for a chest solution from the game or want to help others? Open <strong>Map & Hub</strong> to search chests with screenshots or publish your own (<strong>📌 Save initial state</strong> → mark spot on map → paste screenshot <code>Ctrl+V</code> & publish!).','hub_panel_title':'🗺️ GOTHIC 1 REMAKE MAP','hub_stat_total':'Chests on map:','hub_stat_latest':'Recently added:','hub_stat_author':'Added by:','hub_minimap_cta':'🔍 Click to open interactive map','hub_info_1':'📍 <strong>Find chests:</strong> Search by location name or click a chest on the list to zoom in on the map and view its in-game screenshot.','hub_info_2':'📤 <strong>Share your lock:</strong> Set pins → click <code>📌 Save initial state</code> → open map, pick location, paste screenshot (<code>Ctrl+V</code>) & publish!','hub_info_3':'✅ <strong>Verification:</strong> Locks with 5 <code>👍 Works</code> votes get automatically verified.','tutorial_title':'📖 HOW IT WORKS',
-      'tutorial_step1_title':'🎯 Goal: all bolts at position 4',
+      'all_bolts_at_position':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> ALL BOLTS AT POSITION 4! Click "Solve lock" to lock! 🎉',
+      'legend_hub_title':'COMMUNITY MAP','legend_hub_desc':'– browse chests from other players and share your own with a screenshot','tutorial_step7_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Map & Community Hub','tutorial_step7_desc':'Looking for a chest solution from the game or want to help others? Open <strong>Map & Hub</strong> to search chests with screenshots or publish your own (<strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Save initial state</strong> → mark spot on map → paste screenshot <code>Ctrl+V</code> & publish!).','hub_panel_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> GOTHIC 1 REMAKE MAP','hub_stat_total':'Chests on map:','hub_stat_latest':'Recently added:','hub_stat_author':'Added by:','hub_minimap_cta':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Click to open interactive map','hub_info_1':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> <strong>Find chests:</strong> Search by location name or click a chest on the list to zoom in on the map and view its in-game screenshot.','hub_info_2':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> <strong>Share your lock:</strong> Set pins & rules → click <strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Save initial state</strong> → open map, <img src="assets/icons/flag.png" class="rpg-ico" alt=""> place banner, add screenshot (file or <code>Ctrl+V</code>) & publish!','hub_info_3':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> <strong>Verification:</strong> Locks with 5 <code><img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Works</code> votes get automatically verified.','tutorial_title':'<img src="assets/icons/book.png" class="rpg-ico" alt=""> HOW IT WORKS',
+      'tutorial_step1_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> Goal: all bolts at position 4',
       'tutorial_step1_desc':'Move each pin so that the <strong>golden bolt</strong> is in the <strong>center hole (4)</strong>.',
-      'tutorial_step2_title':'🖱️ How to set initial pin state',
+      'tutorial_step2_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> How to set initial pin state',
       'tutorial_step2_desc':'Click on <strong>any hole</strong> (1-7) on the selected pin to place the bolt at that position. This sets the initial configuration of the lock.',
-      'tutorial_step3_title':'🎨 Visual indicators',
+      'tutorial_step3_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> Visual indicators',
       'tutorial_legend_gold':'Bolt at position 1-3 or 5-7',
-      'tutorial_legend_green':'Bolt at position 4 ✅',
+      'tutorial_legend_green':'Bolt at position 4 <img src="assets/icons/check.png" class="rpg-ico" alt="">',
       'tutorial_legend_dark':'Empty hole',
-      'tutorial_step4_title':'🔗 Rules (+ and -)',
+      'tutorial_step4_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Rules (+ and -)',
       'tutorial_step4_desc':'<code>+</code> = moves the linked pin in the <strong>same</strong> direction<br><code>-</code> = moves the linked pin in the <strong>opposite</strong> direction',
-      'tutorial_step5_title':'🔓 Solution',
+      'tutorial_step5_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Solution',
       'tutorial_step5_desc':'Click <strong>"Solve lock"</strong> to find the optimal sequence of moves. Use the <strong>▶ Play</strong> button to watch it step by step.',
-      'tutorial_step6_title':'⚡ Example: moving a pin',
+      'tutorial_step6_title':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Example: moving a pin',
       'tutorial_demo_hint':'Click on hole 4 → the bolt turns <span style="color:#6aaa4a;">GREEN</span>!',
-      'themes_title':'🎨 THEMES',
+      'themes_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> THEMES',
       'theme_changed':'Theme changed to: ',
       'preview_label':'Pin',
       'theme_classic':'Classic Gothic',
@@ -3088,30 +3694,30 @@
       'theme_magic':'Magic Blue'
     },
     'de': { 
-      'hub_btn':'🗺️ Gothic 1 Remake Karte','hub_title':'🗺️ Gothic 1 Remake Karte — Truhen-Datenbank','hub_close':'✕ Schließen','hub_add_title':'📤 Aktuelles Schloss zur Karte hinzufügen','hub_name_ph':'Truhenname (z.B. Schmiedehütte im Alten Lager)','hub_desc_ph':'Hinweis (z.B. Hinter verschlossener Tür oben)','hub_author_ph':'Dein Nickname (optional)','hub_screen_btn':'📸 Truhen-Screenshot hinzufügen * (erforderlich – Datei oder Strg+V)','hub_screen_ready':'✅ Screenshot bereit zum Hochladen','hub_publish_btn':'🚀 Auf Karte veröffentlichen','hub_search_ph':'🔍 Truhen nach Name oder Hinweis suchen...','hub_open_sim':'🔓 Im Simulator öffnen','hub_works':'👍 Funktioniert','hub_verified':'✅ Verifiziert','hub_community':'🆕 Community','hub_pins':'Stifte','hub_author':'Autor:','hub_on_map':'📍 Auf Karte','my_locks':'🗝️ MEINE SCHLÖSSER','no_locks':'Keine Schlösser – klicke "➕ Neu"','add_new':'➕ Neu',
+      'hub_btn':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Gothic 1 Remake Karte','hub_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Gothic 1 Remake Karte — Truhen-Datenbank','hub_close':'✕ Schließen','hub_add_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Aktuelles Schloss zur Karte hinzufügen','hub_name_ph':'Truhenname (z.B. Schmiedehütte im Alten Lager)','hub_desc_ph':'Hinweis (z.B. Hinter verschlossener Tür oben)','hub_author_ph':'Dein Nickname (optional)','hub_screen_btn':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Truhen-Screenshot hinzufügen * (klicken zum Auswählen oder einfügen Strg+V)','hub_screen_ready':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Screenshot bereit zum Hochladen','hub_publish_btn':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Auf Karte veröffentlichen','hub_search_ph':'Truhen nach Name oder Hinweis suchen...','hub_open_sim':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Im Simulator öffnen','hub_works':'<img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Funktioniert','hub_verified':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Verifiziert','hub_community':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Community','hub_pins':'Stifte','hub_author':'Autor:','hub_on_map':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> Auf Karte','my_locks':'<img src="assets/icons/key.png" class="rpg-ico" alt=""> MEINE SCHLÖSSER','no_locks':'Keine Schlösser – klicke "➕ Neu"','add_new':'➕ Neu',
       'delete':'🗑 Löschen','export':'💾 Exportieren','import':'📂 Importieren',
       'no_lock_to_delete':'Kein Schloss zum Löschen','no_locks_to_delete':'Keine Schlösser zum Löschen',
-      'no_locks_to_export':'❌ Keine Schlösser zum Export','export_success':'✅ Export abgeschlossen',
-      'import_success':'✅ Importiert','import_error':'❌ Importfehler','locks':'Schlösser',
+      'no_locks_to_export':'❌ Keine Schlösser zum Export','export_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Export abgeschlossen',
+      'import_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Importiert','import_error':'❌ Importfehler','locks':'Schlösser',
       'lock_deleted':'Schloss gelöscht','added_lock':'Neues Schloss hinzugefügt',
-      'lock_solved_blocked':'🔒 Schloss gelöst – du kannst die Stifte nicht ändern.',
-      'visualization_locked':'🔒 Schloss gelöst – Stifte gesperrt',
+      'lock_solved_blocked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Schloss gelöst – du kannst die Stifte nicht ändern.',
+      'visualization_locked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Schloss gelöst – Stifte gesperrt',
       'legend_lock_info':'STIFT-SPERRE','legend_lock_info_desc':'– nach dem Lösen werden die Stifte gesperrt',
-      'editor_title':'⚙️ SCHLOSS-EDITOR','name':'Name:','name_placeholder':'z.B. Königsschloss',
+      'editor_title':'<img src="assets/icons/gear.png" class="rpg-ico" alt=""> SCHLOSS-EDITOR','name':'Name:','name_placeholder':'z.B. Königsschloss',
       'description':'Beschreibung:','description_placeholder':'Beschreibung...','pin_count':'Stifte:',
-      'rules':'📜 Regeln','no_rules':'Keine Regeln','add_rule':'+ Regel hinzufügen',
-      'save_initial':'📌 Startposition merken','initial_saved':'📌 Startposition gespeichert!','solve':'🔓 Schloss lösen','status':'Status: Füge ein neues Schloss hinzu',
+      'rules':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Regeln','no_rules':'Keine Regeln','add_rule':'+ Regel hinzufügen',
+      'save_initial':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Startposition merken','initial_saved':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Startposition gespeichert!','solve':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Schloss lösen','status':'Status: Füge ein neues Schloss hinzu',
       'legend_title':'Was bedeuten die Symbole?','legend_same':'gleiche Richtung',
       'legend_same_desc':'– Stift bewegt sich gleiche Richtung','legend_opposite':'entgegengesetzte Richtung',
       'legend_opposite_desc':'– Stift bewegt sich entgegengesetzt','legend_no_rule':'KEINE REGEL',
       'legend_no_rule_desc':'– Stift bewegt sich NUR selbst','legend_important':'Wichtig:',
       'legend_important_desc':'Wenn du nicht möchtest, dass der Stift andere beeinflusst – füge keine Regel hinzu.',
-      'stats_title':'📊 Statistiken','stats_moves':'• Kürzeste Züge:',
+      'stats_title':'<img src="assets/icons/stats.png" class="rpg-ico" alt=""> Statistiken','stats_moves':'• Kürzeste Züge:',
       'stats_rules':'• Anzahl Regeln:','stats_pins':'• Anzahl Stifte:',
       'visualization_title':'▣▣▣ 1. Schlosszustand','visualization_empty':'Schloss hinzufügen',
-      'visualization_hint':'💡 Klicke auf ein Loch, um den Bolzen zu setzen','position_label':'Position:',
-      'solution_title':'🔓 Lösung','solution_empty':'Schloss hinzufügen und "Schloss lösen" klicken',
-      'solution_click':'Klicke "Schloss lösen"','solution_found':'✅ Lösung gefunden!',
+      'visualization_hint':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Klicke auf ein Loch, um den Bolzen zu setzen','position_label':'Position:',
+      'solution_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Lösung','solution_empty':'Schloss hinzufügen und "Schloss lösen" klicken',
+      'solution_click':'Klicke "Schloss lösen"','solution_found':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Lösung gefunden!',
       'solution_not_found':'❌ Keine Lösung!','solution_moves':'Züge','pin_word':'Stift',
       'direction_right':'→','direction_left':'←','sim_first':'⏮ Erste',
       'sim_prev':'◀ Vorherige','sim_play':'▶ Abspielen','sim_pause':'⏸ Pause',
@@ -3119,23 +3725,23 @@
       'sim_step':'Schritt:','sim_step_label':'Schritt','sim_initial':'Anfangszustand',
       'footer':'Gothic Lock Studio','footer_author':'erstellt von kesajXIII',
       'footer_rights':'Alle Rechte vorbehalten',
-      'all_bolts_at_position':'✅ ALLE BOLZEN AUF POSITION 4! Klicke "Schloss lösen" um zu sperren! 🎉',
-      'legend_hub_title':'COMMUNITY-KARTE','legend_hub_desc':'– durchsuche Truhen anderer Spieler und teile eigene mit Screenshot','tutorial_step7_title':'🗺️ Karte & Community-Hub','tutorial_step7_desc':'Suchst du eine Truhenlösung aus dem Spiel oder möchtest anderen helfen? Öffne <strong>Karte & Hub</strong>, um Truhen mit Screenshots zu suchen oder eigene zu teilen (<strong>📌 Startposition merken</strong> → Punkt auf Karte wählen → Screenshot einfügen <code>Strg+V</code> & senden!).','hub_panel_title':'🗺️ GOTHIC 1 REMAKE KARTE','hub_stat_total':'Truhen auf der Karte:','hub_stat_latest':'Zuletzt hinzugefügt:','hub_stat_author':'Hinzugefügt von:','hub_minimap_cta':'🔍 Klicken, um die Karte zu öffnen','hub_info_1':'📍 <strong>Truhen finden:</strong> Suche nach Ortsnamen oder klicke auf eine Truhe in der Liste, um auf der Karte heranzuzoomen und den Screenshot zu sehen.','hub_info_2':'📤 <strong>Schloss teilen:</strong> Stifte einstellen → <code>📌 Startposition merken</code> klicken → Karte öffnen, Punkt wählen, Screenshot einfügen (<code>Strg+V</code>) & senden!','hub_info_3':'✅ <strong>Verifizierung:</strong> Schlösser mit 5 <code>👍 Funktioniert</code>-Stimmen werden automatisch verifiziert.','tutorial_title':'📖 WIE ES FUNKTIONIERT',
-      'tutorial_step1_title':'🎯 Ziel: alle Bolzen auf Position 4',
+      'all_bolts_at_position':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> ALLE BOLZEN AUF POSITION 4! Klicke "Schloss lösen" um zu sperren! 🎉',
+      'legend_hub_title':'COMMUNITY-KARTE','legend_hub_desc':'– durchsuche Truhen anderer Spieler und teile eigene mit Screenshot','tutorial_step7_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Karte & Community-Hub','tutorial_step7_desc':'Suchst du eine Truhenlösung aus dem Spiel oder möchtest anderen helfen? Öffne <strong>Karte & Hub</strong>, um Truhen mit Screenshots zu suchen oder eigene zu teilen (<strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Startposition merken</strong> → Punkt auf Karte wählen → Screenshot einfügen <code>Strg+V</code> & senden!).','hub_panel_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> GOTHIC 1 REMAKE KARTE','hub_stat_total':'Truhen auf der Karte:','hub_stat_latest':'Zuletzt hinzugefügt:','hub_stat_author':'Hinzugefügt von:','hub_minimap_cta':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Klicken, um die Karte zu öffnen','hub_info_1':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> <strong>Truhen finden:</strong> Suche nach Ortsnamen oder klicke auf eine Truhe in der Liste, um auf der Karte heranzuzoomen und den Screenshot zu sehen.','hub_info_2':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> <strong>Schloss teilen:</strong> Stifte & Regeln einstellen → <strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Startposition merken</strong> klicken → Karte öffnen, <img src="assets/icons/flag.png" class="rpg-ico" alt=""> Banner setzen, Screenshot hinzufügen (Datei oder <code>Strg+V</code>) & senden!','hub_info_3':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> <strong>Verifizierung:</strong> Schlösser mit 5 <code><img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Funktioniert</code>-Stimmen werden automatisch verifiziert.','tutorial_title':'<img src="assets/icons/book.png" class="rpg-ico" alt=""> WIE ES FUNKTIONIERT',
+      'tutorial_step1_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> Ziel: alle Bolzen auf Position 4',
       'tutorial_step1_desc':'Bewege jeden Stift so, dass der <strong>goldene Bolzen</strong> im <strong>mittleren Loch (4)</strong> ist.',
-      'tutorial_step2_title':'🖱️ So stellst du den Anfangsstatus der Stifte ein',
+      'tutorial_step2_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> So stellst du den Anfangsstatus der Stifte ein',
       'tutorial_step2_desc':'Klicke auf <strong>ein beliebiges Loch</strong> (1-7) auf dem ausgewählten Stift, um den Bolzen an diese Position zu setzen. Das legt die Anfangskonfiguration des Schlosses fest.',
-      'tutorial_step3_title':'🎨 Visuelle Hinweise',
+      'tutorial_step3_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> Visuelle Hinweise',
       'tutorial_legend_gold':'Bolzen auf Position 1-3 oder 5-7',
-      'tutorial_legend_green':'Bolzen auf Position 4 ✅',
+      'tutorial_legend_green':'Bolzen auf Position 4 <img src="assets/icons/check.png" class="rpg-ico" alt="">',
       'tutorial_legend_dark':'Leeres Loch',
-      'tutorial_step4_title':'🔗 Regeln (+ und -)',
+      'tutorial_step4_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Regeln (+ und -)',
       'tutorial_step4_desc':'<code>+</code> = bewegt den verbundenen Stift in die <strong>gleiche</strong> Richtung<br><code>-</code> = bewegt den verbundenen Stift in die <strong>gegenüberliegende</strong> Richtung',
-      'tutorial_step5_title':'🔓 Lösung',
+      'tutorial_step5_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Lösung',
       'tutorial_step5_desc':'Klicke auf <strong>"Schloss lösen"</strong> um die optimale Zugfolge zu finden. Verwende den <strong>▶ Abspielen</strong> Button, um es Schritt für Schritt anzusehen.',
-      'tutorial_step6_title':'⚡ Beispiel: Stift bewegen',
+      'tutorial_step6_title':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Beispiel: Stift bewegen',
       'tutorial_demo_hint':'Klicke auf Loch 4 → der Bolzen wird <span style="color:#6aaa4a;">GRÜN</span>!',
-      'themes_title':'🎨 THEMEN',
+      'themes_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> THEMEN',
       'theme_changed':'Thema geändert zu: ',
       'preview_label':'Stift',
       'theme_classic':'Klassisches Gothic',
@@ -3146,30 +3752,30 @@
       'theme_magic':'Magisches Blau'
     },
     'ru': { 
-      'hub_btn':'🗺️ Карта Gothic 1 Remake','hub_title':'🗺️ Карта Gothic 1 Remake — База сундуков','hub_close':'✕ Закрыть','hub_add_title':'📤 Добавить текущий замок на карту','hub_name_ph':'Название сундука (напр. Хижина кузнеца)','hub_desc_ph':'Подсказка (напр. За закрытой дверью наверх)','hub_author_ph':'Ваш ник (необязательно)','hub_screen_btn':'📸 Добавить скриншот сундука * (обязательно – файл или Ctrl+V)','hub_screen_ready':'✅ Скриншот готов к отправке','hub_publish_btn':'🚀 Отправить на карту','hub_search_ph':'🔍 Поиск сундука по названию или описанию...','hub_open_sim':'🔓 Открыть в симуляторе','hub_works':'👍 Работает','hub_verified':'✅ Проверено','hub_community':'🆕 Сообщество','hub_pins':'пинов','hub_author':'Автор:','hub_on_map':'📍 На карте','my_locks':'🗝️ МОИ ЗАМКИ','no_locks':'Нет замков – нажмите "➕ Новый"','add_new':'➕ Новый',
+      'hub_btn':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Карта Gothic 1 Remake','hub_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Карта Gothic 1 Remake — База сундуков','hub_close':'✕ Закрыть','hub_add_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Добавить текущий замок на карту','hub_name_ph':'Название сундука (напр. Хижина кузнеца)','hub_desc_ph':'Подсказка (напр. За закрытой дверью наверх)','hub_author_ph':'Ваш ник (необязательно)','hub_screen_btn':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Добавить скриншот сундука * (нажмите для выбора файла или вставьте Ctrl+V)','hub_screen_ready':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Скриншот готов к отправке','hub_publish_btn':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Отправить на карту','hub_search_ph':'Поиск сундука по названию или описанию...','hub_open_sim':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Открыть в симуляторе','hub_works':'<img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Работает','hub_verified':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Проверено','hub_community':'<img src="assets/icons/new.png" class="rpg-ico" alt=""> Сообщество','hub_pins':'пинов','hub_author':'Автор:','hub_on_map':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> На карте','my_locks':'<img src="assets/icons/key.png" class="rpg-ico" alt=""> МОИ ЗАМКИ','no_locks':'Нет замков – нажмите "➕ Новый"','add_new':'➕ Новый',
       'delete':'🗑 Удалить','export':'💾 Экспорт','import':'📂 Импорт',
       'no_lock_to_delete':'Нет замка для удаления','no_locks_to_delete':'Нет замков для удаления',
-      'no_locks_to_export':'❌ Нет замков для экспорта','export_success':'✅ Экспорт завершен',
-      'import_success':'✅ Импортировано','import_error':'❌ Ошибка импорта','locks':'замков',
+      'no_locks_to_export':'❌ Нет замков для экспорта','export_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Экспорт завершен',
+      'import_success':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Импортировано','import_error':'❌ Ошибка импорта','locks':'замков',
       'lock_deleted':'Замок удален','added_lock':'Новый замок добавлен',
-      'lock_solved_blocked':'🔒 Замок решен – вы не можете менять пины.',
-      'visualization_locked':'🔒 Замок решен – пины заблокированы',
+      'lock_solved_blocked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Замок решен – вы не можете менять пины.',
+      'visualization_locked':'<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Замок решен – пины заблокированы',
       'legend_lock_info':'БЛОКИРОВКА ПИНОВ','legend_lock_info_desc':'– после решения пины блокируются',
-      'editor_title':'⚙️ РЕДАКТОР ЗАМКА','name':'Название:','name_placeholder':'например, Королевский замок',
+      'editor_title':'<img src="assets/icons/gear.png" class="rpg-ico" alt=""> РЕДАКТОР ЗАМКА','name':'Название:','name_placeholder':'например, Королевский замок',
       'description':'Описание:','description_placeholder':'описание...','pin_count':'Пины:',
-      'rules':'📜 Правила','no_rules':'Нет правил','add_rule':'+ Добавить правило',
-      'save_initial':'📌 Запомнить начальную позицию','initial_saved':'📌 Начальная позиция сохранена!','solve':'🔓 Решить замок','status':'Состояние: Добавьте новый замок',
+      'rules':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Правила','no_rules':'Нет правил','add_rule':'+ Добавить правило',
+      'save_initial':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Запомнить начальную позицию','initial_saved':'<img src="assets/icons/save.png" class="rpg-ico" alt=""> Начальная позиция сохранена!','solve':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Решить замок','status':'Состояние: Добавьте новый замок',
       'legend_title':'Что означают символы?','legend_same':'то же направление',
       'legend_same_desc':'– пин движется в том же направлении','legend_opposite':'противоположное направление',
       'legend_opposite_desc':'– пин движется в противоположном направлении','legend_no_rule':'НЕТ ПРАВИЛА',
       'legend_no_rule_desc':'– пин движется ТОЛЬКО сам','legend_important':'Важно:',
       'legend_important_desc':'Если вы не хотите, чтобы пин влиял на другие – не добавляйте для него правило.',
-      'stats_title':'📊 Статистика','stats_moves':'• Наименьшее количество ходов:',
+      'stats_title':'<img src="assets/icons/stats.png" class="rpg-ico" alt=""> Статистика','stats_moves':'• Наименьшее количество ходов:',
       'stats_rules':'• Количество правил:','stats_pins':'• Количество пинов:',
       'visualization_title':'▣▣▣ 1. Состояние замка','visualization_empty':'Добавьте замок',
-      'visualization_hint':'💡 Нажмите на отверстие, чтобы установить болт','position_label':'Позиция:',
-      'solution_title':'🔓 Решение','solution_empty':'Добавьте замок и нажмите "Решить замок"',
-      'solution_click':'Нажмите "Решить замок"','solution_found':'✅ Решение найдено!',
+      'visualization_hint':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Нажмите на отверстие, чтобы установить болт','position_label':'Позиция:',
+      'solution_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Решение','solution_empty':'Добавьте замок и нажмите "Решить замок"',
+      'solution_click':'Нажмите "Решить замок"','solution_found':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> Решение найдено!',
       'solution_not_found':'❌ Решение не найдено!','solution_moves':'ходов','pin_word':'Пин',
       'direction_right':'→','direction_left':'←','sim_first':'⏮ Первый',
       'sim_prev':'◀ Предыдущий','sim_play':'▶ Воспроизвести','sim_pause':'⏸ Пауза',
@@ -3177,23 +3783,23 @@
       'sim_step':'Шаг:','sim_step_label':'Шаг','sim_initial':'Начальное состояние',
       'footer':'Gothic Lock Studio','footer_author':'создано kesajXIII',
       'footer_rights':'Все права защищены',
-      'all_bolts_at_position':'✅ ВСЕ БОЛТЫ НА ПОЗИЦИИ 4! Нажмите "Решить замок" чтобы заблокировать! 🎉',
-      'legend_hub_title':'КАРТА СООБЩЕСТВА','legend_hub_desc':'– ищите сундуки других игроков и делитесь своими со скриншотом','tutorial_step7_title':'🗺️ Карта и Хаб Сообщества','tutorial_step7_desc':'Ищете готовое решение сундука из игры или хотите помочь другим? Откройте <strong>Карту и Хаб</strong>, чтобы найти сундук со скриншотом или добавить свой (<strong>📌 Запомнить начальную позицию</strong> → выберите точку на карте → вставьте скриншот <code>Ctrl+V</code> и отправьте!).','hub_panel_title':'🗺️ КАРТА GOTHIC 1 REMAKE','hub_stat_total':'Сундуков на карте:','hub_stat_latest':'Недавно добавлен:','hub_stat_author':'Добавил(а):','hub_minimap_cta':'🔍 Нажмите, чтобы открыть карту','hub_info_1':'📍 <strong>Поиск сундуков:</strong> Введите название локации или нажмите на сундук в списке, чтобы приблизить его на карте и увидеть скриншот из игры.','hub_info_2':'📤 <strong>Добавить замок:</strong> Выставьте пины → нажмите <code>📌 Запомнить начальную позицию</code> → откройте карту, укажите точку, вставьте скриншот (<code>Ctrl+V</code>) и отправьте!','hub_info_3':'✅ <strong>Проверка:</strong> Замки с 5 голосами <code>👍 Работает</code> автоматически получают статус проверенных.','tutorial_title':'📖 КАК ЭТО РАБОТАЕТ',
-      'tutorial_step1_title':'🎯 Цель: все болты на позиции 4',
+      'all_bolts_at_position':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> ВСЕ БОЛТЫ НА ПОЗИЦИИ 4! Нажмите "Решить замок" чтобы заблокировать! 🎉',
+      'legend_hub_title':'КАРТА СООБЩЕСТВА','legend_hub_desc':'– ищите сундуки других игроков и делитесь своими со скриншотом','tutorial_step7_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> Карта и Хаб Сообщества','tutorial_step7_desc':'Ищете готовое решение сундука из игры или хотите помочь другим? Откройте <strong>Карту и Хаб</strong>, чтобы найти сундук со скриншотом или добавить свой (<strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Запомнить начальную позицию</strong> → выберите точку на карте → вставьте скриншот <code>Ctrl+V</code> и отправьте!).','hub_panel_title':'<img src="assets/icons/map.png" class="rpg-ico" alt=""> КАРТА GOTHIC 1 REMAKE','hub_stat_total':'Сундуков на карте:','hub_stat_latest':'Недавно добавлен:','hub_stat_author':'Добавил(а):','hub_minimap_cta':'<img src="assets/icons/search.png" class="rpg-ico" alt=""> Нажмите, чтобы открыть карту','hub_info_1':'<img src="assets/icons/pin.png" class="rpg-ico" alt=""> <strong>Поиск сундуков:</strong> Введите название локации или нажмите на сундук в списке, чтобы приблизить его на карте и увидеть скриншот из игры.','hub_info_2':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> <strong>Добавить замок:</strong> Выставьте пины и правила → нажмите <strong><img src="assets/icons/save.png" class="rpg-ico" alt=""> Запомнить начальную позицию</strong> → откройте карту, <img src="assets/icons/flag.png" class="rpg-ico" alt=""> поставьте знамя, добавьте скриншот (файл или <code>Ctrl+V</code>) и отправьте!','hub_info_3':'<img src="assets/icons/check.png" class="rpg-ico" alt=""> <strong>Проверка:</strong> Замки с 5 голосами <code><img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Работает</code> автоматически получают статус проверенных.','tutorial_title':'<img src="assets/icons/book.png" class="rpg-ico" alt=""> КАК ЭТО РАБОТАЕТ',
+      'tutorial_step1_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> Цель: все болты на позиции 4',
       'tutorial_step1_desc':'Переместите каждый пин так, чтобы <strong>золотой болт</strong> оказался в <strong>центральном отверстии (4)</strong>.',
-      'tutorial_step2_title':'🖱️ Как установить начальное состояние пинов',
+      'tutorial_step2_title':'<img src="assets/icons/target.png" class="rpg-ico" alt=""> Как установить начальное состояние пинов',
       'tutorial_step2_desc':'Нажмите на <strong>любое отверстие</strong> (1-7) на выбранном пине, чтобы установить болт на эту позицию. Это задает начальную конфигурацию замка.',
-      'tutorial_step3_title':'🎨 Визуальные подсказки',
+      'tutorial_step3_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> Визуальные подсказки',
       'tutorial_legend_gold':'Болт на позиции 1-3 или 5-7',
-      'tutorial_legend_green':'Болт на позиции 4 ✅',
+      'tutorial_legend_green':'Болт на позиции 4 <img src="assets/icons/check.png" class="rpg-ico" alt="">',
       'tutorial_legend_dark':'Пустое отверстие',
-      'tutorial_step4_title':'🔗 Правила (+ и -)',
+      'tutorial_step4_title':'<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Правила (+ и -)',
       'tutorial_step4_desc':'<code>+</code> = перемещает связанный пин в <strong>том же</strong> направлении<br><code>-</code> = перемещает связанный пин в <strong>противоположном</strong> направлении',
-      'tutorial_step5_title':'🔓 Решение',
+      'tutorial_step5_title':'<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Решение',
       'tutorial_step5_desc':'Нажмите <strong>"Решить замок"</strong> чтобы найти оптимальную последовательность ходов. Используйте кнопку <strong>▶ Воспроизвести</strong> чтобы увидеть пошагово.',
-      'tutorial_step6_title':'⚡ Пример: перемещение пина',
+      'tutorial_step6_title':'<img src="assets/icons/lantern.png" class="rpg-ico" alt=""> Пример: перемещение пина',
       'tutorial_demo_hint':'Нажмите на отверстие 4 → болт станет <span style="color:#6aaa4a;">ЗЕЛЕНЫМ</span>!',
-      'themes_title':'🎨 ТЕМЫ',
+      'themes_title':'<img src="assets/icons/palette.png" class="rpg-ico" alt=""> ТЕМЫ',
       'theme_changed':'Тема изменена на: ',
       'preview_label':'Пин',
       'theme_classic':'Классический Gothic',
@@ -3218,7 +3824,7 @@
       const key = el.getAttribute('data-i18n-placeholder');
       if (t[key] !== undefined) el.placeholder = t[key];
     });
-    localStorage.setItem('gothic-lock-language', lang);
+    localStorage.setItem('gothic-lock-language', lang); document.querySelectorAll('.lang-banner').forEach(b => b.classList.toggle('active-lang', b.dataset.lang === lang));
     ThemeManager.refreshThemeNames();
     renderAll();
   }
@@ -3264,7 +3870,7 @@
     currentPins = [2, 5, 3];
     renderAll();
     enableControls(true);
-    setStatus('🎯 Przykładowy zamek załadowany - przesuń bolce na pozycję 4');
+    setStatus('<img src="assets/icons/target.png" class="rpg-ico" alt=""> Przykładowy zamek załadowany - przesuń bolce na pozycję 4');
     autoSave();
   }
 
@@ -3274,6 +3880,36 @@
   document.getElementById('lockDesc').addEventListener('change', function() {
     const lock = locks[currentLockIndex]; if (lock) { lock.description = this.value || ''; autoSave(); }
   });
+    function updateVisualPinCountUI(val, disabled) {
+    const bar = document.getElementById('visualPinCount');
+    const rack = document.getElementById('vpcVerticalRack');
+    const minusBtn = document.getElementById('vpcMinusBtn');
+    const plusBtn = document.getElementById('vpcPlusBtn');
+    if (!bar || !rack) return;
+
+    const count = Math.min(7, Math.max(3, parseInt(val) || 3));
+    bar.classList.toggle('disabled', !!disabled);
+    if (minusBtn) minusBtn.disabled = !!disabled || count <= 3;
+    if (plusBtn) plusBtn.disabled = !!disabled || count >= 7;
+
+    rack.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const pin = document.createElement('div');
+      pin.className = 'vpc-vpin';
+      rack.appendChild(pin);
+    }
+  }
+
+  function changeVisualPinCount(delta) {
+    const sel = document.getElementById('pinCount');
+    if (!sel || sel.disabled) return;
+    const current = parseInt(sel.value) || 3;
+    const next = Math.min(7, Math.max(3, current + delta));
+    if (next === current) return;
+    sel.value = String(next);
+    sel.dispatchEvent(new Event('change'));
+    updateVisualPinCountUI(next, false);
+  }
   document.getElementById('pinCount').addEventListener('change', function() {
     const lock = locks[currentLockIndex]; if (!lock) return;
     const newCount = parseInt(this.value);
@@ -3295,7 +3931,7 @@
 
   console.log('🔄 Gothic Lock Studio (Izometryczny) loaded successfully!');
   console.log(`📚 ${locks.length} locks available`);
-  console.log('🎨 Theme system initialized with translations!');
+  console.log('<img src="assets/icons/palette.png" class="rpg-ico" alt=""> Theme system initialized with translations!');
   setLanguage(currentLanguage);
   console.log('➡️ Direction arrows reversed: ← = move right, → = move left!');
 </script>
@@ -3303,7 +3939,7 @@
 <div class="hub-modal-overlay" id="hubModal">
   <div class="hub-modal">
     <div class="hub-header">
-      <h2 data-i18n="hub_title">🗺️ Mapa Gothic 1 Remake — Baza Skrzyń</h2>
+      <h2 data-i18n="hub_title"><img src="assets/icons/map.png" class="rpg-ico" alt=""> Mapa Gothic 1 Remake — Baza Skrzyń</h2>
       <button class="hub-close" onclick="closeCommunityHub()" data-i18n="hub_close">✕ Zamknij</button>
     </div>
     <div class="hub-body">
@@ -3312,7 +3948,22 @@
           <div class="map-zoom-controls" onmousedown="event.stopPropagation()">
             <button onclick="changeMapZoom(0.5)" title="Przybliż">+</button>
             <button onclick="changeMapZoom(-0.5)" title="Oddal">−</button>
-            <button onclick="resetMapZoom()" title="Resetuj widok">⟲</button>
+            <button onclick="clearMapSelection()" title="Resetuj widok i wyczyść wybór">⟲</button>
+            <button id="toggleFullMapBtn" class="hub-fullscreen-btn" onclick="toggleFullMapMode()" title="Powiększ samą mapę na cały ekran"><img src="assets/icons/map.png" style="width:16px;height:16px;object-fit:contain;"> Sama mapa</button>
+          </div>
+          <div id="mapLegendOverlay" class="map-legend-overlay" onmousedown="event.stopPropagation()">
+            <div class="map-legend-overlay-title" onclick="toggleMapLegend()" title="Kliknij, aby zwinąć lub rozwinąć legendę">
+              <span><img src="assets/icons/map.png" class="rpg-ico" alt=""> Legenda i obsługa mapy</span>
+              <button type="button" id="mapLegendToggleBtn" class="map-legend-toggle-btn">▼ Zwiń</button>
+            </div>
+            <div class="map-legend-body">
+              <div class="map-legend-row"><img src="assets/icons/flag.png" alt=""> <span><b>Kliknij na mapie</b>, aby wbić sztandar i oznaczyć lokalizację swojej skrzyni/zamku.</span></div>
+              <div class="map-legend-row"><img src="assets/icons/pin.png" alt=""> <span><b>Czerwona pinezka</b> – zapisana skrzynia (kliknij, aby wczytać w symulatorze).</span></div>
+              <div class="map-legend-row"><img src="assets/icons/search.png" alt=""> <span><b>Kółko myszy / przeciąganie</b> – płynne przybliżanie i przesuwanie mapy.</span></div>
+              <div style="margin-top:8px; text-align:right;">
+                <button type="button" class="hub-fullscreen-btn" onclick="toggleFullMapMode()"><img src="assets/icons/chest.png" style="width:16px;height:16px;object-fit:contain;"> Wróć do widoku ze skrzyniami</button>
+              </div>
+            </div>
           </div>
           <div class="map-viewport" id="mapViewport">
             <img src="mapa.webp" alt="Mapa Świata Gothic" id="worldMapImg" loading="lazy" decoding="async">
@@ -3321,18 +3972,18 @@
           <div id="mapPinTooltip" class="map-pin-tooltip"></div>
         </div>
         <div class="map-hint-bar" id="mapCoordsInfo">
-          📍 <b>Wskazówka:</b> Kliknij w dowolne miejsce na mapie, aby zaznaczyć lokalizację swojej aktualnej skrzyni, a następnie wyślij ją po prawej stronie!
+          <img src="assets/icons/flag.png" class="rpg-ico" alt=""> <b>Wskazówka:</b> Kliknij w dowolne miejsce na mapie, aby zaznaczyć lokalizację swojej aktualnej skrzyni, a następnie wyślij ją po prawej stronie!
         </div>
       </div>
 
       <div class="hub-sidebar">
         <div class="hub-publish-box">
-          <h4 data-i18n="hub_add_title">📤 Dodaj aktualny zamek na mapę</h4>
+          <h4 data-i18n="hub_add_title"><img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Dodaj aktualny zamek na mapę</h4>
           <input type="text" id="hubLockName" class="hub-input" placeholder="Nazwa skrzyni (np. Chata kowala w Starym Obozie)" data-i18n-placeholder="hub_name_ph" maxlength="60">
           <input type="text" id="hubLockDesc" class="hub-input" placeholder="Dokładny opis gdzie jest skrzynia (np. Piętro, pokój po lewej)" data-i18n-placeholder="hub_desc_ph" maxlength="160">
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
             <label for="hubLockScreen" style="flex:1; background:#0c0907; border:1px dashed var(--color-border); padding:6px 10px; border-radius:6px; font-size:12px; color:#b8a488; cursor:pointer; text-align:center;" id="hubScreenLabel" data-i18n="hub_screen_btn">
-              📸 Dodaj screena skrzyni * (wymagane – plik lub Ctrl+V)
+              <img src="assets/icons/search.png" class="rpg-ico" alt=""> Dodaj screena skrzyni * (kliknij, aby wybrać z dysku lub wklej Ctrl+V)
             </label>
             <input type="file" id="hubLockScreen" accept="image/*" style="display:none;" onchange="handleHubImageSelect(this.files[0])">
             <button type="button" id="hubClearScreenBtn" onclick="clearHubScreen()" style="display:none; background:#4a2020; color:#ffaaaa; border:1px solid #8a3a3a; border-radius:6px; padding:5px 8px; cursor:pointer; font-size:11px;">✕</button>
@@ -3340,11 +3991,11 @@
           <img id="hubScreenPreview" style="display:none; max-height:110px; width:auto; border-radius:6px; border:1px solid var(--color-gold); margin-bottom:8px;">
           <div style="display:flex; gap:8px;">
             <input type="text" id="hubLockAuthor" class="hub-input" placeholder="Twój nick (opcjonalnie)" data-i18n-placeholder="hub_author_ph" maxlength="30" style="margin-bottom:0;">
-            <button class="primary" onclick="publishCurrentLockToHub()" style="white-space:nowrap;" data-i18n="hub_publish_btn">🚀 Wyślij na mapę</button>
+            <button class="primary" onclick="publishCurrentLockToHub()" style="white-space:nowrap;" data-i18n="hub_publish_btn"><img src="assets/icons/new.png" class="rpg-ico" alt=""> Wyślij na mapę</button>
           </div>
         </div>
 
-        <input type="text" id="hubSearchInput" class="hub-input" placeholder="🔍 Szukaj skrzyni po nazwie lub opisie..." data-i18n-placeholder="hub_search_ph" oninput="renderHubList()">
+        <input type="text" id="hubSearchInput" class="hub-input" placeholder="Szukaj skrzyni po nazwie lub opisie..." data-i18n-placeholder="hub_search_ph" oninput="renderHubList()">
         <div class="hub-list" id="hubLocksList">
           <div style="text-align:center; color:#8c7660; padding:20px;">Ładowanie zamków z bazy...</div>
         </div>
@@ -3383,6 +4034,21 @@
       mapPanY = cy - (cy - mapPanY) * (mapScale / oldScale);
     }
     applyMapTransform();
+  }
+
+    function clearMapSelection() {
+    focusedHubLockId = null;
+    selectedMapX = null;
+    selectedMapY = null;
+    const searchEl = document.getElementById('hubSearchInput');
+    if (searchEl) searchEl.value = '';
+    const coordsEl = document.getElementById('mapCoordsInfo');
+    if (coordsEl) {
+      coordsEl.innerHTML = '<img src="assets/icons/flag.png" class="rpg-ico" alt=""> <b>Wskazówka:</b> Kliknij w dowolne miejsce na mapie, aby zaznaczyć lokalizację swojej aktualnej skrzyni, a następnie wyślij ją po prawej stronie!';
+    }
+    hideMapPinTooltip();
+    resetMapZoom();
+    renderHubList();
   }
 
   function resetMapZoom() {
@@ -3432,7 +4098,7 @@
       selectedMapX = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(2));
       selectedMapY = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(2));
       if (selectedMapX >= 0 && selectedMapX <= 100 && selectedMapY >= 0 && selectedMapY <= 100) {
-        document.getElementById('mapCoordsInfo').innerHTML = `📍 Wybrano punkt na mapie: <b>X: ${selectedMapX}%, Y: ${selectedMapY}%</b>`;
+        document.getElementById('mapCoordsInfo').innerHTML = `<img src="assets/icons/flag.png" class="rpg-ico" alt=""> Wybrano punkt na mapie: <b>X: ${selectedMapX}%, Y: ${selectedMapY}%</b> <button type="button" class="map-clear-btn" onclick="clearMapSelection()">✕ Wyczyść wybór</button>`;
         renderMapPins();
     const totalEl = document.getElementById('hubTotalCount'); if (totalEl) totalEl.textContent = hubLocksData.length;
     const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
@@ -3461,7 +4127,7 @@
         prev.src = compressedScreenBase64;
         prev.style.display = 'block';
         document.getElementById('hubClearScreenBtn').style.display = 'inline-block';
-        document.getElementById('hubScreenLabel').textContent = (translations[currentLanguage] && translations[currentLanguage].hub_screen_ready) || '✅ Screen gotowy do wysłania';
+        document.getElementById('hubScreenLabel').textContent = (translations[currentLanguage] && translations[currentLanguage].hub_screen_ready) || '<img src="assets/icons/check.png" class="rpg-ico" alt=""> Screen gotowy do wysłania';
       };
       img.src = e.target.result;
     };
@@ -3473,7 +4139,7 @@
     document.getElementById('hubLockScreen').value = '';
     document.getElementById('hubScreenPreview').style.display = 'none';
     document.getElementById('hubClearScreenBtn').style.display = 'none';
-    document.getElementById('hubScreenLabel').textContent = '📸 Dodaj screena skrzyni * (wymagane – plik lub Ctrl+V)';
+    document.getElementById('hubScreenLabel').textContent = '<img src="assets/icons/search.png" class="rpg-ico" alt=""> Dodaj screena skrzyni * (kliknij, aby wybrać z dysku lub wklej Ctrl+V)';
   }
 
   // Pozwala wkleić screena bezpośrednio ze schowka (Ctrl+V) gdy okno Hubu jest otwarte
@@ -3496,7 +4162,29 @@
     loadHubLocks();
   }
 
+      function toggleMapLegend() {
+    const el = document.getElementById('mapLegendOverlay');
+    const btn = document.getElementById('mapLegendToggleBtn');
+    if (!el) return;
+    const isCollapsed = el.classList.toggle('collapsed');
+    if (btn) btn.textContent = isCollapsed ? '▲ Rozwiń' : '▼ Zwiń';
+  }
+
+  function toggleFullMapMode(forceState) {
+    const modal = document.querySelector('.hub-modal');
+    const btn = document.getElementById('toggleFullMapBtn');
+    if (!modal) return;
+    const isFull = typeof forceState === 'boolean' ? forceState : !modal.classList.contains('map-only-mode');
+    modal.classList.toggle('map-only-mode', isFull);
+    if (btn) {
+      btn.innerHTML = isFull ? '<img src="assets/icons/chest.png" style="width:16px;height:16px;object-fit:contain;"> Lista skrzyń' : '<img src="assets/icons/map.png" style="width:16px;height:16px;object-fit:contain;"> Sama mapa';
+      btn.title = isFull ? 'Wróć do widoku z listą skrzyń i formularzem' : 'Powiększ samą mapę na cały ekran';
+    }
+    resetMapZoom();
+  }
+
   function closeCommunityHub() {
+    toggleFullMapMode(false);
     document.getElementById('hubModal').classList.remove('active');
   }
 
@@ -3505,7 +4193,7 @@
     const rect = document.getElementById('worldMapWrapper').getBoundingClientRect();
     selectedMapX = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(2));
     selectedMapY = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(2));
-    document.getElementById('mapCoordsInfo').innerHTML = `📍 Wybrano punkt na mapie: <b>X: ${selectedMapX}%, Y: ${selectedMapY}%</b> — wpisz nazwę skrzyni po prawej i kliknij <b>Wyślij na mapę</b>!`;
+    document.getElementById('mapCoordsInfo').innerHTML = `<img src="assets/icons/flag.png" class="rpg-ico" alt=""> Wybrano punkt na mapie: <b>X: ${selectedMapX}%, Y: ${selectedMapY}%</b> — wpisz nazwę skrzyni po prawej i kliknij <b>Wyślij na mapę</b>!`;
     renderMapPins();
     const totalEl = document.getElementById('hubTotalCount'); if (totalEl) totalEl.textContent = hubLocksData.length;
     const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
@@ -3570,6 +4258,12 @@
     const sortedByDate = [...hubLocksData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     if (sortedByDate.length > 0) { const lEl = document.getElementById('hubLatestLock'); const aEl = document.getElementById('hubLatestAuthor'); if (lEl) lEl.textContent = sortedByDate[0].name; if (aEl) aEl.textContent = sortedByDate[0].author || 'Bezimienny'; }
     const item = hubLocksData.find(x => x.id === id);
+    if (item) {
+      const coordsEl = document.getElementById('mapCoordsInfo');
+      if (coordsEl) {
+        coordsEl.innerHTML = `<img src="assets/icons/pin.png" class="rpg-ico" alt=""> Podgląd skrzyni: <b>${escapeHtml(item.name)}</b> <button type="button" class="map-clear-btn" onclick="clearMapSelection()">✕ Wyczyść wybór</button>`;
+      }
+    }
     if (item && item.map_x !== null && item.map_y !== null) {
       const wrapper = document.getElementById('worldMapWrapper');
       const vp = document.getElementById('mapViewport');
@@ -3600,8 +4294,8 @@
     const t = translations[currentLanguage] || translations['pl'];
     tip.innerHTML = `
       <div class="map-pin-tooltip-title">${escapeHtml(item.name)}</div>
-      <div class="map-pin-tooltip-meta">${item.pin_count} ${t.hub_pins || 'zapadek'} • ${item.status === 'verified' ? (t.hub_verified || '✅ Zweryfikowany') : (t.hub_community || '🆕 Społeczność')}</div>
-      ${item.screenshot_url ? `<img src="${item.screenshot_url}" alt="Screen">` : ''}
+      <div class="map-pin-tooltip-meta">${item.status === 'verified' ? (t.hub_verified || '<img src="assets/icons/check.png" class="rpg-ico" alt=""> Zweryfikowany') : (t.hub_community || '<img src="assets/icons/new.png" class="rpg-ico" alt=""> Społeczność')}</div>
+      ${item.screenshot_url ? `<div class="hub-screen-wrap"><img src="${item.screenshot_url}" alt="Screen"><span class="hub-photo-pins-badge">${item.pin_count} ${t.hub_pins || 'zapadek'}</span></div>` : ''}
     `;
     tip.style.display = 'block';
   }
@@ -3632,7 +4326,7 @@
         pin.className = 'map-pin-marker';
         pin.style.left = item.map_x + '%';
         pin.style.top = item.map_y + '%';
-        pin.textContent = item.status === 'verified' ? '📌' : '📍';
+        pin.innerHTML = item.status === 'verified' ? '<img src="assets/icons/pin.png" class="rpg-ico" alt="">' : '<img src="assets/icons/pin.png" class="rpg-ico" alt="">';
         pin.onmouseenter = () => showMapPinTooltip(item, pin);
         pin.onmouseleave = () => hideMapPinTooltip();
         pin.onclick = (e) => {
@@ -3648,7 +4342,7 @@
       newPin.className = 'map-pin-marker new-pin';
       newPin.style.left = selectedMapX + '%';
       newPin.style.top = selectedMapY + '%';
-      newPin.textContent = '🚩';
+      newPin.innerHTML = '<img src="assets/icons/flag.png" class="rpg-ico flag-ico" alt="">';
       newPin.title = 'Nowa wybrana lokalizacja';
       layer.appendChild(newPin);
     }
@@ -3677,15 +4371,15 @@
         <div class="hub-card-header">
           <span class="hub-card-title">${escapeHtml(item.name)}</span>
           <span class="hub-badge ${item.status === 'verified' ? 'verified' : ''}">
-            ${item.status === 'verified' ? (translations[currentLanguage].hub_verified || '✅ Zweryfikowany') : (translations[currentLanguage].hub_community || '🆕 Społeczność')} • ${item.pin_count} ${translations[currentLanguage].hub_pins || 'zapadek'}
+            ${item.status === 'verified' ? (translations[currentLanguage].hub_verified || '<img src="assets/icons/check.png" class="rpg-ico" alt=""> Zweryfikowany') : (translations[currentLanguage].hub_community || '<img src="assets/icons/new.png" class="rpg-ico" alt=""> Społeczność')}
           </span>
         </div>
         ${item.description ? `<div style="font-size:12px; color:#b8a488; margin-top:4px;">${escapeHtml(item.description)}</div>` : ''}
-        ${item.screenshot_url ? `<img src="${item.screenshot_url}" alt="Screen skrzyni" onclick="event.stopPropagation(); openScreenLightbox(this.src)" style="margin-top:6px; width:100%; max-height:140px; object-fit:cover; border-radius:6px; border:1px solid var(--color-border); cursor:zoom-in;" title="Kliknij, aby powiększyć zrzut ekranu">` : ''}
-        <div style="font-size:11px; color:#7a6852; margin-top:4px;">${translations[currentLanguage].hub_author || 'Autor:'} ${escapeHtml(item.author || 'Bezimienny')} ${item.map_x ? '• ' + (translations[currentLanguage].hub_on_map || '📍 Na mapie (kliknij kartę)') : ''}</div>
+        ${item.screenshot_url ? `<div class="hub-screen-wrap" style="margin-top:6px;"><img src="${item.screenshot_url}" alt="Screen skrzyni" onclick="event.stopPropagation(); openScreenLightbox(${item.id})" style="width:100%; max-height:140px; object-fit:cover; border-radius:6px; border:1px solid var(--color-border); cursor:zoom-in; display:block;" title="Kliknij, aby powiększyć zrzut ekranu"><span class="hub-photo-pins-badge">${item.pin_count} ${translations[currentLanguage].hub_pins || 'zapadek'}</span></div>` : ''}
+        <div style="font-size:11px; color:#7a6852; margin-top:4px;">${translations[currentLanguage].hub_author || 'Autor:'} ${escapeHtml(item.author || 'Bezimienny')} ${item.map_x ? '• ' + (translations[currentLanguage].hub_on_map || '<img src="assets/icons/pin.png" class="rpg-ico" alt=""> Na mapie (kliknij kartę)') : ''}</div>
         <div class="hub-card-actions" onclick="event.stopPropagation()">
-          <button class="primary" onclick="loadHubLockIntoSimulator(${item.id})">${translations[currentLanguage].hub_open_sim || '🔓 Otwórz w symulatorze'}</button>
-          <button onclick="upvoteHubLock(${item.id})">${translations[currentLanguage].hub_works || '👍 Działa'} (${item.upvotes || 0})</button>
+          <button class="primary" onclick="loadHubLockIntoSimulator(${item.id})">${translations[currentLanguage].hub_open_sim || '<img src="assets/icons/unlock.png" class="rpg-ico" alt=""> Otwórz w symulatorze'}</button>
+          <button onclick="upvoteHubLock(${item.id})">${translations[currentLanguage].hub_works || '<img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Działa'} (${item.upvotes || 0})</button>
         </div>
       </div>
     `).join('');
@@ -3729,7 +4423,7 @@
       const existingList = sameMechLocks.map(x => `• "${x.name}"${x.description ? ' (' + x.description + ')' : ''}`).join('\n');
       const proceed = confirm(
         `⚠️ W bazie istnieje już skrzynia o identycznej kombinacji zapadek i reguł:\n\n${existingList}\n\n` +
-        `• Jeśli to TA SAMA skrzynia (tylko pod inną nazwą/językiem) — kliknij ANULUJ i zostaw jej "👍 Działa" na liście!\n` +
+        `• Jeśli to TA SAMA skrzynia (tylko pod inną nazwą/językiem) — kliknij ANULUJ i zostaw jej "<img src="assets/icons/thumb.png" class="rpg-ico" alt=""> Działa" na liście!\n` +
         `• Jeśli to INNA skrzynia w innym miejscu gry — kliknij OK, aby ją dodać.`
       );
       if (!proceed) {
@@ -3779,6 +4473,12 @@
 
   function loadHubLockIntoSimulator(id) {
     const item = hubLocksData.find(x => x.id === id);
+    if (item) {
+      const coordsEl = document.getElementById('mapCoordsInfo');
+      if (coordsEl) {
+        coordsEl.innerHTML = `<img src="assets/icons/pin.png" class="rpg-ico" alt=""> Podgląd skrzyni: <b>${escapeHtml(item.name)}</b> <button type="button" class="map-clear-btn" onclick="clearMapSelection()">✕ Wyczyść wybór</button>`;
+      }
+    }
     if (!item) return;
 
     // Sprawdzamy, czy ten zamek z Hubu jest już na liście "MOJE ZAMKI"
@@ -3786,7 +4486,7 @@
     if (existingIdx !== -1) {
       loadLock(existingIdx);
       closeCommunityHub();
-      setStatus(`📜 Przełączono na zapisany już zamek: ${item.name}`);
+      setStatus(`<img src="assets/icons/scroll.png" class="rpg-ico" alt=""> Przełączono na zapisany już zamek: ${item.name}`);
       return;
     }
 
@@ -3810,7 +4510,7 @@
     loadLock(locks.length - 1);
     closeCommunityHub();
     if (newLock.solution.length > 0) {
-      setStatus(`🔒 Załadowano rozwiązany zamek społeczności: ${item.name} (${newLock.solution.length} ruchów)`);
+      setStatus(`<img src="assets/icons/lock.png" class="rpg-ico" alt=""> Załadowano rozwiązany zamek społeczności: ${item.name} (${newLock.solution.length} ruchów)`);
     } else {
       setStatus(`📥 Załadowano zamek społeczności: ${item.name}`);
     }
@@ -3832,26 +4532,67 @@
     return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
   }
 </script>
-<!-- PODGLĄD ZRZUTU EKRANU (LIGHTBOX) -->
+<!-- PODGLĄD ZRZUTU EKRANU (LIGHTBOX) Z OPISEM I LICZBĄ ZAPADEK -->
 <div id="screenLightbox" onclick="closeScreenLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:10000; align-items:center; justify-content:center; padding:20px; cursor:zoom-out;">
-  <img id="screenLightboxImg" src="" alt="Powiększony zrzut ekranu" style="max-width:95vw; max-height:92vh; border:2px solid var(--color-gold); border-radius:10px; box-shadow:0 0 40px rgba(0,0,0,0.9);">
+  <div onclick="event.stopPropagation()" style="position:relative; display:inline-block; max-width:95vw; max-height:92vh; border:2px solid var(--color-gold); border-radius:12px 4px 12px 4px; overflow:hidden; box-shadow:0 0 50px rgba(0,0,0,0.95); background:#120d09; cursor:default;">
+    <img id="screenLightboxImg" src="" alt="Powiększony zrzut ekranu" style="display:block; max-width:95vw; max-height:86vh; object-fit:contain;">
+    <div id="screenLightboxCaption" style="display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px 18px; background:linear-gradient(180deg, rgba(20,15,11,0.96) 0%, #0d0907 100%); border-top:1px solid var(--color-border); color:var(--color-text);">
+      <div style="flex:1; min-width:0;">
+        <div id="screenLightboxTitle" style="color:var(--color-gold); font-weight:bold; font-size:16px;"></div>
+        <div id="screenLightboxDesc" style="color:#d6c5ad; font-size:13.5px; margin-top:3px;"></div>
+      </div>
+      <div id="screenLightboxPins" style="background:#1c140e; border:1.5px solid var(--color-gold); color:#ffe8a3; font-weight:bold; font-size:13px; padding:6px 14px; border-radius:8px 3px 8px 3px; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,0.8);"></div>
+    </div>
+  </div>
   <button onclick="closeScreenLightbox()" style="position:fixed; top:18px; right:24px; background:#3a1a1a; color:#ffaaaa; border:1px solid #8a3a3a; padding:8px 14px; border-radius:8px; font-weight:bold; cursor:pointer; font-size:14px;">✕ Zamknij</button>
 </div>
 <script>
-  function openScreenLightbox(src) {
+  function openScreenLightbox(idOrSrc) {
     const lb = document.getElementById('screenLightbox');
     const img = document.getElementById('screenLightboxImg');
-    if (lb && img) {
-      img.src = src;
-      lb.style.display = 'flex';
+    const titleEl = document.getElementById('screenLightboxTitle');
+    const descEl = document.getElementById('screenLightboxDesc');
+    const pinsEl = document.getElementById('screenLightboxPins');
+    if (!lb || !img) return;
+
+    const item = typeof idOrSrc === 'number' ? hubLocksData.find(x => x.id === idOrSrc) : null;
+    const t = translations[currentLanguage] || translations['pl'];
+
+    if (item) {
+      img.src = item.screenshot_url || '';
+      if (titleEl) titleEl.textContent = item.name || '';
+      if (descEl) {
+        descEl.textContent = item.description || '';
+        descEl.style.display = item.description ? 'block' : 'none';
+      }
+      if (pinsEl) {
+        pinsEl.textContent = `${item.pin_count} ${t.hub_pins || 'zapadek'}`;
+        pinsEl.style.display = 'block';
+      }
+    } else {
+      img.src = idOrSrc;
+      if (titleEl) titleEl.textContent = '';
+      if (descEl) descEl.style.display = 'none';
+      if (pinsEl) pinsEl.style.display = 'none';
     }
+    lb.style.display = 'flex';
   }
   function closeScreenLightbox() {
     const lb = document.getElementById('screenLightbox');
     if (lb) lb.style.display = 'none';
   }
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeScreenLightbox();
+    if (e.key === 'Escape') {
+      const lb = document.getElementById('screenLightbox');
+      if (lb && lb.style.display === 'flex') {
+        closeScreenLightbox();
+        return;
+      }
+      const modal = document.querySelector('.hub-modal');
+      if (modal && modal.classList.contains('map-only-mode')) {
+        toggleFullMapMode(false);
+      }
+    }
   });
 </script>
 </body>
