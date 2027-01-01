@@ -2527,6 +2527,10 @@
     .theme-btn:active {
       cursor: url('assets/icons/cursor_gauntlet_grab.png') 18 16, grabbing !important;
     }
+      .hub-fullscreen-btn img {
+      filter: none !important;
+      mix-blend-mode: normal !important;
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
@@ -2639,7 +2643,7 @@
     <div class="panel" style="border-color: var(--color-gold);">
       <div class="panel-title"><span data-i18n="hub_panel_title"><img src="assets/icons/map.png" class="rpg-ico" alt=""> MAPA GOTHIC 1 REMAKE</span></div>
       <div id="hubLiveStats" style="background:#140f0b; border:1px solid var(--color-border); border-radius:10px 4px 10px 4px; padding:8px 10px; margin-bottom:10px; font-size:12px; display:flex; flex-direction:column; gap:5px;">
-        <div><img src="assets/icons/chest.png" class="rpg-ico" alt=""> <span data-i18n="hub_stat_total">Skrzynie na mapie:</span> <strong id="hubTotalCount" style="color:var(--color-gold);">...</strong></div>
+        <div><img src="assets/icons/chest.png?v=2" class="rpg-ico" alt=""> <span data-i18n="hub_stat_total">Skrzynie na mapie:</span> <strong id="hubTotalCount" style="color:var(--color-gold);">...</strong></div>
         <div><img src="assets/icons/new.png" class="rpg-ico" alt=""> <span data-i18n="hub_stat_latest">Ostatnio dodana:</span> <strong id="hubLatestLock" style="color:var(--color-gold);">...</strong></div>
         <div><img src="assets/icons/user.png" class="rpg-ico" alt=""> <span data-i18n="hub_stat_author">Dodał(a):</span> <strong id="hubLatestAuthor" style="color:#8ef07e;">...</strong></div>
       </div>
@@ -3958,7 +3962,7 @@ class Rule {
               <div class="map-legend-row"><img src="assets/icons/pin.png" alt=""> <span><b>Czerwona pinezka</b> – zapisana skrzynia (kliknij, aby wczytać w symulatorze).</span></div>
               <div class="map-legend-row"><img src="assets/icons/search.png" alt=""> <span><b>Kółko myszy / przeciąganie</b> – płynne przybliżanie i przesuwanie mapy.</span></div>
               <div style="margin-top:8px; text-align:right;">
-                <button type="button" class="hub-fullscreen-btn" onclick="toggleFullMapMode()"><img src="assets/icons/chest.png" style="width:16px;height:16px;object-fit:contain;"> Wróć do widoku ze skrzyniami</button>
+                <button type="button" class="hub-fullscreen-btn" onclick="toggleFullMapMode()"><img src="assets/icons/chest.png?v=2" style="width:16px;height:16px;object-fit:contain;"> Wróć do widoku ze skrzyniami</button>
               </div>
             </div>
           </div>
@@ -4174,7 +4178,7 @@ class Rule {
     const isFull = typeof forceState === 'boolean' ? forceState : !modal.classList.contains('map-only-mode');
     modal.classList.toggle('map-only-mode', isFull);
     if (btn) {
-      btn.innerHTML = isFull ? '<img src="assets/icons/chest.png" style="width:16px;height:16px;object-fit:contain;"> Lista skrzyń' : '<img src="assets/icons/map.png" style="width:16px;height:16px;object-fit:contain;"> Sama mapa';
+      btn.innerHTML = isFull ? '<img src="assets/icons/chest.png?v=2" style="width:16px;height:16px;object-fit:contain;"> Lista skrzyń' : '<img src="assets/icons/map.png" style="width:16px;height:16px;object-fit:contain;"> Sama mapa';
       btn.title = isFull ? 'Wróć do widoku z listą skrzyń i formularzem' : 'Powiększ samą mapę na cały ekran';
     }
     resetMapZoom();
