@@ -3252,7 +3252,7 @@ class Rule {
             renderRules();
             renderLockVisualization();
           } else if (recSourcePin !== clickedNum) {
-            lock.rules.push(new Rule(recSourcePin, clickedNum, 1));
+            lock.rules.unshift(new Rule(recSourcePin, clickedNum, 1));
             lock.isSolved = false;
             lock.solution = [];
             solutionSteps = [];
@@ -3264,7 +3264,7 @@ class Rule {
             renderSolution();
             updateStats();
             autoSave();
-            setStatus(`<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Dodano regułę: ${lock.pinCount + 1 - lock.rules[lock.rules.length-1].fromPin} → ${lock.pinCount + 1 - clickedNum}`);
+            setStatus(`<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Dodano regułę: ${lock.pinCount + 1 - lock.rules[0].fromPin} → ${lock.pinCount + 1 - clickedNum}`);
           }
           return;
         }
@@ -3707,9 +3707,9 @@ class Rule {
   function addRule() {
     const lock = locks[currentLockIndex];
     if (!lock) return;
-    const bottomPin = lock.pinCount; const secondPin = Math.max(1, lock.pinCount - 1); lock.rules.push(new Rule(bottomPin, secondPin, 1));
+    const bottomPin = lock.pinCount; const secondPin = Math.max(1, lock.pinCount - 1); lock.rules.unshift(new Rule(bottomPin, secondPin, 1));
     lock.isSolved = false;
-    renderRules();
+    renderRules(); const rl = document.getElementById('rulesList'); if (rl) rl.scrollTop = 0;
     lock.solution = []; solutionSteps = []; currentStepIndex = -1; mainPinIndex = -1; mainPinDirection = null; stopPlayback();
     renderSolution(); updateStats(); updateSimulationControls(false); updateStepInfo();
     setStatus('<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Dodano regułę'); autoSave();
@@ -3719,7 +3719,7 @@ class Rule {
     if (!lock) return;
     lock.rules.splice(index, 1);
     lock.isSolved = false;
-    renderRules();
+    renderRules(); const rl = document.getElementById('rulesList'); if (rl) rl.scrollTop = 0;
     lock.solution = []; solutionSteps = []; currentStepIndex = -1; mainPinIndex = -1; mainPinDirection = null; stopPlayback();
     renderSolution(); updateStats(); updateSimulationControls(false); updateStepInfo();
     setStatus('🗑 Usunięto regułę'); autoSave();
