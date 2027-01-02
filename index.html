@@ -2847,74 +2847,45 @@ class Rule {
         rules.filter(r => r.fromPin === idx + 1).map(r => ({ to: r.toPin - 1, dir: r.direction }))
       );
 
-      const fwdVisited = new Map([[startCode, []]]);
-      const bwdVisited = new Map([[goalCode, []]]);
-      let fwdFrontier = [{ state: initialPins, steps: [] }];
-      let bwdFrontier = [{ state: goalPins, steps: [] }];
+      const visited = new Set([startCode]);
+      const queue = [{ state: initialPins, steps: [] }];
+      let head = 0;
 
-      for (let depth = 0; depth < 25; depth++) {
-        if (fwdFrontier.length <= bwdFrontier.length) {
-          const nextFrontier = [];
-          for (let f = 0; f < fwdFrontier.length; f++) {
-            const { state, steps } = fwdFrontier[f];
-            for (let p = 0; p < pinCount; p++) {
-              const pRules = rulesByPin[p];
-              for (const dir of [1, -1]) {
-                const sv = state[p] + dir;
-                if (sv < 1 || sv > 7) continue;
-                let ok = true;
-                for (let r = 0; r < pRules.length; r++) {
-                  const rule = pRules[r];
-                  if (rule.to < 0 || rule.to >= pinCount) { ok = false; break; }
-                  const nv = state[rule.to] + dir * rule.dir;
-                  if (nv < 1 || nv > 7) { ok = false; break; }
-                }
-                if (!ok) continue;
-                const ns = state.slice();
-                for (let r = 0; r < pRules.length; r++) ns[pRules[r].to] += dir * pRules[r].dir;
-                ns[p] = sv;
-                const code = encode(ns);
-                if (fwdVisited.has(code)) continue;
-                const nextSteps = steps.concat(`Zapadka ${p + 1} ${dir === 1 ? "→" : "←"}`);
-                if (bwdVisited.has(code)) return nextSteps.concat(bwdVisited.get(code));
-                fwdVisited.set(code, nextSteps);
-                nextFrontier.push({ state: ns, steps: nextSteps });
-              }
+      while (head < queue.length) {
+        const { state, steps } = queue[head++];
+        if (steps.length >= 40) continue;
+
+        for (let p = 0; p < pinCount; p++) {
+          const pRules = rulesByPin[p];
+          for (const dir of [1, -1]) {
+            const sv = state[p] + dir;
+            if (sv < 1 || sv > 7) continue;
+
+            let ok = true;
+            for (let r = 0; r < pRules.length; r++) {
+              const rule = pRules[r];
+              if (rule.to < 0 || rule.to >= pinCount) { ok = false; break; }
+              const nv = state[rule.to] + dir * rule.dir;
+              if (nv < 1 || nv > 7) { ok = false; break; }
             }
-          }
-          fwdFrontier = nextFrontier;
-        } else {
-          const nextFrontier = [];
-          for (let b = 0; b < bwdFrontier.length; b++) {
-            const { state, steps } = bwdFrontier[b];
-            for (let p = 0; p < pinCount; p++) {
-              const pRules = rulesByPin[p];
-              for (const dir of [1, -1]) {
-                const sv = state[p] - dir;
-                if (sv < 1 || sv > 7) continue;
-                let ok = true;
-                for (let r = 0; r < pRules.length; r++) {
-                  const rule = pRules[r];
-                  if (rule.to < 0 || rule.to >= pinCount) { ok = false; break; }
-                  const nv = state[rule.to] - dir * rule.dir;
-                  if (nv < 1 || nv > 7) { ok = false; break; }
-                }
-                if (!ok) continue;
-                const ns = state.slice();
-                for (let r = 0; r < pRules.length; r++) ns[pRules[r].to] -= dir * pRules[r].dir;
-                ns[p] = sv;
-                const code = encode(ns);
-                if (bwdVisited.has(code)) continue;
-                const nextSteps = [`Zapadka ${p + 1} ${dir === 1 ? "→" : "←"}`].concat(steps);
-                if (fwdVisited.has(code)) return fwdVisited.get(code).concat(nextSteps);
-                bwdVisited.set(code, nextSteps);
-                nextFrontier.push({ state: ns, steps: nextSteps });
-              }
+            if (!ok) continue;
+
+            const ns = state.slice();
+            for (let r = 0; r < pRules.length; r++) {
+              ns[pRules[r].to] += dir * pRules[r].dir;
             }
+            ns[p] = sv;
+
+            const code = encode(ns);
+            if (visited.has(code)) continue;
+
+            const nextSteps = steps.concat(`Zapadka ${p + 1} ${dir === 1 ? "→" : "←"}`);
+            if (code === goalCode) return nextSteps;
+
+            visited.add(code);
+            queue.push({ state: ns, steps: nextSteps });
           }
-          bwdFrontier = nextFrontier;
         }
-        if (fwdFrontier.length === 0 || bwdFrontier.length === 0) break;
       }
       return null;
     }
