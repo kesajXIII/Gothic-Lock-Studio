@@ -3210,7 +3210,7 @@ class Rule {
             renderSolution();
             updateStats();
             autoSave();
-            setStatus(`<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Dodano regułę: ${lock.rules[lock.rules.length-1].fromPin} → ${clickedNum}`);
+            setStatus(`<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Dodano regułę: ${lock.pinCount + 1 - lock.rules[lock.rules.length-1].fromPin} → ${lock.pinCount + 1 - clickedNum}`);
           }
           return;
         }
@@ -3220,8 +3220,9 @@ class Rule {
         pinDiv.classList.add('rec-source');
       }
       
-      const label = document.createElement('div'); label.className = 'pin-label'; label.textContent = i + 1;
-      const labelR = document.createElement('div'); labelR.className = 'pin-label pin-label-right'; labelR.textContent = i + 1; pinDiv.appendChild(labelR);
+      const displayNum = lock.pinCount - i;
+      const label = document.createElement('div'); label.className = 'pin-label'; label.textContent = displayNum;
+      const labelR = document.createElement('div'); labelR.className = 'pin-label pin-label-right'; labelR.textContent = displayNum; pinDiv.appendChild(labelR);
       pinDiv.appendChild(label);
       
       const body = document.createElement('div'); body.className = 'pin-body';
@@ -3296,7 +3297,7 @@ class Rule {
       recBar.innerHTML = `
         <span style="font-size:11px; color:#a89684;">Kliknij cyfrę lub +/-:</span>
         <button id="recordRuleBtn" type="button" class="record-rule-btn ${isRecordingRule ? 'recording' : ''}" onclick="toggleRuleRecording()">
-          ${isRecordingRule ? (recSourcePin ? `<img src="assets/icons/target.png?ok=1" class="rpg-ico" alt=""> Wybrano ${recSourcePin} → kliknij 2. zapadkę` : '<img src="assets/icons/target.png?ok=1" class="rpg-ico" alt=""> Kliknij 1. zapadkę na zamku') : '<img src="assets/icons/target.png?ok=1" class="rpg-ico" alt=""> Dodaj klikając zamek'}
+          ${isRecordingRule ? (recSourcePin ? `<img src="assets/icons/target.png?ok=1" class="rpg-ico" alt=""> Wybrano ${lock.pinCount + 1 - recSourcePin} → kliknij 2. zapadkę` : '<img src="assets/icons/target.png?ok=1" class="rpg-ico" alt=""> Kliknij 1. zapadkę na zamku') : '<img src="assets/icons/target.png?ok=1" class="rpg-ico" alt=""> Dodaj klikając zamek'}
         </button>
       `;
       container.appendChild(recBar);
@@ -3318,9 +3319,9 @@ class Rule {
 
       row.innerHTML = `
         <span class="rule-number">${index + 1}.</span>
-        <span class="rule-num-pill" ${disAttr} onclick="cycleRulePin(${index}, 0, 1)" oncontextmenu="event.preventDefault(); cycleRulePin(${index}, 0, -1);" title="Lewy klik: +1 | Prawy klik: -1">${rule.fromPin}</span>
+        <span class="rule-num-pill" ${disAttr} onclick="cycleRulePin(${index}, 0, 1)" oncontextmenu="event.preventDefault(); cycleRulePin(${index}, 0, -1);" title="Lewy klik: +1 | Prawy klik: -1">${lock.pinCount + 1 - rule.fromPin}</span>
         <span>→</span>
-        <span class="rule-num-pill" ${disAttr} onclick="cycleRulePin(${index}, 1, 1)" oncontextmenu="event.preventDefault(); cycleRulePin(${index}, 1, -1);" title="Lewy klik: +1 | Prawy klik: -1">${rule.toPin}</span>
+        <span class="rule-num-pill" ${disAttr} onclick="cycleRulePin(${index}, 1, 1)" oncontextmenu="event.preventDefault(); cycleRulePin(${index}, 1, -1);" title="Lewy klik: +1 | Prawy klik: -1">${lock.pinCount + 1 - rule.toPin}</span>
         <button type="button" class="rule-dir-btn ${isPlus ? 'plus' : 'minus'}" ${disAttr} onclick="toggleRuleDir(${index})" title="Kliknij, aby przełączyć kierunek (+ / -)">
           ${isPlus ? '<span class="rule-orb-icon orb-plus"></span> +' : '<span class="rule-orb-icon orb-minus"></span> −'}
         </button>
@@ -3518,7 +3519,7 @@ class Rule {
       stopPlayback();
       renderLockVisualization();
       renderSolution();
-      setStatus(`🔄 Zapadka ${pinIndex+1} → pozycja ${newValue}/7`);
+      setStatus(`🔄 Zapadka ${lock.pinCount - pinIndex} → pozycja ${newValue}/7`);
       updateStats(); updateSimulationControls(false); updateStepInfo();
       autoSave();
     }
