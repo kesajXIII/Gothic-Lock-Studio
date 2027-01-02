@@ -2655,6 +2655,24 @@
     .fb-st-pinned { background: rgba(212, 175, 55, 0.25); color: #ffe8a3; border: 1px solid #d4af37; }
     .fb-st-progress { background: rgba(33, 150, 243, 0.25); color: #90caf9; border: 1px solid #42a5f5; }
     .fb-st-done { background: rgba(56, 142, 60, 0.35); color: #a5d6a7; border: 1px solid #66bb6a; }
+      /* === CZERWONY BŁYSK ZAPADKI BLOKUJĄCEJ RUCH === */
+    @keyframes flash-blocked-red {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+    .lock-pin.blocked-flash {
+      animation: flash-blocked-red 0.5s ease-in-out !important;
+      filter: brightness(1.25) drop-shadow(0 0 14px rgba(255, 35, 35, 0.95)) !important;
+      z-index: 10 !important;
+    }
+    .lock-pin.blocked-flash .pin-body {
+      filter: brightness(1.3) sepia(0.55) hue-rotate(-35deg) saturate(4.5) drop-shadow(0 0 12px rgba(255, 30, 30, 1)) !important;
+    }
+      /* === SAMO DRGNIĘCIE KLIKNIĘTEJ ZAPADKI (BEZ CZERWONEGO BŁYSKU) === */
+    .lock-pin.nudge-only {
+      animation: flash-blocked-red 0.45s ease-in-out !important;
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </head>
@@ -2810,48 +2828,93 @@ class Rule {
       const pinCount = lockData.pinCount;
       const target = lockData.targetValue;
       const initialPins = [...lockData.initialPins];
-      const rules = lockData.rules;
+      const rules = lockData.rules || [];
       if (!initialPins || initialPins.length !== pinCount) return null;
-      for (let i=0; i<initialPins.length; i++) if (initialPins[i]<1 || initialPins[i]>7) return null;
-      const visited = new Set();
-      const queue = [];
-      queue.push({ state: [...initialPins], steps: [] });
-      visited.add(stateToString(initialPins));
-      const maxSteps = 50;
-      while (queue.length > 0) {
-        const { state, steps } = queue.shift();
-        if (steps.length > maxSteps) continue;
-        if (allAtTarget(state, target)) return steps;
-        for (let pin = 1; pin <= pinCount; pin++) {
-          for (const direction of [1, -1]) {
-            const pinRules = rules.filter(r => r.fromPin === pin);
-            let canMove = true;
-            const selfNewValue = state[pin-1] + direction;
-            if (selfNewValue < 1 || selfNewValue > 7) canMove = false;
-            if (canMove) {
-              for (const rule of pinRules) {
-                const toPin = rule.toPin - 1;
-                if (toPin < 0 || toPin >= pinCount) { canMove = false; break; }
-                const newValue = state[toPin] + direction * rule.direction;
-                if (newValue < 1 || newValue > 7) { canMove = false; break; }
+      for (let i = 0; i < pinCount; i++) if (initialPins[i] < 1 || initialPins[i] > 7) return null;
+
+      const encode = (arr) => {
+        let code = 0;
+        for (let i = 0; i < pinCount; i++) code = code * 8 + arr[i];
+        return code;
+      };
+
+      const goalPins = new Array(pinCount).fill(target);
+      const startCode = encode(initialPins);
+      const goalCode = encode(goalPins);
+      if (startCode === goalCode) return [];
+
+      const rulesByPin = Array.from({ length: pinCount }, (_, idx) =>
+        rules.filter(r => r.fromPin === idx + 1).map(r => ({ to: r.toPin - 1, dir: r.direction }))
+      );
+
+      const fwdVisited = new Map([[startCode, []]]);
+      const bwdVisited = new Map([[goalCode, []]]);
+      let fwdFrontier = [{ state: initialPins, steps: [] }];
+      let bwdFrontier = [{ state: goalPins, steps: [] }];
+
+      for (let depth = 0; depth < 25; depth++) {
+        if (fwdFrontier.length <= bwdFrontier.length) {
+          const nextFrontier = [];
+          for (let f = 0; f < fwdFrontier.length; f++) {
+            const { state, steps } = fwdFrontier[f];
+            for (let p = 0; p < pinCount; p++) {
+              const pRules = rulesByPin[p];
+              for (const dir of [1, -1]) {
+                const sv = state[p] + dir;
+                if (sv < 1 || sv > 7) continue;
+                let ok = true;
+                for (let r = 0; r < pRules.length; r++) {
+                  const rule = pRules[r];
+                  if (rule.to < 0 || rule.to >= pinCount) { ok = false; break; }
+                  const nv = state[rule.to] + dir * rule.dir;
+                  if (nv < 1 || nv > 7) { ok = false; break; }
+                }
+                if (!ok) continue;
+                const ns = state.slice();
+                for (let r = 0; r < pRules.length; r++) ns[pRules[r].to] += dir * pRules[r].dir;
+                ns[p] = sv;
+                const code = encode(ns);
+                if (fwdVisited.has(code)) continue;
+                const nextSteps = steps.concat(`Zapadka ${p + 1} ${dir === 1 ? "→" : "←"}`);
+                if (bwdVisited.has(code)) return nextSteps.concat(bwdVisited.get(code));
+                fwdVisited.set(code, nextSteps);
+                nextFrontier.push({ state: ns, steps: nextSteps });
               }
             }
-            if (!canMove) continue;
-            const newState = [...state];
-            for (const rule of pinRules) {
-              const toPin = rule.toPin - 1;
-              newState[toPin] = newState[toPin] + direction * rule.direction;
-            }
-            newState[pin-1] = newState[pin-1] + direction;
-            const stepDesc = `Zapadka ${pin} ${direction === 1 ? "→" : "←"}`;
-            const newSteps = [...steps, stepDesc];
-            const stateKey = stateToString(newState);
-            if (!visited.has(stateKey)) {
-              visited.add(stateKey);
-              queue.push({ state: newState, steps: newSteps });
+          }
+          fwdFrontier = nextFrontier;
+        } else {
+          const nextFrontier = [];
+          for (let b = 0; b < bwdFrontier.length; b++) {
+            const { state, steps } = bwdFrontier[b];
+            for (let p = 0; p < pinCount; p++) {
+              const pRules = rulesByPin[p];
+              for (const dir of [1, -1]) {
+                const sv = state[p] - dir;
+                if (sv < 1 || sv > 7) continue;
+                let ok = true;
+                for (let r = 0; r < pRules.length; r++) {
+                  const rule = pRules[r];
+                  if (rule.to < 0 || rule.to >= pinCount) { ok = false; break; }
+                  const nv = state[rule.to] - dir * rule.dir;
+                  if (nv < 1 || nv > 7) { ok = false; break; }
+                }
+                if (!ok) continue;
+                const ns = state.slice();
+                for (let r = 0; r < pRules.length; r++) ns[pRules[r].to] -= dir * pRules[r].dir;
+                ns[p] = sv;
+                const code = encode(ns);
+                if (bwdVisited.has(code)) continue;
+                const nextSteps = [`Zapadka ${p + 1} ${dir === 1 ? "→" : "←"}`].concat(steps);
+                if (fwdVisited.has(code)) return fwdVisited.get(code).concat(nextSteps);
+                bwdVisited.set(code, nextSteps);
+                nextFrontier.push({ state: ns, steps: nextSteps });
+              }
             }
           }
+          bwdFrontier = nextFrontier;
         }
+        if (fwdFrontier.length === 0 || bwdFrontier.length === 0) break;
       }
       return null;
     }
@@ -3084,7 +3147,7 @@ class Rule {
         const lock = new LockData(lockData.name, lockData.description || '', lockData.pinCount || 3, lockData.initialPins || [], []);
         if (lockData.rules) lock.rules = lockData.rules.map(r => new Rule(r.fromPin, r.toPin, r.direction));
         if (lockData.solution) lock.solution = lockData.solution;
-        lock.isSolved = lockData.isSolved || false; lock.initialStateConfirmed = lockData.initialStateConfirmed || (lockData.rules && lockData.rules.length > 0) || false; lock.isCommunityLock = lockData.isCommunityLock || false;
+        lock.isSolved = lockData.isSolved || false; lock.initialStateConfirmed = Boolean(lockData.initialStateConfirmed); lock.isCommunityLock = lockData.isCommunityLock || false;
         return lock;
       });
       return true;
@@ -3117,7 +3180,7 @@ class Rule {
             const lock = new LockData(lockData.name, lockData.description || '', lockData.pinCount || 3, lockData.initialPins || [], []);
             if (lockData.rules) lock.rules = lockData.rules.map(r => new Rule(r.fromPin, r.toPin, r.direction));
             if (lockData.solution) lock.solution = lockData.solution;
-            lock.isSolved = lockData.isSolved || false; lock.initialStateConfirmed = lockData.initialStateConfirmed || (lockData.rules && lockData.rules.length > 0) || false; lock.isCommunityLock = lockData.isCommunityLock || false;
+            lock.isSolved = lockData.isSolved || false; lock.initialStateConfirmed = Boolean(lockData.initialStateConfirmed); lock.isCommunityLock = lockData.isCommunityLock || false;
             return lock;
           });
           autoSave();
@@ -3228,17 +3291,27 @@ class Rule {
       
       const body = document.createElement('div'); body.className = 'pin-body';
       body.style.transform = `translateX(${(4 - value) * STEP_PX}px)`;
+      body.title = 'Kliknij lewą stronę blaszki: ruch w lewo (←) | Kliknij prawą stronę: ruch w prawo (→)';
+      body.onclick = (e) => {
+        if (isRecordingRule) return;
+        e.stopPropagation();
+        if (isLocked) { setStatus(t.lock_solved_blocked || '<img src="assets/icons/lock.png?ok=1" class="rpg-ico" alt=""> Zamek rozwiązany'); return; }
+        const rect = body.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const stepDir = (clickX < rect.width / 2) ? 1 : -1;
+        const targetVal = (currentPins[i] || 4) + stepDir;
+        if (targetVal < 1 || targetVal > 7) { nudgePin(i);
+          setStatus(`⚠️ Zapadka ${lock.pinCount - i} osiągnęła już skrajną pozycję!`);
+          return;
+        }
+        onHoleClick(i, targetVal - 1);
+      };
       
       for (let hole = 0; hole < 7; hole++) {
         const holeNum = hole + 1;
         const holeDiv = document.createElement('div');
         holeDiv.className = `pin-hole ${holeNum === 4 ? 'target-hole' : ''}`;
-        holeDiv.textContent = holeNum;
-        holeDiv.onclick = (e) => {
-          e.stopPropagation();
-          if (isLocked) { setStatus(t.lock_solved_blocked || '<img src="assets/icons/lock.png?ok=1" class="rpg-ico" alt=""> Zamek rozwiązany'); return; }
-          onHoleClick(i, hole);
-        };
+        holeDiv.textContent = '';
         body.appendChild(holeDiv);
       }
       pinDiv.appendChild(body);
@@ -3300,7 +3373,9 @@ class Rule {
       return;
     }
 
-    if (!lock.isCommunityLock) {
+    const rulesDisabled = lock.isCommunityLock || lock.isSolved;
+
+    if (!rulesDisabled) {
       const recBar = document.createElement('div');
       recBar.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding-bottom:6px; border-bottom:1px solid var(--color-border); gap:6px;';
       recBar.innerHTML = `
@@ -3310,6 +3385,11 @@ class Rule {
         </button>
       `;
       container.appendChild(recBar);
+    } else if (lock.isSolved && !lock.isCommunityLock) {
+      const solvedBar = document.createElement('div');
+      solvedBar.style.cssText = 'font-size:11px; color:#81c784; text-align:center; padding:4px; margin-bottom:6px; border-bottom:1px solid var(--color-border);';
+      solvedBar.innerHTML = '<img src="assets/icons/lock.png?ok=1" class="rpg-ico" alt=""> Zamek rozwiązany — reguły zablokowane (kliknij „Resetuj”, aby edytować)';
+      container.appendChild(solvedBar);
     }
 
     if (lock.rules.length === 0) {
@@ -3324,7 +3404,7 @@ class Rule {
       const row = document.createElement('div');
       row.className = 'rule-row';
       const isPlus = rule.direction === 1;
-      const disAttr = lock.isCommunityLock ? 'style="opacity:0.6; pointer-events:none;"' : '';
+      const disAttr = rulesDisabled ? 'style="opacity:0.65; pointer-events:none;"' : '';
 
       row.innerHTML = `
         <span class="rule-number">${index + 1}.</span>
@@ -3334,7 +3414,7 @@ class Rule {
         <button type="button" class="rule-dir-btn ${isPlus ? 'plus' : 'minus'}" ${disAttr} onclick="toggleRuleDir(${index})" title="Kliknij, aby przełączyć kierunek (+ / -)">
           ${isPlus ? '<span class="rule-orb-icon orb-plus"></span> +' : '<span class="rule-orb-icon orb-minus"></span> −'}
         </button>
-        ${lock.isCommunityLock ? '' : `<button type="button" class="btn-remove" onclick="removeRule(${index})" title="Usuń regułę">✕</button>`}
+        ${rulesDisabled ? '' : `<button type="button" class="btn-remove" onclick="removeRule(${index})" title="Usuń regułę">✕</button>`}
       `;
       container.appendChild(row);
     });
@@ -3506,17 +3586,66 @@ class Rule {
     selectedPin = selectedPin === index ? -1 : index;
     renderLockVisualization();
   }
+  function nudgePin(idx) {
+    const pins = document.querySelectorAll('#lockVisualization .lock-pin');
+    const el = pins[idx];
+    if (!el) return;
+    el.classList.remove('nudge-only');
+    void el.offsetWidth;
+    el.classList.add('nudge-only');
+    setTimeout(() => el.classList.remove('nudge-only'), 500);
+  }
+
+  function flashBlockedPin(idx) {
+    const pins = document.querySelectorAll('#lockVisualization .lock-pin');
+    const el = pins[idx];
+    if (!el) return;
+    el.classList.remove('blocked-flash');
+    void el.offsetWidth;
+    el.classList.add('blocked-flash');
+    setTimeout(() => el.classList.remove('blocked-flash'), 550);
+  }
+
   function onHoleClick(pinIndex, holeIndex) {
     const lock = locks[currentLockIndex];
     if (!lock) return;
     if (lock.isSolved) { 
-      setStatus(translations[currentLanguage].lock_solved_blocked || '<img src="assets/icons/lock.png?ok=1" class="rpg-ico" alt=""> Zamek rozwiązany – nie możesz zmieniać zapadek.'); 
+      setStatus(translations[currentLanguage].lock_solved_blocked || '<img src="assets/icons/lock.png?ok=1" class="rpg-ico" alt=""> Zamek rozwiązany – kliknij Resetuj do układu startowego, aby edytować.'); 
       return; 
     }
     const newValue = holeIndex + 1;
     if (currentPins[pinIndex] !== newValue) {
-      currentPins[pinIndex] = newValue;
-      if (!lock.initialStateConfirmed) { lock.initialPins = [...currentPins]; lock.initialStateConfirmed = true; }
+      if (lock.initialStateConfirmed) {
+        const delta = newValue - currentPins[pinIndex];
+        const pinNum = pinIndex + 1;
+        const pinRules = lock.rules.filter(r => r.fromPin === pinNum);
+        const nextPins = [...currentPins];
+        nextPins[pinIndex] = newValue;
+        const blockedIndices = [];
+        for (const rule of pinRules) {
+          const targetIdx = rule.toPin - 1;
+          if (targetIdx >= 0 && targetIdx < lock.pinCount) {
+            const movedVal = nextPins[targetIdx] + delta * rule.direction;
+            if (movedVal < 1 || movedVal > 7) {
+              if (!blockedIndices.includes(targetIdx)) blockedIndices.push(targetIdx);
+            } else {
+              nextPins[targetIdx] = movedVal;
+            }
+          }
+        }
+        if (blockedIndices.length > 0) {
+          if (!blockedIndices.includes(pinIndex)) nudgePin(pinIndex); blockedIndices.forEach(idx => flashBlockedPin(idx));
+          const blockedLabels = blockedIndices.map(idx => lock.pinCount - idx).join(', ');
+          setStatus(`⚠️ Ruch zablokowany przez zapadki: ${blockedLabels}`);
+          return;
+        }
+        currentPins = nextPins;
+        setStatus(`⚡ Ruch na żywo: Zapadka ${lock.pinCount - pinIndex} ${delta > 0 ? '←' : '→'} (aktywne reguły: ${pinRules.length})`);
+      } else {
+        currentPins[pinIndex] = newValue;
+        lock.initialPins = [...currentPins];
+        setStatus(`🔄 Układ startowy: Zapadka ${lock.pinCount - pinIndex} → pozycja ${newValue}/7`);
+      }
       lock.solution = [];
       solutionSteps = [];
       currentStepIndex = -1;
@@ -3528,7 +3657,6 @@ class Rule {
       stopPlayback();
       renderLockVisualization();
       renderSolution();
-      setStatus(`🔄 Zapadka ${lock.pinCount - pinIndex} → pozycja ${newValue}/7`);
       updateStats(); updateSimulationControls(false); updateStepInfo();
       autoSave();
     }
@@ -3552,20 +3680,22 @@ class Rule {
     const lock = locks[currentLockIndex];
     const isReadOnly = enabled && lock && lock.isCommunityLock === true;
     const isConfirmed = enabled && lock && lock.initialStateConfirmed === true;
-    document.querySelector('.btn-solve').disabled = !enabled || isReadOnly;
+    const isSolvedLocked = enabled && lock && lock.isSolved === true;
+    document.querySelector('.btn-solve').disabled = !enabled || isReadOnly || isSolvedLocked;
     const btnSaveInit = document.getElementById('btnSaveInitial');
     if (btnSaveInit) btnSaveInit.disabled = !enabled || isReadOnly;
-    document.querySelector('.btn-add-rule').disabled = !enabled || isReadOnly || !isConfirmed;
+    document.querySelector('.btn-add-rule').disabled = !enabled || isReadOnly || !isConfirmed || isSolvedLocked;
     document.getElementById('lockName').disabled = !enabled || isReadOnly;
     document.getElementById('lockDesc').disabled = !enabled || isReadOnly;
-    document.getElementById('pinCount').disabled = !enabled || isReadOnly;
-    updateVisualPinCountUI(document.getElementById('pinCount').value, !enabled || isReadOnly);
+    document.getElementById('pinCount').disabled = !enabled || isReadOnly || isSolvedLocked || isConfirmed;
+    updateVisualPinCountUI(document.getElementById('pinCount').value, !enabled || isReadOnly || isSolvedLocked || isConfirmed);
+    updateSaveInitialBtnUI();
   }
   function addNewLock() {
     const defNames = { pl: 'Nowy zamek', en: 'New lock', de: 'Neues Schloss', ru: 'Новый замок' };
     const defDescs = { pl: 'Nowy zamek do edycji', en: 'New lock to edit', de: 'Neues Schloss zum Bearbeiten', ru: 'Новый замок для редактирования' };
     const newLock = new LockData(`${defNames[currentLanguage] || 'Nowy zamek'} ${locks.length+1}`, defDescs[currentLanguage] || 'Nowy zamek do edycji', 3, [4,4,4], []);
-    newLock.isSolved = false;
+    newLock.isSolved = false; newLock.initialStateConfirmed = false;
     locks.push(newLock);
     loadLock(locks.length - 1);
     setStatus('<img src="assets/icons/check.png?ok=1" class="rpg-ico" alt=""> Dodano nowy zamek - ustaw bolce na pozycji 4');
@@ -3587,7 +3717,7 @@ class Rule {
   function addRule() {
     const lock = locks[currentLockIndex];
     if (!lock) return;
-    lock.rules.push(new Rule(1, 2, 1));
+    const bottomPin = lock.pinCount; const secondPin = Math.max(1, lock.pinCount - 1); lock.rules.push(new Rule(bottomPin, secondPin, 1));
     lock.isSolved = false;
     renderRules();
     lock.solution = []; solutionSteps = []; currentStepIndex = -1; mainPinIndex = -1; mainPinDirection = null; stopPlayback();
@@ -3616,18 +3746,55 @@ class Rule {
     autoSave();
   }
 
-    function saveInitialStateManual() {
+    function updateSaveInitialBtnUI() {
+    const btn = document.getElementById('btnSaveInitial');
+    if (!btn) return;
+    const lock = locks[currentLockIndex];
+    const t = translations[currentLanguage] || translations['pl'];
+    if (lock && lock.initialStateConfirmed) {
+      btn.innerHTML = t.reset_initial || '<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> Resetuj do układu startowego';
+      btn.style.background = '#4a3520';
+      btn.style.borderColor = 'var(--color-gold)';
+    } else {
+      btn.innerHTML = t.save_initial || '<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętaj układ startowy';
+      btn.style.background = '#2d3d4a';
+      btn.style.borderColor = '#4a6a8a';
+    }
+  }
+
+  function saveInitialStateManual() {
     const lock = locks[currentLockIndex];
     if (!lock) return;
-    if (lock.initialStateConfirmed && lock.rules.length > 0) {
-      if (!confirm('Chcesz nadpisać układ startowy obecnym ustawieniem zapadek? (Twoje reguły zostaną zachowane)')) {
+    const t = translations[currentLanguage] || translations['pl'];
+
+    if (lock.initialStateConfirmed) {
+      if (lock.initialPins && lock.initialPins.length === lock.pinCount) {
         currentPins = [...lock.initialPins];
-        renderLockVisualization();
-        setStatus('↩️ Przywrócono zapisany układ startowy');
-        return;
       }
+      lock.solution = [];
+      solutionSteps = [];
+      currentStepIndex = -1;
+      lock.isSolved = false;
+      mainPinIndex = -1;
+      mainPinDirection = null;
+      isRecordingRule = false;
+      recSourcePin = null;
+      stopPlayback();
+      enableControls(true);
+      renderRules();
+      renderLockVisualization();
+      renderSolution();
+      updateStats();
+      updateSimulationControls(false);
+      updateStepInfo();
+      autoSave();
+      setStatus(t.initial_reset_done || '<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> Zresetowano zapadki do układu startowego (reguły odblokowane)');
+      return;
     }
-    if (!lock.initialStateConfirmed) { lock.initialPins = [...currentPins]; lock.initialStateConfirmed = true; }
+
+    lock.initialPins = currentPins.slice(0, lock.pinCount).map(v => Number(v) || 4);
+    while (lock.initialPins.length < lock.pinCount) lock.initialPins.push(4);
+    currentPins = [...lock.initialPins];
     lock.initialStateConfirmed = true;
     lock.solution = [];
     solutionSteps = [];
@@ -3644,7 +3811,6 @@ class Rule {
     updateSimulationControls(false);
     updateStepInfo();
     autoSave();
-    const t = translations[currentLanguage] || translations['pl'];
     setStatus(t.initial_saved || `<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętano układ startowy! Reguły odblokowane i aktywne na żywo.`);
   }
 
@@ -3658,10 +3824,10 @@ class Rule {
       setStatus('Ustawiono domyślne pozycje zapadek (4/7)');
       return;
     }
-    if (!lock.initialStateConfirmed) { lock.initialPins = [...currentPins]; lock.initialStateConfirmed = true; }
+    if (!lock.initialStateConfirmed) { lock.initialPins = [...currentPins]; }
     const solution = solver.solve(lock);
     const t = translations[currentLanguage];
-    if (solution && solution.length > 0) {
+    if (solution && solution.length === 0) { lock.solution = []; solutionSteps = []; currentStepIndex = -1; lock.isSolved = true; setStatus('<img src="assets/icons/check.png?ok=1" class="rpg-ico" alt=""> Zamek jest już otwarty (wszystkie bolce na pozycji 4)!'); } else if (solution && solution.length > 0) {
       lock.solution = solution; 
       solutionSteps = solution; 
       currentStepIndex = -1; 
@@ -3681,7 +3847,7 @@ class Rule {
       mainPinDirection = null;
       setStatus('❌ Nie znaleziono rozwiązania!');
     }
-    renderLockVisualization(); renderSolution(); updateStats(); updateSimulationControls(true); updateStepInfo();
+    enableControls(true); renderRules(); renderLockVisualization(); renderSolution(); updateStats(); updateSimulationControls(true); updateStepInfo();
     autoSave();
   }
 
@@ -3738,7 +3904,7 @@ class Rule {
       'editor_title':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> EDYTOR ZAMKA','name':'Nazwa:','name_placeholder':'np. Zamek Królewski',
       'description':'Opis:','description_placeholder':'opis...','pin_count':'Zapadki:',
       'rules':'<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Reguły','no_rules':'Brak reguł','add_rule':'+ Dodaj regułę',
-      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętaj układ startowy','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętano układ startowy zamka!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Rozwiąż zamek','status':'Stan: Dodaj nowy zamek aby rozpocząć',
+      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętaj układ startowy','reset_initial':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> Resetuj do układu startowego','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętano układ startowy zamka!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Rozwiąż zamek','status':'Stan: Dodaj nowy zamek aby rozpocząć',
       'legend_title':'Co oznaczają symbole?','legend_same':'ten sam kierunek',
       'legend_same_desc':'– zapadka przesuwa się w tę samą stronę',
       'legend_opposite':'przeciwny kierunek','legend_opposite_desc':'– zapadka przesuwa się w przeciwną stronę',
@@ -3796,7 +3962,7 @@ class Rule {
       'editor_title':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> LOCK EDITOR','name':'Name:','name_placeholder':'e.g. Royal Lock',
       'description':'Description:','description_placeholder':'description...','pin_count':'Pins:',
       'rules':'<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Rules','no_rules':'No rules','add_rule':'+ Add rule',
-      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Save initial state','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Initial lock state saved!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Solve lock','status':'Status: Add a new lock to start',
+      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Save initial state','reset_initial':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> Reset to initial state','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Initial lock state saved!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Solve lock','status':'Status: Add a new lock to start',
       'legend_title':'What do symbols mean?','legend_same':'same direction',
       'legend_same_desc':'– pin moves same direction','legend_opposite':'opposite direction',
       'legend_opposite_desc':'– pin moves opposite direction','legend_no_rule':'NO RULE',
@@ -3854,7 +4020,7 @@ class Rule {
       'editor_title':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> SCHLOSS-EDITOR','name':'Name:','name_placeholder':'z.B. Königsschloss',
       'description':'Beschreibung:','description_placeholder':'Beschreibung...','pin_count':'Stifte:',
       'rules':'<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Regeln','no_rules':'Keine Regeln','add_rule':'+ Regel hinzufügen',
-      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Startposition merken','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Startposition gespeichert!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Schloss lösen','status':'Status: Füge ein neues Schloss hinzu',
+      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Startposition merken','reset_initial':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> Auf Startposition zurücksetzen','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Startposition gespeichert!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Schloss lösen','status':'Status: Füge ein neues Schloss hinzu',
       'legend_title':'Was bedeuten die Symbole?','legend_same':'gleiche Richtung',
       'legend_same_desc':'– Stift bewegt sich gleiche Richtung','legend_opposite':'entgegengesetzte Richtung',
       'legend_opposite_desc':'– Stift bewegt sich entgegengesetzt','legend_no_rule':'KEINE REGEL',
@@ -3911,7 +4077,7 @@ class Rule {
       'editor_title':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> РЕДАКТОР ЗАМКА','name':'Название:','name_placeholder':'например, Королевский замок',
       'description':'Описание:','description_placeholder':'описание...','pin_count':'Пины:',
       'rules':'<img src="assets/icons/scroll.png?ok=1" class="rpg-ico" alt=""> Правила','no_rules':'Нет правил','add_rule':'+ Добавить правило',
-      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Запомнить начальную позицию','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Начальная позиция сохранена!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Решить замок','status':'Состояние: Добавьте новый замок',
+      'save_initial':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Запомнить начальную позицию','reset_initial':'<img src="assets/icons/gear.png?ok=1" class="rpg-ico" alt=""> Сбросить в начальную позицию','initial_saved':'<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Начальная позиция сохранена!','solve':'<img src="assets/icons/unlock.png?ok=1" class="rpg-ico" alt=""> Решить замок','status':'Состояние: Добавьте новый замок',
       'legend_title':'Что означают символы?','legend_same':'то же направление',
       'legend_same_desc':'– пин движется в том же направлении','legend_opposite':'противоположное направление',
       'legend_opposite_desc':'– пин движется в противоположном направлении','legend_no_rule':'НЕТ ПРАВИЛА',
@@ -3971,7 +4137,7 @@ class Rule {
       if (t[key] !== undefined) el.placeholder = t[key];
     });
     localStorage.setItem('gothic-lock-language', lang); document.querySelectorAll('.lang-banner').forEach(b => b.classList.toggle('active-lang', b.dataset.lang === lang));
-    ThemeManager.refreshThemeNames();
+    ThemeManager.refreshThemeNames(); updateSaveInitialBtnUI();
     renderAll();
   }
   const savedLang = localStorage.getItem('gothic-lock-language');
