@@ -2827,64 +2827,83 @@ class Rule {
     solve(lockData) {
       const pinCount = lockData.pinCount;
       const target = lockData.targetValue;
-      const initialPins = [...lockData.initialPins];
+      const initialPins = lockData.initialPins;
       const rules = lockData.rules || [];
-      if (!initialPins || initialPins.length !== pinCount) return null;
+      if (!initialPins || initialPins.length !== pinCount || pinCount > 7) return null;
       for (let i = 0; i < pinCount; i++) if (initialPins[i] < 1 || initialPins[i] > 7) return null;
 
-      const encode = (arr) => {
-        let code = 0;
-        for (let i = 0; i < pinCount; i++) code = code * 8 + arr[i];
-        return code;
-      };
-
-      const goalPins = new Array(pinCount).fill(target);
-      const startCode = encode(initialPins);
-      const goalCode = encode(goalPins);
+      let startCode = 0, goalCode = 0;
+      for (let i = 0; i < pinCount; i++) {
+        startCode = (startCode << 3) | initialPins[i];
+        goalCode = (goalCode << 3) | target;
+      }
       if (startCode === goalCode) return [];
 
-      const rulesByPin = Array.from({ length: pinCount }, (_, idx) =>
-        rules.filter(r => r.fromPin === idx + 1).map(r => ({ to: r.toPin - 1, dir: r.direction }))
-      );
+      // Tablica efektów dla każdego z (pinCount * 2) możliwych ruchów
+      const moveCount = pinCount * 2;
+      const mPin = new Uint8Array(moveCount);
+      const mDir = new Int8Array(moveCount);
+      const deltas = new Int8Array(moveCount * pinCount);
 
-      const visited = new Set([startCode]);
-      const queue = [{ state: initialPins, steps: [] }];
-      let head = 0;
-
-      while (head < queue.length) {
-        const { state, steps } = queue[head++];
-        if (steps.length >= 120) continue;
-
-        for (let p = 0; p < pinCount; p++) {
-          const pRules = rulesByPin[p];
-          for (const dir of [1, -1]) {
-            const sv = state[p] + dir;
-            if (sv < 1 || sv > 7) continue;
-
-            let ok = true;
-            for (let r = 0; r < pRules.length; r++) {
-              const rule = pRules[r];
-              if (rule.to < 0 || rule.to >= pinCount) { ok = false; break; }
-              const nv = state[rule.to] + dir * rule.dir;
-              if (nv < 1 || nv > 7) { ok = false; break; }
-            }
-            if (!ok) continue;
-
-            const ns = state.slice();
-            for (let r = 0; r < pRules.length; r++) {
-              ns[pRules[r].to] += dir * pRules[r].dir;
-            }
-            ns[p] = sv;
-
-            const code = encode(ns);
-            if (visited.has(code)) continue;
-
-            const nextSteps = steps.concat(`Zapadka ${p + 1} ${dir === 1 ? "→" : "←"}`);
-            if (code === goalCode) return nextSteps;
-
-            visited.add(code);
-            queue.push({ state: ns, steps: nextSteps });
+      for (let p = 0; p < pinCount; p++) {
+        const pRules = rules.filter(r => r.fromPin === p + 1);
+        for (let dIdx = 0; dIdx < 2; dIdx++) {
+          const dir = dIdx === 0 ? 1 : -1;
+          const m = p * 2 + dIdx;
+          mPin[m] = p + 1;
+          mDir[m] = dir;
+          deltas[m * pinCount + p] += dir;
+          for (let r = 0; r < pRules.length; r++) {
+            const toIdx = pRules[r].toPin - 1;
+            if (toIdx < 0 || toIdx >= pinCount) return null;
+            deltas[m * pinCount + toIdx] += dir * pRules[r].direction;
           }
+        }
+      }
+
+      const maxStates = 1 << (pinCount * 3);
+      const parent = new Int32Array(maxStates).fill(-1);
+      const usedMove = new Uint8Array(maxStates);
+      const queue = new Int32Array(maxStates);
+
+      parent[startCode] = -2;
+      let head = 0, tail = 0;
+      queue[tail++] = startCode;
+
+      const curPins = new Int8Array(pinCount);
+
+      while (head < tail) {
+        const code = queue[head++];
+        for (let i = pinCount - 1, tmp = code; i >= 0; i--) {
+          curPins[i] = tmp & 7;
+          tmp >>= 3;
+        }
+
+        for (let m = 0; m < moveCount; m++) {
+          let nextCode = 0;
+          let ok = true;
+          const base = m * pinCount;
+          for (let i = 0; i < pinCount; i++) {
+            const nv = curPins[i] + deltas[base + i];
+            if (nv < 1 || nv > 7) { ok = false; break; }
+            nextCode = (nextCode << 3) | nv;
+          }
+          if (!ok || parent[nextCode] !== -1) continue;
+
+          parent[nextCode] = code;
+          usedMove[nextCode] = m;
+
+          if (nextCode === goalCode) {
+            const steps = [];
+            let trace = goalCode;
+            while (trace !== startCode) {
+              const mv = usedMove[trace];
+              steps.push(`Zapadka ${mPin[mv]} ${mDir[mv] === 1 ? "→" : "←"}`);
+              trace = parent[trace];
+            }
+            return steps.reverse();
+          }
+          queue[tail++] = nextCode;
         }
       }
       return null;
