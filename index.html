@@ -2793,6 +2793,7 @@
       this.rules = rules || [];
       this.solution = [];
       this.isSolved = false;
+      this.initialStateConfirmed = false;
     }
   }
 class Rule {
@@ -3068,7 +3069,7 @@ class Rule {
         initialPins: lock.initialPins,
         rules: lock.rules.map(r => ({ fromPin: r.fromPin, toPin: r.toPin, direction: r.direction })),
         solution: lock.solution || [],
-        isSolved: lock.isSolved || false, isCommunityLock: lock.isCommunityLock || false
+        isSolved: lock.isSolved || false, initialStateConfirmed: lock.initialStateConfirmed || false, isCommunityLock: lock.isCommunityLock || false
       }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch(e) { console.warn(e); }
@@ -3083,7 +3084,7 @@ class Rule {
         const lock = new LockData(lockData.name, lockData.description || '', lockData.pinCount || 3, lockData.initialPins || [], []);
         if (lockData.rules) lock.rules = lockData.rules.map(r => new Rule(r.fromPin, r.toPin, r.direction));
         if (lockData.solution) lock.solution = lockData.solution;
-        lock.isSolved = lockData.isSolved || false; lock.isCommunityLock = lockData.isCommunityLock || false;
+        lock.isSolved = lockData.isSolved || false; lock.initialStateConfirmed = lockData.initialStateConfirmed || (lockData.rules && lockData.rules.length > 0) || false; lock.isCommunityLock = lockData.isCommunityLock || false;
         return lock;
       });
       return true;
@@ -3116,7 +3117,7 @@ class Rule {
             const lock = new LockData(lockData.name, lockData.description || '', lockData.pinCount || 3, lockData.initialPins || [], []);
             if (lockData.rules) lock.rules = lockData.rules.map(r => new Rule(r.fromPin, r.toPin, r.direction));
             if (lockData.solution) lock.solution = lockData.solution;
-            lock.isSolved = lockData.isSolved || false; lock.isCommunityLock = lockData.isCommunityLock || false;
+            lock.isSolved = lockData.isSolved || false; lock.initialStateConfirmed = lockData.initialStateConfirmed || (lockData.rules && lockData.rules.length > 0) || false; lock.isCommunityLock = lockData.isCommunityLock || false;
             return lock;
           });
           autoSave();
@@ -3290,6 +3291,14 @@ class Rule {
     const lock = locks[currentLockIndex];
     if (!lock) { container.innerHTML = '<div class="no-rules" data-i18n="no_rules">Brak reguł</div>'; return; }
     container.innerHTML = '';
+
+    if (!lock.isCommunityLock && !lock.initialStateConfirmed) {
+      const lockNotice = document.createElement('div');
+      lockNotice.style.cssText = 'padding:10px; text-align:center; font-size:12px; color:#dbb07c; background:rgba(219,176,124,0.08); border:1px dashed var(--color-gold); border-radius:8px; margin-bottom:6px;';
+      lockNotice.innerHTML = '🔒 Najpierw ustaw pozycje startowe zapadek i kliknij <b>„Zapamiętaj układ startowy”</b>, aby odblokować reguły.';
+      container.appendChild(lockNotice);
+      return;
+    }
 
     if (!lock.isCommunityLock) {
       const recBar = document.createElement('div');
@@ -3507,7 +3516,7 @@ class Rule {
     const newValue = holeIndex + 1;
     if (currentPins[pinIndex] !== newValue) {
       currentPins[pinIndex] = newValue;
-      lock.initialPins = [...currentPins];
+      if (!lock.initialStateConfirmed) { lock.initialPins = [...currentPins]; lock.initialStateConfirmed = true; }
       lock.solution = [];
       solutionSteps = [];
       currentStepIndex = -1;
@@ -3542,10 +3551,11 @@ class Rule {
   function enableControls(enabled) {
     const lock = locks[currentLockIndex];
     const isReadOnly = enabled && lock && lock.isCommunityLock === true;
+    const isConfirmed = enabled && lock && lock.initialStateConfirmed === true;
     document.querySelector('.btn-solve').disabled = !enabled || isReadOnly;
     const btnSaveInit = document.getElementById('btnSaveInitial');
     if (btnSaveInit) btnSaveInit.disabled = !enabled || isReadOnly;
-    document.querySelector('.btn-add-rule').disabled = !enabled || isReadOnly;
+    document.querySelector('.btn-add-rule').disabled = !enabled || isReadOnly || !isConfirmed;
     document.getElementById('lockName').disabled = !enabled || isReadOnly;
     document.getElementById('lockDesc').disabled = !enabled || isReadOnly;
     document.getElementById('pinCount').disabled = !enabled || isReadOnly;
@@ -3609,7 +3619,16 @@ class Rule {
     function saveInitialStateManual() {
     const lock = locks[currentLockIndex];
     if (!lock) return;
-    lock.initialPins = [...currentPins];
+    if (lock.initialStateConfirmed && lock.rules.length > 0) {
+      if (!confirm('Chcesz nadpisać układ startowy obecnym ustawieniem zapadek? (Twoje reguły zostaną zachowane)')) {
+        currentPins = [...lock.initialPins];
+        renderLockVisualization();
+        setStatus('↩️ Przywrócono zapisany układ startowy');
+        return;
+      }
+    }
+    if (!lock.initialStateConfirmed) { lock.initialPins = [...currentPins]; lock.initialStateConfirmed = true; }
+    lock.initialStateConfirmed = true;
     lock.solution = [];
     solutionSteps = [];
     currentStepIndex = -1;
@@ -3617,6 +3636,8 @@ class Rule {
     mainPinIndex = -1;
     mainPinDirection = null;
     stopPlayback();
+    enableControls(true);
+    renderRules();
     renderLockVisualization();
     renderSolution();
     updateStats();
@@ -3624,7 +3645,7 @@ class Rule {
     updateStepInfo();
     autoSave();
     const t = translations[currentLanguage] || translations['pl'];
-    setStatus(t.initial_saved || `<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętano układ startowy: [${lock.initialPins.join(', ')}]`);
+    setStatus(t.initial_saved || `<img src="assets/icons/save.png?ok=1" class="rpg-ico" alt=""> Zapamiętano układ startowy! Reguły odblokowane i aktywne na żywo.`);
   }
 
   function solveLock() {
@@ -3637,7 +3658,7 @@ class Rule {
       setStatus('Ustawiono domyślne pozycje zapadek (4/7)');
       return;
     }
-    lock.initialPins = [...currentPins];
+    if (!lock.initialStateConfirmed) { lock.initialPins = [...currentPins]; lock.initialStateConfirmed = true; }
     const solution = solver.solve(lock);
     const t = translations[currentLanguage];
     if (solution && solution.length > 0) {
